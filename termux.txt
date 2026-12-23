@@ -1,0 +1,29 @@
+I opened your GitHub repository:
+
+[SRERS01/signalsrersfwi](https://github.com/SRERS01/signalsrersfwi?utm_source=chatgpt.com)
+
+GitHub confirms that the repository has been created, but it contains no files yet.
+
+To upload your Termux project (`~/alien`) into this repository, run these commands:
+
+```bash
+cd ~/alien
+
+git init
+git add .
+git commit -m "Initial upload"
+git branch -M main
+git remote add origin https://github.com/SRERS01/signalsrersfwi.git
+git push -u origin main
+```
+
+If Git says `remote origin already exists`, use:
+
+```bash
+git remote set-url origin https://github.com/SRERS01/signalsrersfwi.git
+git push -u origin main
+```
+
+Before uploading: check that your files do not contain passwords, API keys, tokens, or private information.
+
+Are you uploading from your Termux phone or your Ubuntu laptop?
