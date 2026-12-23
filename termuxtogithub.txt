@@ -1,0 +1,30 @@
+~/alien $ git config --global user.name "SRERS01"
+~/alien $ git config --global user.email "abangtobias134@gmail.com"
+~/alien $ git commit -m "Initial upload"
+[master (root-commit) 3ab3c5f] Initial upload
+ 7 files changed, 1647 insertions(+)
+ create mode 100644 one.py                         create mode 100644 one.txt
+ create mode 100644 termux.txt
+ create mode 100644 three.py                       create mode 100644 three.txt
+ create mode 100644 two.py
+ create mode 100644 two.txt
+~/alien $ git branch -M main
+~/alien $ git remote add origin https://github.com/SRERS01/signalsrersfwi.git
+~/alien $ git push -u origin main
+Username for 'https://github.com': SRERS01
+Password for 'https://SRERS01@github.com':
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/SRERS01/signalsrersfwi.git/'
+~/alien $ git push -u origin main
+Username for 'https://github.com': SRERS01
+Password for 'https://SRERS01@github.com':
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (6/6), done.
+Writing objects: 100% (6/6), 9.50 KiB | 2.37 MiB/s, done.
+Total 6 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/SRERS01/signalsrersfwi.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+~/alien $ ls

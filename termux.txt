@@ -1,29 +1,35 @@
-I opened your GitHub repository:
+Great. Now configure Git in Termux:
 
-[SRERS01/signalsrersfwi](https://github.com/SRERS01/signalsrersfwi?utm_source=chatgpt.com)
+```bash
+git config --global user.name "SRERS01"
+git config --global user.email "abangtobias134@gmail.com"
+```
 
-GitHub confirms that the repository has been created, but it contains no files yet.
-
-To upload your Termux project (`~/alien`) into this repository, run these commands:
+Then commit your files:
 
 ```bash
 cd ~/alien
-
-git init
-git add .
 git commit -m "Initial upload"
-git branch -M main
-git remote add origin https://github.com/SRERS01/signalsrersfwi.git
-git push -u origin main
 ```
 
-If Git says `remote origin already exists`, use:
+Rename your branch:
 
 ```bash
-git remote set-url origin https://github.com/SRERS01/signalsrersfwi.git
+git branch -M main
+```
+
+Connect your GitHub repository:
+
+```bash
+git remote add origin https://github.com/SRERS01/signalsrersfwi.git
+```
+
+Finally, upload:
+
+```bash
 git push -u origin main
 ```
 
-Before uploading: check that your files do not contain passwords, API keys, tokens, or private information.
+If Git asks for a password, use a GitHub Personal Access Token, not your normal account password.
 
-Are you uploading from your Termux phone or your Ubuntu laptop?
+Send me the output of `git push`.
