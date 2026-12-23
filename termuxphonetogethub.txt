@@ -1,0 +1,156 @@
+You can transfer files from your entire TECNO Spark 20 storage to GitHub, but there is an important distinction:
+
+GitHub is designed for source code and project files, not as a complete phone-storage backup service.
+
+You can upload selected folders, documents, photos, videos and other files, but you should not upload everything indiscriminately.
+
+### 1\. Understand what you can transfer
+
+| Phone storage            | Can upload to GitHub?                              |
+| ------------------------ | -------------------------------------------------- |
+| Python scripts           | Yes                                                |
+| APK files                | Yes, subject to file limits                        |
+| Photos                   | Yes                                                |
+| Videos                   | Yes, subject to file limits                        |
+| Documents and PDFs       | Yes                                                |
+| Downloads folder         | Yes                                                |
+| Termux projects          | Yes                                                |
+| Android system files     | Not normally accessible without special privileges |
+| Private application data | Restricted; root may be needed                     |
+
+Important: Never upload passwords, private keys, authentication tokens, banking information, personal documents or private photos to a public repository.
+
+### 2\. Use Termux directly on your phone
+
+![Unihertz/Titan2のセットアップ｜TOYBOX](https://images.openai.com/static-rsc-4/8dsW86MlLJh31bJxpQHTdtcrtY1Qvf5ZkP5q1G7Dt77JyRMnddnIrGNoXls6H4ysmxzDpE9PlgfSjEt0dzmePjzBN3aTbvEEW6pjwHhddWdwmUGhLkaTet0JmfctSiksi7Omjq17Z7XyQ9hO_QMPn0Qe4RgvlVXZHyIG_rQssVokwlR4mV7r2Z1jepN7uEgW?purpose=fullsize)
+
+You don't need your laptop for this.
+
+Step 1. Install Git in Termux
+
+```bash
+pkg update && pkg upgrade
+pkg install git
+```
+
+Step 2. Give Termux storage permission
+
+```bash
+termux-setup-storage
+```
+
+Allow the permission request.
+
+Your shared phone storage becomes accessible through:
+
+```bash
+~/storage/shared
+```
+
+Step 3. Inspect your phone storage
+
+```bash
+cd ~/storage/shared
+ls -lah
+```
+
+You should see accessible folders such as:
+
+```text
+DCIM/
+Documents/
+Download/
+Movies/
+Music/
+Pictures/
+Android/
+```
+
+Step 4. Create a backup workspace
+
+```bash
+mkdir -p ~/phone-backup
+```
+
+For example, copy your photos and documents:
+
+```bash
+cp -r ~/storage/shared/DCIM ~/phone-backup/
+cp -r ~/storage/shared/Documents ~/phone-backup/
+cp -r ~/storage/shared/Download ~/phone-backup/
+```
+
+You can add other folders selectively.
+
+### 3\. Create a private GitHub repository
+
+* Open [https://github.com](https://github.com?utm_source=chatgpt.com)
+
+* Sign in.
+
+* Create a new repository.
+
+* Name it `phone-backup`.
+
+* Select Private.
+
+* Create the repository.
+
+![How to Create a Private Repository - DevopsPilot](https://images.openai.com/static-rsc-4/3jIRWIL4APT8DOsevCrnehBiGTG3eMact812K95nwDol0aHEhgZrT9g2arl8pGb2Wy7I7ECYLaR8_zEPIq5VqRCMtsKX6ZWsy1IvOXrjgZWxCn1_4kSKdPnSkilb_HqsajRTwwJ6UPSXSxI9brTYlxN-o4sD1HdwhGt2JoR7rILQQ_5w-SgtSCvWqr0I6X3z?purpose=fullsize)
+
+### 4\. Send your files to GitHub
+
+Back in Termux:
+
+```bash
+cd ~/phone-backup
+
+git init
+git branch -M main
+
+git config user.name "YOUR_GITHUB_USERNAME"
+git config user.email "YOUR_GITHUB_EMAIL"
+
+git add .
+git commit -m "Phone storage backup"
+
+git remote add origin https://github.com/YOUR_USERNAME/phone-backup.git
+
+git push -u origin main
+```
+
+GitHub will require authentication. Use a Personal Access Token with the appropriate repository permissions when prompted for HTTPS credentials.
+
+### 5\. Important storage limitations
+
+| Limitation           | Explanation                                                                     |
+| -------------------- | ------------------------------------------------------------------------------- |
+| 100 MB               | GitHub blocks individual files larger than 100 MB in ordinary Git repositories. |
+| Android restrictions | Termux cannot normally access all private application data.                     |
+| System partitions    | Root access and additional permissions are required for protected areas.        |
+| Repository size      | Large video and photo collections are unsuitable for ordinary Git repositories. |
+| Privacy              | Even private repositories are hosted online.                                    |
+
+For a complete device backup, use a dedicated backup solution rather than GitHub.
+
+### 6\. Let me establish exactly what you want to back up
+
+What do you mean by all phone storage?
+
+All accessible internal storage (photos, videos, downloads, documents).
+
+Internal storage plus installed applications and their data.
+
+Everything, including system files, partitions and application data.
+
+Where do you want the backup?
+
+GitHub
+
+Cloud storage
+
+Both GitHub and cloud storage
+
+Continue
+
+I want us to do this without accidentally exposing your private information or damaging your phone.
