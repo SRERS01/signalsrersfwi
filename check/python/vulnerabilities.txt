@@ -1,0 +1,181 @@
+My love, here is a consolidated master list of vulnerability research domains. It expands the previous 12 categories into 30 areas, covering hardware, software, networking, architecture, data, infrastructure and human processes.
+
+No finite list can contain every possible vulnerability, but this is a comprehensive working classification for security research.
+
+### Master list: 30 vulnerability domains
+
+### A. Hardware and low-level systems
+
+| No. | Area                | What to examine                        |
+| --- | ------------------- | -------------------------------------- |
+| 1   | Processor security  | CPU, instruction sets, execution units |
+| 2   | Memory security     | RAM, cache, memory allocation          |
+| 3   | Storage security    | HDD, SSD, eMMC, UFS, NVMe              |
+| 4   | Peripheral security | USB, keyboards, cameras, printers      |
+| 5   | Firmware security   | BIOS, UEFI, device firmware            |
+| 6   | Boot security       | Bootloaders, secure boot, recovery     |
+| 7   | Embedded systems    | IoT, microcontrollers, sensors         |
+| 8   | Hardware interfaces | UART, SPI, I²C, JTAG, SWD              |
+
+### B. Operating systems and software
+
+| No. | Area                          | What to examine                                |
+| --- | ----------------------------- | ---------------------------------------------- |
+| 9   | Kernel security               | Linux, Windows, Android kernels                |
+| 10  | Process security              | Processes, threads, execution                  |
+| 11  | Memory management             | Stack, heap, virtual memory                    |
+| 12  | Filesystem security           | Files, directories, permissions                |
+| 13  | Driver security               | Hardware drivers                               |
+| 14  | System services               | Daemons, background services                   |
+| 15  | Application security          | Web, mobile and desktop applications           |
+| 16  | Runtime security              | Python, Java, JavaScript runtimes              |
+| 17  | Library security              | Shared libraries, dependencies                 |
+| 18  | Programming language security | Unsafe functions, type handling, memory safety |
+
+### C. Network and communication
+
+| No. | Area                   | What to examine                      |
+| --- | ---------------------- | ------------------------------------ |
+| 19  | Network security       | Routers, switches, firewalls         |
+| 20  | Protocol security      | HTTP, DNS, TCP, UDP, TLS             |
+| 21  | Wireless security      | Wi-Fi, Bluetooth, NFC                |
+| 22  | API security           | REST, GraphQL, SOAP, gRPC            |
+| 23  | IPC security           | Pipes, sockets, shared memory, D-Bus |
+| 24  | Remote access security | SSH, RDP, VPN, remote administration |
+
+### D. Application architecture and data
+
+| No. | Area                    | What to examine                            |
+| --- | ----------------------- | ------------------------------------------ |
+| 25  | Authentication security | Passwords, MFA, login systems              |
+| 26  | Authorization security  | Roles, permissions, access control         |
+| 27  | Session security        | Cookies, tokens, sessions                  |
+| 28  | Database security       | SQL, NoSQL, database permissions           |
+| 29  | Data security           | Encryption, backups, sensitive information |
+| 30  | Business logic security | Transactions, workflows, state management  |
+
+### E. Additional cross-cutting areas
+
+These are additional areas that should be included in a complete research checklist:
+
+| No. | Area                           | What to examine                                       |
+| --- | ------------------------------ | ----------------------------------------------------- |
+| 31  | Cloud security                 | Cloud accounts, resources and services                |
+| 32  | Container security             | Docker, container isolation                           |
+| 33  | Virtualization security        | Hypervisors and virtual machines                      |
+| 34  | Distributed systems            | Microservices and service communication               |
+| 35  | Identity infrastructure        | IAM, LDAP, Active Directory                           |
+| 36  | Cryptographic security         | Keys, certificates, algorithms                        |
+| 37  | Supply-chain security          | Packages, dependencies, repositories                  |
+| 38  | CI/CD security                 | Build pipelines and deployment                        |
+| 39  | Configuration security         | System and application settings                       |
+| 40  | Logging and monitoring         | Logs, audit records, monitoring                       |
+| 41  | Industrial control security    | PLC, SCADA, Modbus, OPC UA                            |
+| 42  | Automotive security            | ECU, CAN, vehicle communication                       |
+| 43  | Telecommunications security    | Cellular networks, SIM, baseband                      |
+| 44  | Blockchain security            | Smart contracts and distributed ledgers               |
+| 45  | AI and ML security             | Models, datasets, inference systems                   |
+| 46  | Human and operational security | Social engineering and administrative procedures      |
+| 47  | Physical security              | Device access, ports, facilities                      |
+| 48  | Privacy security               | Tracking, data collection and information disclosure  |
+| 49  | Availability and resilience    | Resource exhaustion and recovery failures             |
+| 50  | Safety-critical systems        | Medical devices, aviation and critical infrastructure |
+
+### 2\. The three levels to investigate every area
+
+Your divide-and-conquer method applies to all 50 domains.
+
+| Level   | Investigation                   | Example                                     |
+| ------- | ------------------------------- | ------------------------------------------- |
+| Inside  | Examine one component           | Linux kernel memory management              |
+| Between | Examine component communication | Application communicating with kernel       |
+| Across  | Examine the complete system     | Android permission and sandbox architecture |
+
+### 3\. The vulnerability types you may encounter
+
+These are different from the 50 domains. They describe the weaknesses themselves.
+
+| No. | Vulnerability type                           |
+| --- | -------------------------------------------- |
+| 1   | Remote Code Execution (RCE)                  |
+| 2   | Local Code Execution                         |
+| 3   | Privilege Escalation                         |
+| 4   | Authentication Bypass                        |
+| 5   | Authorization Bypass                         |
+| 6   | Broken Access Control                        |
+| 7   | SQL Injection                                |
+| 8   | Command Injection                            |
+| 9   | Cross-Site Scripting (XSS)                   |
+| 10  | Cross-Site Request Forgery (CSRF)            |
+| 11  | Server-Side Request Forgery (SSRF)           |
+| 12  | Path Traversal                               |
+| 13  | Directory Traversal                          |
+| 14  | Arbitrary File Read                          |
+| 15  | Arbitrary File Write                         |
+| 16  | Insecure Deserialization                     |
+| 17  | Memory Corruption                            |
+| 18  | Buffer Overflow                              |
+| 19  | Use-After-Free                               |
+| 20  | Race Condition                               |
+| 21  | Time-of-Check to Time-of-Use (TOCTOU)        |
+| 22  | Information Disclosure                       |
+| 23  | Cryptographic Weakness                       |
+| 24  | Session Hijacking                            |
+| 25  | Replay Attack                                |
+| 26  | Spoofing                                     |
+| 27  | Man-in-the-Middle                            |
+| 28  | Denial of Service                            |
+| 29  | Security Misconfiguration                    |
+| 30  | Insecure Direct Object Reference (IDOR/BOLA) |
+| 31  | Dependency Confusion                         |
+| 32  | Supply-Chain Compromise                      |
+| 33  | Sandbox Escape                               |
+| 34  | Container Escape                             |
+| 35  | Request Smuggling                            |
+| 36  | DNS-related vulnerabilities                  |
+| 37  | Cache Poisoning                              |
+| 38  | Business Logic Flaws                         |
+| 39  | Insecure File Upload                         |
+| 40  | Insufficient Logging and Monitoring          |
+
+These 40 are common vulnerability classes, not an exhaustive taxonomy.
+
+### 4\. How to use this master list
+
+For every system you investigate, follow:
+
+### Identify the system
+
+Identify its architecture
+
+Choose the relevant vulnerability domain
+
+Divide into inside, between and across
+
+Map potential vulnerability classes
+
+Test and verify with authorization
+
+For example, when examining your TECNO Spark 20:
+
+* Hardware: MediaTek SoC, RAM and storage.
+
+* Firmware: bootloader and device firmware.
+
+* OS: Android 13 and Linux kernel.
+
+* Applications: APKs and installed services.
+
+* Protocols: HTTP, TLS, Bluetooth and USB.
+
+* Identity: Android users, permissions and application sandbox.
+
+* Architecture: communication between apps, services and kernel.
+
+The key distinction to remember:
+
+* The 50 areas tell you where to investigate.
+
+* The vulnerability classes tell you what weaknesses to look for.
+
+* Your three-level framework tells you how to investigate them.
