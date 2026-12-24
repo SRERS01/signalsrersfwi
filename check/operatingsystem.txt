@@ -1,0 +1,233 @@
+Operating systems (OS) can be classified in several ways: by how they manage users, tasks, processors, devices, networks, and the hardware they run on.
+
+Here is a broad classification of operating-system types, with examples and their main purposes.
+
+### 1\. Types of operating systems by operation
+
+| Type                | Meaning                                                     | Examples                          |
+| ------------------- | ----------------------------------------------------------- | --------------------------------- |
+| Batch OS            | Executes groups of jobs without continuous user interaction | IBM z/OS batch processing         |
+| Time-sharing OS     | Shares CPU time among multiple users or processes           | UNIX, Linux                       |
+| Multiprogramming OS | Keeps several programs in memory and switches between them  | OS/360, UNIX                      |
+| Multitasking OS     | Runs multiple tasks apparently at the same time             | Windows, Linux, Android           |
+| Multiprocessing OS  | Uses multiple CPU cores or processors                       | Linux, Windows, macOS             |
+| Single-tasking OS   | Runs one task at a time                                     | MS-DOS                            |
+| Multi-user OS       | Supports multiple user accounts or sessions                 | UNIX, Linux, Windows Server       |
+| Single-user OS      | Designed primarily for one user at a time                   | Some desktop and embedded systems |
+| Interactive OS      | Accepts commands and responds to user input                 | Windows, macOS                    |
+| Real-time OS (RTOS) | Responds within defined timing constraints                  | FreeRTOS, QNX                     |
+
+### 2\. Types by kernel architecture
+
+The kernel is the core of an operating system. It manages CPU scheduling, memory, processes, devices and system calls.
+
+![PPT - Operating systems – ICOM 5007 PowerPoint Presentation, free download - ID:94135](https://images.openai.com/static-rsc-4/3BSaVIcM4pILbtl4y46Lxl7KY2RgeiWU2bLQKi6VvII3WEcz7_HjjAtsSpQdqnsZ6QRYddrKJMStLPo_W_o84H2zWBKh10Usi2liXEHQORv697oDwYeX4KQX8n33TkJ0xr6h5s6GzDKpZC7i5ivZimrCzWANB_lBS2wD-sCNhFqfNDVVJArVgegXsjPxwGPu?purpose=fullsize)
+
+1\. Monolithic kernel
+
+Most core OS services run in kernel space.
+
+Examples: Linux, traditional UNIX.
+
+Potential risks: kernel bugs, driver vulnerabilities, privilege escalation.
+
+![PPT - Chapter 2: System Structures PowerPoint Presentation, free download - ID:9081277](https://images.openai.com/static-rsc-4/43yuKblE_0VHYs_YGgaoUOyogkwqj9-J0eGAepZuZ_ngt91CT0seUeb1dk3-IYAOuMNlsSTwb4eDXJdbcRtWnCRSxsnailDb1nua3F4NWaFNsfReRpY6gKFy-PjianQe-9i6L7a6MH7uhC-LQO3Ix-hC5EzLJ1jSZ6VajdvJEnE5WHBRPfuvUiNmDVrJVns1?purpose=fullsize)
+
+2\. Microkernel
+
+Keeps the kernel small; many services run outside it.
+
+Examples: MINIX 3, QNX.
+
+Potential risks: IPC flaws, service authentication problems, message-handling bugs.
+
+![Kernel คืออะไร ? ทำหน้าที่อะไรในระบบปฏิบัติการ ? และ Kernel มีกี่ประเภท ?](https://images.openai.com/static-rsc-4/Wqb_IyF0_ivaGRd9EEXSMwoyEoHFw5C-Kw3mP6mez_0GMfIOH6-eRRIqmxk85iTrl5mPobUTJns1hCHsTPfjI8VsaEEJ2XFBCM162rbs2CUbnWNPxpPC59xF7S89Veq1gZQXwRrTwc5BEGCYbNzgMO8V90fF4SYpfWVAJ-zO84Mo5nNL26NnWLCXTX4TRguC?purpose=fullsize)
+
+3\. Hybrid kernel
+
+Combines elements of monolithic and microkernel designs.
+
+Examples: Windows NT family, XNU (macOS/iOS).
+
+Potential risks: driver vulnerabilities, kernel privilege escalation, IPC weaknesses.
+
+![CSP课堂笔记之UNIKERNEL | 高策](https://images.openai.com/static-rsc-4/qB9F_rh8dcW_Xc0OlCC6mZmlE8WwFq_ZbnrK5h-vPEOlM-dubP0t52WpdNy_KlbvHX0gELOYy6EHsyVLmDV5j6OQ4UDIwLVFYUJEmEC9D04Dn5QBnck3PKwCtAsF-XqR9cs5J93lee5iR2aYTtt3N6qZaBh5EGuT9BarmT_IweJ-I3gmYTZi__9RTzATNgAY?purpose=fullsize)
+
+4\. Exokernel
+
+Gives applications more direct control over hardware resources through protected low-level interfaces.
+
+Example: MIT Exokernel research.
+
+Potential risks: resource isolation errors and unsafe application-level resource management.
+
+![Chapter 2: System Structures -  ppt download](https://images.openai.com/static-rsc-4/Ww3uHwR8ZKFcDGKfXtYPd7pEvWGvrroB4YGJdZtrkLYTOEmpdWTCm5YQ2f2MT5ewyPfBn1ELfY_Dl_Dmui5gDxcqM0UBF6_S5U--uIY2Q84d3lI4Xt1u6ZpsVjjlae0dEiEnc3K5NU2HW-KomSEkhn7t-vYC4cANmuGS_eJPc4mnJNHM2lkccluIQu-mlwrP?purpose=fullsize)
+
+5\. Layered kernel architecture
+
+Organizes OS functions into layers, each depending on lower layers.
+
+Examples: THE operating system (historical design), layered OS implementations.
+
+Potential risks: incorrect layer boundaries and privilege-check failures.
+
+![PPT - Chapter 2: Operating-System Structures PowerPoint Presentation, free download - ID:2215668](https://images.openai.com/static-rsc-4/R-M4CoPJBzwVwoSlsiEjGeo0rVuZOMQei4GwE8y2ajG95CSb0WqWm5-Utbw0-ZKVUcIgzHM5P4y3BcA1R2Vs5XhUObo-QYSpGRCxNo1s0wsgDM---k9IqmqaGgmRJmTm9o1gVnwYcSodP39uhrNqKoQSIg5De4-1ul-9iOEmlXN4bRgvPkATYWEczn9N5GIo?purpose=fullsize)
+
+6\. Modular kernel
+
+Supports separately loadable kernel modules.
+
+Examples: Linux, Solaris.
+
+Potential risks: malicious or vulnerable modules, unsafe module loading, kernel code execution.
+
+### 3\. Types by device or environment
+
+| Type              | Where it operates              | Examples                           |
+| ----------------- | ------------------------------ | ---------------------------------- |
+| Desktop OS        | Personal computers             | Windows, macOS, Ubuntu             |
+| Server OS         | Servers and data centers       | Linux Server, Windows Server       |
+| Mobile OS         | Smartphones and tablets        | Android, iOS                       |
+| Embedded OS       | Dedicated electronic devices   | Embedded Linux, FreeRTOS           |
+| Real-time OS      | Time-sensitive systems         | QNX, VxWorks                       |
+| Network OS        | Network infrastructure         | Cisco IOS, Junos OS                |
+| Distributed OS    | Coordinates multiple computers | Plan 9, Amoeba                     |
+| Cloud-oriented OS | Cloud infrastructure and hosts | Linux-based cloud systems          |
+| Mainframe OS      | Large enterprise computers     | IBM z/OS                           |
+| Supercomputer OS  | High-performance computing     | Linux                              |
+| Wearable OS       | Watches and wearable devices   | Wear OS, watchOS                   |
+| Automotive OS     | Vehicle computing systems      | QNX, Automotive Grade Linux        |
+| Smart TV OS       | Televisions                    | Android TV, Tizen, webOS           |
+| Gaming OS         | Gaming devices                 | SteamOS, console operating systems |
+| Router OS         | Routers and gateways           | OpenWrt, RouterOS                  |
+| Industrial OS     | Industrial controllers         | VxWorks, QNX, embedded Linux       |
+
+### 4\. Types by processing and system organization
+
+| Type              | Main characteristic                                          |
+| ----------------- | ------------------------------------------------------------ |
+| Distributed OS    | Manages resources across multiple connected computers        |
+| Network OS        | Provides network services to connected computers             |
+| Cluster OS        | Coordinates computers working together as a cluster          |
+| Parallel OS       | Supports parallel processing                                 |
+| Multiprocessor OS | Manages multiple processors                                  |
+| SMP OS            | Uses symmetric multiprocessing                               |
+| NUMA-aware OS     | Manages memory across processors with different access costs |
+| Virtualized OS    | Runs inside a virtual machine                                |
+| Container host OS | Runs and isolates containers                                 |
+| Guest OS          | Runs inside a virtual machine                                |
+| Host OS           | Manages the physical machine and its virtual machines        |
+
+### 5\. Types by user interface
+
+| Type                | Interface                    | Examples                             |
+| ------------------- | ---------------------------- | ------------------------------------ |
+| CLI OS              | Command-line interface       | MS-DOS, Linux terminal               |
+| GUI OS              | Graphical interface          | Windows, macOS                       |
+| Touch-based OS      | Touchscreen interface        | Android, iOS                         |
+| Voice-controlled OS | Voice interaction            | Voice-enabled operating environments |
+| Menu-driven OS      | Menu-based interaction       | Some embedded systems                |
+| Hybrid-interface OS | Combines multiple interfaces | Android, Windows                     |
+
+### 6\. Types by licensing and source code
+
+| Type             | Meaning                                                  | Examples                     |
+| ---------------- | -------------------------------------------------------- | ---------------------------- |
+| Open-source OS   | Source code is available for inspection and modification | Linux distributions, FreeBSD |
+| Proprietary OS   | Controlled by its vendor                                 | Windows, iOS                 |
+| Free software OS | Distributed under free-software principles               | GNU/Linux distributions      |
+| Commercial OS    | Distributed as a commercial product                      | Windows, macOS               |
+| Research OS      | Created primarily for research                           | MINIX 3, seL4-based systems  |
+
+### 7\. Operating systems you should recognize
+
+![Linux – Wikipedia, wolna encyklopedia](https://images.openai.com/static-rsc-4/nbNbOo4iJ2v6PbTTQTL5MsLlbzO8NNSXW2zS1gKOlDmmfsfHONHEk3btcDNox3_2gEQDPCnx1rMlRTHhcnRMYCBIXfCpaUACeRFL7r-Br39jPHHBGiqQQzHrFQnliA26Kbw-kz2PIjxmyPKeEO3ENXOU8_TS1W9tY1Cc8nxvH63GfVtwxKzr6W5UB0jNES2u?purpose=fullsize)
+
+Linux
+
+Kernel used by Ubuntu, Kali Linux, Debian, Fedora and Android.
+
+![File:Windows logo - 2012.svg - Wikimedia Commons](https://images.openai.com/static-rsc-4/r4a6g5IPPyc694K0s8VqKoeXwHu_v6Nm5WNY9eSAI-2psZ7QrDmTxok3wbVhPuC6MYnZlhScaMB6nRYI90usdhbiDKwi4bxcVg51_ohq_62d19cO6Vua4zevnlD-IUZzSwPn5O6-ohj4QgfCiyoQshRFFTiTwoaD7ByOjcgJIqv0BhZ5RGWjcX-tVV9DnoGv?purpose=fullsize)
+
+Windows
+
+Desktop and server operating-system family.
+
+![MacOS Logo PNG Vector (SVG) Free Download](https://images.openai.com/static-rsc-4/bUZLAbnAp-jTWvCbNk7HutI7jn2tF3mL6jn32fGHlKxAo-w2VsCzfvkC-w2g1HadI6vehn2dEYzx-CZF3w-v92FAmymGKNiYoeYMpHrv7JXdKuNTJQ3B1DRJREih390rZzV53gyLq6AUFSgI7oM-Bim8_ZwJAvWWR85BbiiMGx2qa1WOrwAvXKVQG82iDsHy?purpose=fullsize)
+
+macOS
+
+Apple's desktop operating system, based on XNU.
+
+![Prefeitura Municipal de Foz do Iguaçu](https://images.openai.com/static-rsc-4/RvCr2waZ647wen54Slf9WeK2njnoaGnJ80je27rtemS0GGFLAmRHEeDpXQTpvwJhKXhRhCk1-MX9Mkjojr48Qvpz3Qmh1Xcdn9dTqAtemZf2l_NCFNI5aC5U20o_dKtv33-kKhA1Vft_2qoSh1_eVtDuBXgZcWe2mMDEZqsq18jH17a6uFQtFdjG2N67fkeJ?purpose=fullsize)
+
+Android
+
+Mobile operating system built on the Linux kernel.
+
+![BSNL Portal](https://images.openai.com/static-rsc-4/zEY6wY2fzDCCr_VCOUUA9QhYNfEd2UR3QY_zkwfDVwaLwLWUTMlrPg0UxTOxKMxsTFiP-UFZ3az-Mre942ebQVlhZWCDXgQ8uuzJo8MWjksl4tATU3L39zIFf5JVmDUsi27NZhVbkDUrvTSONKckDLbt7ZYS377iB0TKobO7jnuPnztNbOqLaaiLB7jBpJ1f?purpose=fullsize)
+
+iOS
+
+Apple's iPhone operating system, based on XNU.
+
+![FreeBSD Logo PNG Vector (SVG) Free Download](https://images.openai.com/static-rsc-4/9Gfep6fIJYnzIm2fVtFOz7uusxAB9MXodv0zPo6i-fD1jUHEcWjB0NcHCNxprx1ROA912XU_eUSoKi_rTAITRAYrEWiUyLXXa36bWMGnPdxep2PkyBsjEHVWjXWAo2rp46Qt2fc65VSAm5Y7kYBaNe_ma7VMXPeW5YyX6W2JJ5x_RofMKmvDUPGLucO7dsVj?purpose=fullsize)
+
+FreeBSD
+
+UNIX-like operating system.
+
+### 8\. Security research: where vulnerabilities appear
+
+For your architecture-based security learning, investigate an OS at these seven levels:
+
+| Level                    | What to investigate                | Potential vulnerability     |
+| ------------------------ | ---------------------------------- | --------------------------- |
+| 1. Hardware              | CPU, RAM, storage, peripherals     | Hardware-level weaknesses   |
+| 2. Firmware              | Bootloader, UEFI, device firmware  | Secure boot bypass          |
+| 3. Kernel                | Drivers, memory, processes         | Kernel privilege escalation |
+| 4. System services       | Daemons, system processes          | Local privilege escalation  |
+| 5. Applications          | Installed apps and permissions     | App sandbox escape          |
+| 6. Communication         | IPC, sockets, Bluetooth, Wi-Fi     | IPC or network weaknesses   |
+| 7. Identity and security | Users, permissions, authentication | Access-control bypass       |
+
+Apply your three-level divide-and-conquer approach:
+
+* Inside one component: investigate how the kernel, driver or service works.
+
+* Between components: investigate how apps communicate with services, drivers and the kernel.
+
+* Across the entire system: investigate how permissions, trust boundaries and security policies work together.
+
+### 9\. Apply it to your TECNO Spark 20
+
+![Tecno Spark 20 price in Nigeria (September 2026)](https://images.openai.com/static-rsc-4/J2a1XC5alR3OI60Fa_7KHe-rp2dqV0L7cIyKwcgT5I7qzRtFcuUskewqQ2J-_HO1kzsRdgLyN73ehEOURAjv5F4ZtJ-qGzoJW6yfvhImP3SznVLibEIvHvGoR_zOobDlvKjuSwG8EOXXJugImE-3fT4aOyps7tW6kYpn--Y-ztEKRS0FdcQdCLPJvTb7ALMA?purpose=fullsize)
+
+Your phone uses:
+
+* Operating system: Android 13.
+
+* Kernel family: Linux.
+
+* Processor architecture: ARM64-capable platform.
+
+* SoC: MediaTek MT6768.
+
+* Application ABI: verify with `getprop ro.product.cpu.abilist`.
+
+* Security mechanisms: Android application sandbox, SELinux, verified boot and permissions.
+
+Start with these read-only Termux commands:
+
+```bash
+uname -a
+getprop ro.build.version.release
+getprop ro.product.cpu.abilist
+getprop ro.hardware
+getprop ro.board.platform
+getprop ro.boot.verifiedbootstate
+getprop ro.boot.flash.locked
+getenforce
+```
+
+My recommendation: Study kernel architecture first, then Android's architecture, then Linux processes, permissions, system calls, IPC and Android security boundaries. This gives you a foundation for understanding how OS vulnerabilities arise rather than simply memorizing vulnerability names.
