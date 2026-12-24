@@ -1,0 +1,669 @@
+Absolutely, my love. ❤️ This time let's focus on device architectures, rather than software application architectures.
+
+A device has an internal hardware structure, firmware, operating system, communication interfaces, and security mechanisms. Each creates a different attack surface.
+
+For an offensive security researcher, the goal is to understand:
+
+* How the device is constructed.
+
+* How its hardware components communicate.
+
+* How its firmware controls those components.
+
+* How it communicates with other devices.
+
+* Where security boundaries exist.
+
+* What vulnerabilities could result from design or implementation weaknesses.
+
+### 1\. Computer and processor architectures
+
+![What is Firedancer? A Deep Dive into Solana 2.0](https://images.openai.com/static-rsc-4/cVHfAbgoOpBHbTkjeCp8D7r7s6MUV2jP_1lgzyu7yeMuCGc2QCZxV_sWJIFhzJzkJYrYWGvLT4sPp8zzG1Wbkf_ZjqR56lTNusrMiR6G38Vl-BvZ4DO3wtMRVlMdTKAhq2Kmd0WqMtDVYkNVTeqp4znfXiPTmyUbYOmHo1sKc0gsDbEZSUDSNQNJ7ETxAjPT?purpose=fullsize)
+
+![Notes for A1.1.1 Functions and Interactions of the Main CPU Components - IB | RevisionDojo](https://images.openai.com/static-rsc-4/shZkYfEWFXK7Jm1sXWetsOCtjy1giBpR3WSRAMcHL_WgWTS2G79Wz3wMD-Dw__-f-FYn3gwkvpOwwB_1VAFLHhDTawCBGXkTElxqeR6nCYOQ80Rz5AZ4_7jtvJw7Itxe_i9txDc1aZxkUgQ01pzdQBZBbxVjwfV6rHuUZXg1RscPdn9Rc538zKMc5ijhbXZi?purpose=fullsize)
+
+![Designing Embedded Systems for Low Power Operations | DigiKey](https://images.openai.com/static-rsc-4/nUijKmJ71jd0ane0lJ2GQGLmOkg8yYK7RrR3M9Rf7lTFgYx5Ktla44uYE8MbUOjslI6nmKO5s2LPqd43Zf-EyE9XRoI9s2mS4sOhaCQi2IbX01BO92_jewpVTv_Yb6u3JsVmlBICg30WXZpPrgEfX7nitNr9sdlvjMvrnEjYVNrF4VJZxpi-oh1WyotARVOG?purpose=fullsize)
+
+![Week 9](https://images.openai.com/static-rsc-4/ycrIyi2volfupLf4My3AwcGROk7dAECHDiQWIwjDEqGCnykUyG9kkfxC4QULwt55ZteTLAQH6qbpo-VVhbR8_JFPE0t1ixpDcLXC93PUBegpB8lVgI5eP05FQnzgZcqMI7KgrEIMIllZ_z1tux7OYazLGSaz8zPnyK0_fsx6n-AhrwVgGStYcyi6ZcItib8E?purpose=fullsize)
+
+| Device architecture  | Potential vulnerabilities                                  |
+| -------------------- | ---------------------------------------------------------- |
+| Von Neumann          | Memory corruption, unsafe memory handling                  |
+| Harvard              | Insecure memory access, firmware protection failures       |
+| Modified Harvard     | Memory isolation failures                                  |
+| x86                  | Privilege escalation, memory corruption                    |
+| x86-64               | Kernel vulnerabilities, memory-safety failures             |
+| ARM                  | TrustZone configuration weaknesses, privilege escalation   |
+| RISC-V               | Incorrect privilege separation, insecure extensions        |
+| System-on-Chip (SoC) | Cross-component trust failures, insecure peripheral access |
+| GPU architecture     | Memory isolation failures, driver vulnerabilities          |
+| NUMA                 | Incorrect memory permissions, information leakage          |
+| SMP                  | Race conditions, synchronization vulnerabilities           |
+| Multicore            | Shared-memory race conditions, cache-related side channels |
+
+### 2\. Mobile device architectures
+
+![Figure 5 - from A study on anatomy of smartphone](https://images.openai.com/static-rsc-4/6lB-SiLhdrDevnIQ8ot0gFcNGQfaq--Mxr15haiGc1_Ae2E0LIC2KfE1Vbk-_vhqX2nRnZwtW3xI71ILX9lMOTRTad5eUavBBXNEdjFpGpdZiBvcx-KoVAqgf6tK4WAAc8fgH0Q4pQrJ_xyAE0slnIikFK1N1g25G1CzdY4SceV1P-9RBKGOaRT3PjW_i2X_?purpose=fullsize)
+
+![What's Inside a Smartphone? Full Guide to Phone Parts](https://images.openai.com/static-rsc-4/-kwj7ilRXg6kCuA_2pTHRIJA4qumkZxP6cga5bWkQG4H2tB30fXDA-rgdLA-R9y0Ic8uPPo75UsRYwdLuZe6UFEbVZ_w1zazqTvs1KOy4ROrbU7wD2uF6w7pcqs64w_i20HqOF2PhTfqeoypUuEC0xziX4R_3wlApYfv0tzMCiDkEhbvx3LXRYIVbjitiAMm?purpose=fullsize)
+
+![Android Open Source Project](https://images.openai.com/static-rsc-4/LS2AEug6V6kEyf32mbF6VWyqfey2JPOxSiv91ZuGcyhxGCrChGPaZOhhD91wp-Qf-pJb8XQiB7S0TPAwVcsWhLanCRwRyv1iY1SX2jcB9nmrEKM4GvrMuyWQ_SKq0_i3nN30QZA_v6gsOpk_5F0SrzfA1DNPukDXlSqx93xvys4t6LTWPgjQ-nqgkzAP3Lbe?purpose=fullsize)
+
+![A Quick Introduction to Smartphone Architecture - Evelta Electronics](https://images.openai.com/static-rsc-4/vIsckgYdJHo5L6ye9BpYtoEuZezc0eJ-YjOwqn3iOC7BrV4X-XgLF8smQ3dIXGyhsF-ZUkV4AsUBEqKXth6cvkvYW6HXkFT4aGfTThauYo0HLuPaRMOiDK2guzZ43TxGCpYCDXurVqcX_Hn3Rcp6av0YdDGi2CwBecI7DgG_B-5hvJFPKACnMl38TVKOhyno?purpose=fullsize)
+
+![6G時代を見据える「低誘電ボンディングシート」—— スマートフォンの内部進化の脇役 – TECH TIMES | 製造系エンジニアのための技術情報メディア](https://images.openai.com/static-rsc-4/0Hypbkj0dZ-jKyiOqAUGdlLHX4vre17nVsVin7y3EvQoEiSXOaBmnZcVW5UzPwzyFDuBoa-c2IRgd_SnE6EPUJCcsE7nHPj7YMd6kYNbG0WgKUshQiZJJIKd7mQu7XgT3cBR18mdPDJcn98UflKgtQeWQQwm8aYNCh_LKOUzlJhAPpbBIm1qLmFZftiNtUtp?purpose=fullsize)
+
+![Smartphone Modem Access with AT Commands](https://images.openai.com/static-rsc-4/tBsRC2qipqTA6TNIcrcTeGT1RYm0HHIKo_Q1BdC9AqEUhSBXYBZiscZ1BuBODOa0oir50TfHRXO4L7IOAHxex0rJIjRFi7O1BkwQk9Ht7fFwSkRs4COAnEcxvuFeq4OoobcyFNiu-ynXONOWFV0QAZRwIk6u3oUQtJ_xfAO8pPnA5QriJwCdN6zgnAXRfKz1?purpose=fullsize)
+
+![Android Architecture Diagram | EdrawMax Templates](https://images.openai.com/static-rsc-4/a_lvpo8jPfHGjo6SGKAJs1YRPuAjTzXLpn7XUq54J6zoVU4F4x6AtpGPtGlMhYnoEDDDj4-PcsnVtjqZ8vfjA3-Jg7tbD9OQCJwQtxYWFYi-4PMh9sqKtWK63CdVbg3WacEWhhOkwi1_cvh20SxoC8liD2BLb-upFOfsvyng8K3s6lVBUciKLCyUjs7nIqq0?purpose=fullsize)
+
+![Who is the World's Leading IoT Chipmaker? - Nanalyze](https://images.openai.com/static-rsc-4/RMBZyLprEF9BjoXvYeJmjluYui3xxCJL3_7o5yFrJmnmuqGtUgE87tKU4uZ_ZM-kuZGDHGgQenjara95An4i9ANX0uELA_ixmS5JouA5gR7K49cQxJJaFzy1oT3Sa8fmzIseBwcn5VjhJb_fzYUXuDFLHW44fHukJLB4ytp2u_NLmyMquLuBCd4aYonFVRaj?purpose=fullsize)
+
+![Baseband and Broadband](https://images.openai.com/static-rsc-4/AD2Zsbcxd23TrFLK8t_lT8hY0Nr1zjVXpXKzLlGLbX4LZ_J5RI2_0imQdqkzF49frJLDr63k2VOhVZkpFqyolgNYsjmAyPJ-ZxRC0Ohxj5wsnWOwg5NqXgOJnfd4XOWA-AyGwmwxHJO6kuZTVUUMmxA9ESj64lwu8I8QDU0oNKRAgcu_TF8l_kAQ9zWrmx-V?purpose=fullsize)
+
+![What can a Mobile Phone Sensor Do? | Custom | Maker Pro](https://images.openai.com/static-rsc-4/Z_C1vGqJsr5Z9HRcLC8iR_O9C1lNZs0FEVuS_ZMrB4vGHwWtEmFyvoLHdKkl3hVPdTTV5zr7IS-479BUDIuTJoNuieaEDkTKMrQBmu17D_gC6wTl6BwVs5QAGySFi5dOXc0L00h_VeAF-pIIn6YGsm4Xfvapr2dOjm7JHsMgwiWV7CpQbgfsXDMv_RAD43e9?purpose=fullsize)
+
+![系統通知](https://images.openai.com/static-rsc-4/jiOVIF174LOgyFcfcr1ufLTDl520eG1xca65P6-YdI4BlovsEZ0Za6TDLrFiDUXD1al4kCw_3-LMdtoN4dCK-SLqZXUWqW2x5zahziNpstPFV8h2mr5I5pe_wdsUV-9Jw1GX9lZw4sfwIh9li2PfV_2eyso-ocyqstMbhK8JxitCK6FC9lhLlDO9XF9WxyWD?purpose=fullsize)
+
+| Device architecture  | Potential vulnerabilities                                    |
+| -------------------- | ------------------------------------------------------------ |
+| Android smartphone   | Insecure IPC, exported component abuse, privilege escalation |
+| iPhone architecture  | Insecure application permissions, keychain misuse            |
+| Feature phone        | Weak firmware security, insecure communication               |
+| Dual-SIM phone       | SIM-management weaknesses, insecure modem interfaces         |
+| Smartphone with eSIM | Profile-management weaknesses, insecure provisioning         |
+| Rugged phone         | Firmware weaknesses, exposed debugging interfaces            |
+| Foldable phone       | Sensor and peripheral authorization failures                 |
+| Tablet               | Insecure storage, application permission weaknesses          |
+| Mobile SoC           | Secure boot weaknesses, peripheral isolation failures        |
+| Baseband subsystem   | Modem implementation flaws, isolation failures               |
+
+### 3\. Embedded and IoT device architectures
+
+![Robotics & Automation Series Part 7: Embedded Systems & Microcontrollers - Wasil Zafar](https://images.openai.com/static-rsc-4/sbs8dnrm_Y1hXXOdwJMQ0b_IgpeMf0ibq2tLPV9tNi8OVABa5B_HI5xVPCl7GOO0TCWWPtbFVJ9hZLnnnozmg9_yo7jnO6SKerg99X3AFLbZBnZkLxzziYRRsuHHHGP1ZSZm18jzCeuklU_30I304mWK3sI9zMqeCZU2mI55c9jZPAOUQBjqbbzqa3cHEa9n?purpose=fullsize)
+
+![Desenvolvendo Projetos IoT com Produtos da Mouser (IOT003)](https://images.openai.com/static-rsc-4/sxEaXtNBn4Cg91XVDfU7R4fvg_TjsbhEOfJxMXE864blxEEHrEEiUxPyKLqh6TRTEy0WyYVTflUcYEo1bpTE6WTZ4eNqqmcDIFJTVHyGegV1lpuj45h5Pn57Zj9xr749yAtuiO0YsPi0zR1U1WfOrsX_ln8H0JRLP-l-EH1dR5wUXg7zAPvYbRfkas_lof73?purpose=fullsize)
+
+![Example of smart home architecture. | Download Scientific Diagram](https://images.openai.com/static-rsc-4/zXDbtxCiI6Nm1OdLFS6EeC5tV81OFeczURr6qcSaCTvClj_99OCPzZsei8_ZpqHvM4nHtbHE3IlsV75Rt80aROJYDonfNkM-zu9ZXrCFqk8Rv1Tmeu7-6UylRchiG8-mDLS_rVM_XtEUSs5AkDJJpQ6EDKcGJQdiEMzv2NSnK-8GPamu2XwhRPuHVrz8S4O7?purpose=fullsize)
+
+![Intelligence at the Edge Part 2: Reduced Time to Insight | Analog Devices](https://images.openai.com/static-rsc-4/qw8H0qMNCjcdnUTJLCdeJ9eKZNWjFZtOffR5Z0xY_PF_YMrniPgDggEApAEay_GClTWMazuT5Lr2TxyYO8FIFZvHK43s5kKpAK6DXiaYBU9PWrVyl0oWIDT3xMVMEVyXo0hgd6ww7dMw2xBJdzVVAuWI8BwPPEH-fCU9gESv6IQNH-Iv-fixAkuqz3_PwBFf?purpose=fullsize)
+
+![Embedded Firmware Engineer Roadmap 2026 | Step-by-Step Guide | ElectroDoctor](https://images.openai.com/static-rsc-4/1PGbVF9gw0AlZ8ENSnf3COGGC5uMmRbZdkVoV2vgwrggR075vM2O7FM3IGHcYbZX3nlDDvwr6EgRU5W73tMfRadzssa4XBkWhI2cmHgi-gAgjkkMCXKMoqpqxAf9sCXdOL3oTV9qxgnL-syGtR8jeIG_th3HGp9Xa0Qnla4NIFmT5I92barxRzNGLGmb5GRs?purpose=fullsize)
+
+![Validation request](https://images.openai.com/static-rsc-4/4XZUqkYOKy0FUhLNrLZFODC3CM8k9PgS-DsfSbAi7GBmgui47DiMlDsK0qPXhwI3f5DkPuaG-eGNG4ym55hxafSzC7Lxd5ETXWNm9ZxUoZnmxYezg2MFoqyHA2fePn5Qj0skCBtZIlUjT-XCohBGVhHLa2l_9tt0vL033DASijuF4dpoPOcLI8spfpIj8Puf?purpose=fullsize)
+
+![An Embedded Software Development Framework for Internet of Things Devices | MDPI](https://images.openai.com/static-rsc-4/q2JWYtUvsOE-dmKfIliv9BlVmN9ifNg4buE71wAmjbBem_Lo-4LjI-umK2k67yHWEmzJwVb_S4wVaIz5K_rDdawv6uBdXYJhUe07pLkNaaTWlkdpxY0XXnQ4vh24hb8vcaYOQonaC3OCbebwzChTL4Nlm6NAv0osbCksBIdxheQAZOb9GTvD_-Uzgtpz5bZ_?purpose=fullsize)
+
+![Embedded System Design with ARM Lecture#3 | by Dinesh Vardhan | Medium](https://images.openai.com/static-rsc-4/oFsBmuFtRULbuzbxelwWJiEMSTDcqNgecECJJ6mQRXAMOOv0lkZqsNDwMU_oiT26Cf1Rt2xygW8EUHgvXaG9WQZsVYxeIsBqmhgS3f31Kuc0DJO9fvo542VpUVRaFqVGuzb8up-GihIcZyu0sdB3WbLwAhkIY0acHCq4dblf013BV7kPbD3eZnV6hx4sLsOn?purpose=fullsize)
+
+![Penetration Testing Smart Home IoT Setups: Risks and Best Practices | PDF](https://images.openai.com/static-rsc-4/9ArRhyGUP0s5_XFmz0qFqW4x9-dFQ5Wp5F9YRgeJSDp-L30UKb7G7_cgw6u0XUTeYiHWKbmXRCuZfPm9e6c1_rSxhRkH-M-XIjaKNZLyo5PFo-QzTL7GW-0u2c9gA0zAAtmxPjUajqCHtznhTZIUDTlyoskhnIc6xRTCr746OgWUaSLIm_0xWmtSp3-LjB0y?purpose=fullsize)
+
+![Analysis of IoT MCU Design Requirements - IoT Cloud PlatForm](https://images.openai.com/static-rsc-4/02js0N2uOMoBBdJrvThQxFiV94WIUbg_tfYKFSIXdWGjkE4gZJicYdzW2JWycGSeCppQR2MTbd0vlv9-vbAp1hMqxdLjp5gn4_I1BZdC6toHP7wosXnqCGP61gU7LvI-JdvF7coyLOSm17I89Z9CBl462v7x2EOUl_8o1F4lTSGnIr8qxYKRuaG4wmufYthL?purpose=fullsize)
+
+![PPT - EMBEDDED SYSTEM AND ITS APPLICATIONS PowerPoint Presentation, free download - ID:1578436](https://images.openai.com/static-rsc-4/HXEsFtpoNPdfee9bkv2Y2Wr_sIQpgNT7abCJPwtj_tZq3xuNTINL_f4NuRJ7IG8uUMT3wC_uxJdkxG1pxGecnw5jkYpWVqbBXuAWwXhj6wtE5u5m8sCGVVOsBsdo3paOsUvI6k_TlTAyqkILBpMSuOFZ7AJhf-eNXS-X8jTJ0d5nPmo-i-fZ3pRX6acbmXNm?purpose=fullsize)
+
+![IoT Application Messaging Protocols a Quick Guide | by Buzztify | Medium](https://images.openai.com/static-rsc-4/u4vi-oGUm0IW7HJeAqybzrZ5nHhQ101zsXfv34uiPKfpr5mLeN41sjfGV4adpHumUciFO2XV8SUAisrS3-JJqxBFvIt1kdCIFKK6tYFTUc2AivASWYXOu3m9mruuNWwN2VTFP0tyAZL4Uh_8qGrcYtDzKuBOADNYY4R3Lc7K5QKho5nlWIoer1aVPZ3ohjLI?purpose=fullsize)
+
+![SinOne OTA (Over-the-Air) Technology--Shenzhen SinOne Microelectronics Co.,Ltd.](https://images.openai.com/static-rsc-4/0Fh1SJg0W3Wo1vhDGsU-5XTcAUB2B6exRH3SkZZhmgD8QaBlRTUuroroOYux_9k3OUMPOlQi_lrd9V1QVmggt8rlRjOo7ocpN7RPj2H_5d4kbNPKlsgTIyaG_nDa_owoPcDCT_6ygSXKZW0bd4ef_nc0wa6QyAokRRo9Oak8zqMx30f6eMGIYLKlOgY-aq8v?purpose=fullsize)
+
+| Device architecture   | Potential vulnerabilities                                 |
+| --------------------- | --------------------------------------------------------- |
+| Microcontroller (MCU) | Firmware extraction, memory corruption                    |
+| Microprocessor (MPU)  | Kernel vulnerabilities, privilege escalation              |
+| Single-board computer | Insecure services, exposed interfaces                     |
+| IoT sensor            | Weak authentication, data manipulation                    |
+| Smart thermostat      | Unauthorized control, insecure firmware                   |
+| Smart lock            | Authentication bypass, replay vulnerabilities             |
+| Smart camera          | Default credentials, exposed video streams                |
+| Smart speaker         | Insecure voice-command authorization                      |
+| Smart television      | Insecure applications, exposed debugging services         |
+| Smart appliances      | Insecure remote management, firmware weaknesses           |
+| IoT gateway           | Weak device authentication, network segmentation failures |
+| Wearable device       | Sensitive data exposure, insecure synchronization         |
+| Smartwatch            | Bluetooth weaknesses, insecure application interfaces     |
+
+### 4\. Networking devices and architectures
+
+![Network Access Control là gì? Khám phá lợi ích và cách hoạt động của NAC trong bảo mật mạng doanh nghiệp - Bùi Mạnh Đức | Bùi Mạnh Đức](https://images.openai.com/static-rsc-4/pFXX4Lsk1euojzKizd2y30gpLsj7rAHZm9tA40iFITtfoBORuEtq6HSRuZJskjsn9h7fG6UWGuXxQCHbhtRNnpBxBXizgyEFxQnvRMfbnvWG-OrvfVXtgdnmgHNye_GCKBkNzPQhpw2CYkYzMlPjz12Bb9UrL3ZVkBmpHcX9wW2_DEiSobNSocs_CNRNzTal?purpose=fullsize)
+
+![\[OpenWrt Wiki\] NETGEAR WNR854T](https://images.openai.com/static-rsc-4/KYzYOz9vGHglbcuZtMsiROTbNgCSDW8eaFebO0NSE8wpsjCyEOiww2I6pOAGFGy0JQGUiu3fHcbVhAgPJTxLvgD8LjyTajzgqnNc7Mn52WJerExpaD0LiKcN2V3U0OdrbUPsyoKg24sjmkLB8l9XkisXx7DuXaRomwoB9jKnpOR5W0WwpuKpTp16gXUzBxbc?purpose=fullsize)
+
+![Ruckus Wireless ZoneFlex R600 Used 901-R600-US00 (alike 901-R600-WW00)
+ – Best WiFi Mall](https://images.openai.com/static-rsc-4/y4PRcnk-OGbhL-sFhC6ppK_TyvE8PWGpZVzLXCKSxVlickHB0zb65gckZdIVHymFcQA6Bn0Mr5O6paHLva8ojof8HVdLETJQfvyY3NZvvnki1706tNS6y9tauvvYb6lUZmBYg7OM0sqPJnCx8lCBe9O1KQdos-MbHOL9MtFVU16iHVglsBiisXUz1pjD2HHz?purpose=fullsize)
+
+![The intelligent Router and its components | TheWanTricks.com - Trusted Knowledge for IT Systems, Networking and Cyber Defense](https://images.openai.com/static-rsc-4/SNjnNmkxwuTlT-kcAnxkccsQWnVUYWLgUgxP9GZa4MSxu7hD-kMBCewWWDJGNdj6ubCvqBvmy7RO3DMhy0dXdHTDzggE2ZxzTZSYGXSQXDSQ9rnfljFXYYGlR4m2oV9MrZhvRJfP_mPTEz5rVPGu_qC1y66a5mUUtJ3TMy-IolRETVJ5B-56kxCb8WfK2Ahq?purpose=fullsize)
+
+![Chapter 4: Network Security - Notes | Rootkid - Cyber Journal](https://images.openai.com/static-rsc-4/sQaTGzH1k0Dbuhif6zZNss87b1ujjd7Yz50U3-Ce5GvChMAbqXBlnUW6qFIlyy710Cnw_3X-hYBckGGjhlNohO2m8iSoGhvNL44Lt5WeVG0JSlTp4vw_US8qaelmA0oe03QlKMgbWKRzkuxHBTsyZ2wOmy5mbVzZRHruTwCXl3Ftw9RSJSBeG0TCJUHspGUk?purpose=fullsize)
+
+![Turris Omnia 1 GB Wi-Fi  - WiFi Router | Alza.cz](https://images.openai.com/static-rsc-4/VjcUr7BYlNhzpnIQHRxxfuem3sVrdLS__LlRwcdGMRaal0VJXFF2suvifu0dSNflUKCPpONpmnZzskZJrNKmt--STD4MhURmp8-aYNT6DsfxUZvlnl0olw7Ts9SxEM1Jmo20dFWuXSXYAN1Npckz9Na9hrd_JUTkD0wBdpHeKJrlBhTF9zX5cKSU8YZX6h-Y?purpose=fullsize)
+
+![So sánh Unifi U6-Pro vs U6-LR về hiệu năng và chất lượng hoàn thiện](https://images.openai.com/static-rsc-4/pv33qJLPEAb5ki-4gv9UuW0aQbAhLH7K15oSRXtibdu18xAB0igz9YGqkTcFqneb3-YxJsc7Z_uJ-oKnNncGwIYoxS5Oxl2oqDRiuTpbYrxhWgReyj6BA11eVlV2IfW2Ju46zyXIjqQoZRZswbsddn_v_f8u2DCzoGCls0AnYXYAEkTNkvaYz2YlJ-1lDk3B?purpose=fullsize)
+
+![network - Do I need two firewalls or is one enough? - Information Security Stack Exchange](https://images.openai.com/static-rsc-4/GfB0PGGgOC88F8EAXFFLzmYFlcxUILP_mDSpZTmFSQdcwtYHj05JFQIAYMQAST-gE-4z0mBokyo6mxOqahPUNmHL2N1DqDYj0OLEHL7ZDhNFSYIx_voQDhGgOyvT5cs99C0OFOuXP5QFz7i-NroGnVcKlURIRgJ5mjHrIIgVuBE0568xtnPl8ukVMcZYtXpx?purpose=fullsize)
+
+![Qualcomm router board offers 10GbE and WiFi 6](https://images.openai.com/static-rsc-4/Xs5uGkU9pDFjlKGv4fYoWpa_HyBqIiq1VV2elhzU_qT18WO6IFSlTcgfEvdJ6llaiih7Udia6K5AQZ1-ZHpwEEH-_KR9kOZSNuBGe15S6RimezMTqt1JCPID_eS2utXmGJI8jOo-XF78M8iEEXws0DjzpQ7z0CyPuPYpSpJJyfCYmY6t6zoFbCNAG1x6nwZT?purpose=fullsize)
+
+![User manual Juniper WLA522 (English - 32 pages)](https://images.openai.com/static-rsc-4/XAO1RbNTTXjttYUJoUpACQAx-bQz_JvG8_9rt1KZgRO2XjHL3kKBDlNfEm61QrCX6L8dIJfqk4KH_IPk4zk-81u4zXTTqwGWa4VURkUl5Bl51kRynmbV6UpTDFO4a2JnG1OFdSRYWddlZ_oJ1iGuwU5wM3jPNr5jPfniGYiNKsvSX9scuydbooxByOgtbqtV?purpose=fullsize)
+
+![Cisco 870 Reference Configuration – DavisSystem](https://images.openai.com/static-rsc-4/tJ32PO3uMccrL3PrScW_ako1Kg4gyKtsOKGeebH-xdN0PMIo6Y-rFxysZR6TCIy8n_Zs1wY9Ftu1svxCFY26uRQ9cs68Qc01fPBpy3Dw30an8jZURtVgrl0huNWV3OFVEcl48jyd_1fyJpT_4IBziWvoOD0wyOOrMQVlw2-wWj5JljecSvg99R8LFTZP02Jc?purpose=fullsize)
+
+![FCC ID 2AG6R-AN500APIAC - Araknis Networks 500-series Dual-Band Concurrent Wireless-AC Indoor Access Point](https://images.openai.com/static-rsc-4/q5L-f861-5nleyCXbhXm3O2PQp_iqqTDBnZmiikKd1jw8VpibKTHDXZX_BoGvi6dvxP6SE40ssEXdin1Xc6hbc6JpYGoQgEqnQFREEQjkWFCNMu56xp4trxwatIkPjEa2QPQ5Jsv1CbSZri6IqbbL8ZMEiS1WXgTUNLr4kRSc-MvjE_jR5HJwBKwXrun5qJm?purpose=fullsize)
+
+| Device architecture                | Potential vulnerabilities                                     |
+| ---------------------------------- | ------------------------------------------------------------- |
+| Router                             | Authentication bypass, command injection, insecure management |
+| Switch                             | VLAN hopping, insecure management interfaces                  |
+| Layer 2 switch                     | MAC spoofing, VLAN misconfiguration                           |
+| Layer 3 switch                     | Routing manipulation, access-control failures                 |
+| Firewall                           | Rule bypass, incorrect traffic filtering                      |
+| Wireless access point              | Weak authentication, insecure encryption                      |
+| Modem                              | Firmware vulnerabilities, exposed management services         |
+| Cellular gateway                   | Weak network authentication, insecure interfaces              |
+| Load balancer                      | Request smuggling, incorrect routing                          |
+| Proxy server                       | SSRF, access-control failures                                 |
+| VPN gateway                        | Authentication weaknesses, insecure tunneling                 |
+| Network interface card (NIC)       | Driver vulnerabilities, DMA-related security issues           |
+| Network-attached storage (NAS)     | Unauthorized file access, remote code execution               |
+| Network intrusion detection device | Detection evasion, insecure management                        |
+
+### 5\. Storage device architectures
+
+![PPT - Solid State Drive PowerPoint Presentation, free download - ID:1455409](https://images.openai.com/static-rsc-4/YjY_oy6w0skKc8qgw2vsMvAqKm6_-ssbITjZYUepNI_7nVrmDj8ujoW_TmPU20tfszPlDxF_U3wAcpigAmWJO76tpOpFRnI27GyI8JsbZNyqtKXGtlgBDq7nNRcqQZEzwKg6041b2rNl17Ccp1ohyLufJcdCfVuqo2tBTIBH0ji3F8DR70TWP1g0NnW4Pho6?purpose=fullsize)
+
+![Inside a Hard Disk Drive: How It Works and Its Role in Digital Forensics](https://images.openai.com/static-rsc-4/CSfcqZJFiWU2GnPfZNeUFfnOxMFP1DMqMhJ-Bq-xWmOd9cnoXUI3LKqTCC33JH4DHgwNXjWYX-omL8jJGpBqAZl0gvS3IQHTThKMuuHZrLoiGKhorv5P0nIV8asZ3KPh6AWaW4yfcwm-5xGFSuPjVKdPSo0ls7OxinYnpgI7cT6wI0eZCxQSmU89XHwsRVV6?purpose=fullsize)
+
+![Recuperação de Dados de Pen Drives – Hospital dos Dados – Hospital dos Dados](https://images.openai.com/static-rsc-4/PzYHmFSga3rxwUxreMLGkaLx-x3wHql9Cv5LsNNOB3zgI-xOsdWpyd71CZ4p-iV7h2a6kGPu_zlVop4JhGHuw0pyK7Byu-IqxLuBpMcDAfDdt7jgx-DRlMoyebatxsxPQu36Zfk6YjPpayMxXTFqDe1Kz7gACfQglISAWpnRdT00ivjB08hufA3oItcESsfD?purpose=fullsize)
+
+![Hard du hard • Anatomie du PCB d'un SSD - Le comptoir du hardware](https://images.openai.com/static-rsc-4/hl8jcS_O4IlG1JESox2LxYFtp1LutZCOXiVrCK5xY5U3xE6H_LOSB8OI1vIcjJMTRIuLPPs5J7926hPmMnSev98vdW2L_AexjqHyOowThAEJADR3QPJeVJSOed8Y92ct9WuRBkHULpDRbvPBVtfLCy7EAtQd7h27C2QA-BjfMRVJZ1NVhQZUdD52A_zPEPpf?purpose=fullsize)
+
+![Internal Hard Disc w/ Path (Top View)](https://images.openai.com/static-rsc-4/akSMoVL5VOkZZkZhipym0zd0wSoGcK9RYJtdrwDvY9J1MUGSAjz64Dvd7IL5xbz36v8z1m_Vr8rwFM87rnhii_HLSr18aIlDjli6TZIv2dkSsyedLoZrOq0u3k2-qNceEksgjzv97uv7RppLBjSjV6MO5WQLw-LieBRi2F2gFA0g7QzP4MSEXHmZ0hOq2UEB?purpose=fullsize)
+
+![Quels composants utilisons nous dans la fabrication de nos clés USB?](https://images.openai.com/static-rsc-4/aFuKgEJA-XbaGlrZGJqQb-hYsJG_184WERG7cdPv12Z1RX9NC93GlX1SllOHqCaIahbuZcMhmYvs7xsI9bn6FeJl8b1ViPkyXLbCIxqj_IqEMxBSNtj-C-aYvS2vO3YuZBc6hDLgTBS8TmcKPuGIIb6sL7NRs9o_B39t4TDFB66dgtd2K1Bv0syfAXxi4Yzd?purpose=fullsize)
+
+![ZNS的前世今生，从Open-Channel到ZNS_凤凰网](https://images.openai.com/static-rsc-4/E1ZpJziKstikqU0uHjUE-bxepvYqgxVxFQjn5yeCegNriwhxn2fNYsp14ce_-TowPdJt0qbBQuVDhNaZtd66zFyDm3E6rsXKddPOCE0r2fJ0TIBrjVe71foG8kNxWHiaV7jiiJTZqq9NXKXw8ZqGWWJFh7xOu9rENUQISkL1PHKzHNnlOJz9IGjjpzsMLct0?purpose=fullsize)
+
+![SanDisk Extreme 64GB USB 3.0 Flash Drive (SDCZ80-064G) Review - PCSTATS.com](https://images.openai.com/static-rsc-4/o5Jqk19RFUaIRMmfLBrDj9TG60cxks6ZxNgI1OzG-4HN764VuB6wNW1v4JAAK24JMnhMrogGZxUrl6ufD6hQSNEIJGzWFBxJZbJNWZOPiHrn2aeJaOOEnfBQtPcb3znUMiee9rpelpu8lhkQ7_k3NJVeZN3N0MCgsoeHytJP36UURHUD6YG-UwZPGgm84yGl?purpose=fullsize)
+
+![Open-Channel SSD 简介 | 神楽坂雪紀的投研笔记](https://images.openai.com/static-rsc-4/U3gVxPySyj03vl-7jJnIH0Q12pSqMQR2F5RKwpXHZCLt-gD9pkFBFnnC7QNPYQ34wHbL19AQEnzSGQ_p_GSlpR4Kjan1Eioos3Rd1uJO81PlQdXjTUrZQZ7iMGk3zFnCxtx7z8-NRSxt7ZIjGRZfTC4gW-wJP10EW1LA9s7uunhKIISpEXHfAik3WgLuusGZ?purpose=fullsize)
+
+![ORNL licenses rare earth magnet recycling process to Momentum Technologies](https://images.openai.com/static-rsc-4/dyU-jiqOAzaBR6j63dz4ZeyvZiRHMXADR9S5rtCSDtE42JYRX4hDFH63NTqzIfgBY0HUeJV3iOfvu15vBpLIVRkmmGI1VxJGHBg_BDtxvzGGOq1lDHrt66J2dHbzNC_f1HWFo6c0iO6bvyHy84njAZK4d2rSLGS7mTU0xxWsSrthLZvczUz0Chrx2T2Uqijd?purpose=fullsize)
+
+| Device architecture            | Potential vulnerabilities                             |
+| ------------------------------ | ----------------------------------------------------- |
+| HDD                            | Data remanence, insecure access controls              |
+| SATA SSD                       | Firmware vulnerabilities, data exposure               |
+| NVMe SSD                       | Controller vulnerabilities, insecure firmware updates |
+| USB flash drive                | Malicious firmware, unauthorized data access          |
+| SD card                        | Data recovery, inadequate access protection           |
+| eMMC                           | Insecure storage configuration, data exposure         |
+| UFS storage                    | Firmware vulnerabilities, access-control weaknesses   |
+| RAID controller                | Configuration weaknesses, data exposure               |
+| NAS                            | Weak authentication, exposed file services            |
+| SAN                            | Insecure storage networking, unauthorized access      |
+| Tape storage                   | Inadequate encryption, physical data exposure         |
+| Hardware security module (HSM) | Key-management weaknesses, insecure administration    |
+
+### 6\. Communication device architectures
+
+![What is Bluetooth Low Energy (BLE)? BLE benefits and use cases | DS](https://images.openai.com/static-rsc-4/e9p1X8lXnjgJYCo3uWDJ0K6MEHGQVq7SEfD65fHPbIOZFWyaJQXOVS7Cb95iJl9hn0RDgRUS9X-zgUSsKYckbxS4H0s3RLyHPKm9I6VlV2QRsv5coo2rtCIf0ydY_AMtWmgR97J7RTLnO4XOZ7NecF-xgVb1WY2GopetZKybZevyJtyEcoKgfxb3lmTXVOPQ?purpose=fullsize)
+
+![Need NFC/RFID? Tomorrow Is Today in This Constant State of Innovation  | Analog Devices](https://images.openai.com/static-rsc-4/a7IE0mPXl2U8RcfwOn5GSkvR-DTnBX2pbNG8A-vpmVRS4ZFqUPVGfUZ3qQa28m10Pdfo61osYUrIbGPC-WpiuEvGP2Q6cOgGWGiv3H6WsBBxT-2aAaYHqxUkYUTLO5rJIC0Y2rieYAKYNXps7M-1DPWEYPHGXIDYwZ1kLGvc7zvcgQlmB_mhiJqNDslvV3hO?purpose=fullsize)
+
+![Librem5 5G is here! Modem Sim8202g tested successfully - Page 4 - Librem 5 - Purism community](https://images.openai.com/static-rsc-4/AWSzePNBecziXN9nUn9iZRuiWbvKOv8l3Jdkk717c8ziV7ZO5rDhhTn3dt8iklaDppOWdeG_vrYPxZZwdjkCZDNuB4EcBtOdMXQ6RSU22TAvIX3q5Vj9Fg6yjNn9Zu8BvcxmBheOKbEX-62odiMdh81bk4Z9JBaaiwHjB9587eqlkKmEBa3tvZ_B6aq9D7hi?purpose=fullsize)
+
+![蓝牙技术详解：协议栈、版本演进与应用-CSDN博客](https://images.openai.com/static-rsc-4/5-K9edPhEr35g8CbnJW_bWyryDMmHhe_UQW2rbJy6QhXubtbh36G7BmaPwcc0v-3axS9Vx-5LiF87x60Vt0tcJLO-vLuI_dgIdw-VxxdV2tbSn034tvhW3K4Pcq82EjI48bT5aULFilXcrYCzbHSCj6sN2o1gli2cLgYtVTFeXxNmqydncC6Pm_mMDHysf4W?purpose=fullsize)
+
+![PPT - Enhancing NFC Security: Standards, Threats & Countermeasures PowerPoint Presentation - ID:1692807](https://images.openai.com/static-rsc-4/C6V-c5Se3LY6Jsy6Z5o_PKogcQwyW5QbwNsaeE0uwTmaPlZnUBRgdbl5cMrOZe8c5cHbfdL0mgAFkfP55SI6o0Nz455ZY2iaWA2Tt2pRMZsNXOqCmPgRg4XEkHt5NOla8K6kn3oobXXIKnSO4mvHJgJmoSM44RH29LNt6uH4tQW59LqxYTQubiphHvDvL6o4?purpose=fullsize)
+
+![Snapdragon 8 Gen 4の部品配置図などの詳細仕様が流出か〜仕様が判明？ - iPhone Mania](https://images.openai.com/static-rsc-4/VMLWupeByWubO87KysLcsCPdwBhnzA5eKyTYD8-KJJpdxUv7coDmGCB0J3IOhf66lt4WpYqyVAyKvNV9o_c0Chm0GL7t6QZMUpEt8JwVx2sr5Efhp9OcEaUrbUHM42cmwuKNxLPmMrNVCakncA5blGFBo96AmoNBqX0vpB4VBBSupuVdqzSLdEsvX4aymVOc?purpose=fullsize)
+
+![8.10 Get started with bluetooth — SunFounder Pico 2 W Starter Kit for Raspberry Pi Pico 2 W  documentation](https://images.openai.com/static-rsc-4/0RD2hEiqsvWGDmDjqvFpTVL0RjUfcGD0EHMfvbcpsqiDaLc3shRP5JxyBSfFoe0JTtEXfgOd8halaqu0gY2KkLHWRz4jvpSxeoC-flTnMsR2tzEN-SrKyMJnv4e8fng8lal7H6rTB5C6ckWekL7Y3cA0sZTN4jgGEeXx5f5YIeLip_-10k0v_5OymKE1v_qH?purpose=fullsize)
+
+![NFC Tag Readers: Principles, Block Diagram, and Differences | RF Wireless World](https://images.openai.com/static-rsc-4/RsD_qK7KwL0KNkZfYr-jDdRT0Kw0_5MWQU3Nb7cPxlZxRNDNlgF-H7CsHxVI0jcfzSyMO25VwghVkn3ErV6leOFdhJse5aGbE4OE-ij2megXbHlO78OsNrmjJOnafdTQD_BEbzMjgbrxJt1qMFUehlBPpMEgJJYCnToy3DggM3pfcQ0rDriNI4jezUBocnKp?purpose=fullsize)
+
+![Qualcomm presenta el nuevo módem Snapdragon X55: 5G a 7Gbps para smartphones, tablets y PCs conectados](https://images.openai.com/static-rsc-4/2mPv0a4LjEaFM4jkYf3xgO2InQVBdMalpbklrzchamT2H0aS2pFu-dXplHAvy7fMkn9jdhWpGn5o6-IGYK31pd2B10PmQwKW6nx0NDLoTQA7DjcyxWwYsq4_cSsR56UZmxVrKD60qpX_l8Mcx2zuDdVaDFNXjWSEnUDlAdq5maIws_-I3sKp5BlYiFx15JWZ?purpose=fullsize)
+
+![Overview of  Bluetooth, BLE, their protocols and OSI layers](https://images.openai.com/static-rsc-4/YcQ50eBpDOCVmV-ZCor5MM50MZbTjs1AWK0ZEVRfKIh4qxgZ0bCh_xBsP3PQfgtuV9RNd9-L2rrKJ6eQJWBGb_yXwuuQbKMFXO0jopnRmuDZAZY1uklX3ma-9JpAA3YvStHx21NPqmPMsCsi-suURYByQdDKu2lUjPhb81rUWR6qdkQBw1jalTl4TKTMVWpC?purpose=fullsize)
+
+![NFC Chip Security Basics | NCC Group](https://images.openai.com/static-rsc-4/50GXt2-v0_BCwzRu5bGX4BWLpolwQNlO466utfpPBKFAEZaOOiBVLXpc9Wn7GwMxr9_O7asmK0vjA4n4MagyxNK_O25vk_XARXvyKljoSkcHqcA-LWSufXFjhrQN63ZDR5ouhl3s6VFmC_hGZTy-cwNmvCssjS_sUMnNSJw5JjRxyrFrjvtGU-zKpuN1Rex9?purpose=fullsize)
+
+![Advantages of 5G over 4G - IPLOOK](https://images.openai.com/static-rsc-4/YPoG0zesSabIwRW2taIx73IKHrhaLyzC4fZqbz0bQ7CC8Y4UDS-vBzTB7d7hGdhE6MRojM6Gik8enXPXU_iKdDD6rtQ4_g0Ky0ffKCEbNY19Yvj1RbxoWV-_xitVSgrju0WcnkQ63z3qjX2WeVv3w38K1w9zEOokBJFKpoURLJ2KVL2PQMx42C981Hw8-tnS?purpose=fullsize)
+
+| Device architecture | Potential vulnerabilities                                   |
+| ------------------- | ----------------------------------------------------------- |
+| Bluetooth device    | Pairing weaknesses, unauthorized connections                |
+| BLE device          | Weak pairing, insecure GATT permissions                     |
+| NFC reader          | Inadequate authentication, relay vulnerabilities            |
+| RFID reader         | Cloning, unauthorized tag access                            |
+| RFID tag            | Weak identity protection, data manipulation                 |
+| Cellular modem      | Modem firmware vulnerabilities, weak isolation              |
+| 4G device           | Protocol implementation weaknesses                          |
+| 5G device           | Authentication and network-slicing configuration weaknesses |
+| GPS receiver        | Signal spoofing, navigation manipulation                    |
+| Satellite terminal  | Weak access controls, insecure management                   |
+| Infrared device     | Replay vulnerabilities, inadequate command authentication   |
+| Zigbee device       | Weak key management, unauthorized joining                   |
+| Z-Wave device       | Pairing and authorization weaknesses                        |
+| LoRaWAN device      | Weak key management, replay protection failures             |
+| Wi-Fi device        | Authentication weaknesses, insecure configuration           |
+
+### 7\. Industrial and control device architectures
+
+![PLC Troubleshooting Guide: Fix PLC, HMI & Communication Issues (2026)
+ – BXLY PLC](https://images.openai.com/static-rsc-4/VuW92NZnwH3bu3fiPF8SNcp04CB88TvzlCF2KkJjO8aDP8s5PAFX9cgbggCluSEAaewU0L4zqXPzdwHb8mLs6wKcTPaB_1lVYEOL7j_VZB7PZnGueaGQQvO7aI_uRraFfRo3PcdmBnH5KWlW_6mdHK90lBo4vJInYvKXlC-dQnw3xLZftgAuKpD9cNm1jjYi?purpose=fullsize)
+
+![Architecture of industrial control system. | Download Scientific Diagram](https://images.openai.com/static-rsc-4/vhy33LtCtINU7uSwuoFFWT1SfK0JSC9KLvf3pZwg6RrzQCatat8_tcP5bzeWlBHO3NB-F8tKang9B-_767WiGkYucaNtrg88SRk5DvqtVITZfw5vEu4sWGNPNbz1TwB2s2V2-HpROFwGMjXMSI_AMVHmEfH7H38EA5B17kMNxuyT-54lp0dDn6EbKq1AZg2C?purpose=fullsize)
+
+![Robotcontrollers Robotics | Introductie robotica | ABB](https://images.openai.com/static-rsc-4/2GXMo25-gFAU8IMlAGRzSVGDs3cl8wH06pT4jDjAMqj9_IRZoc8nYRsH0X3GTOg1PWRTThbIQJYjhgACN6D0nQTzWA4yane03YnGci5tUBqkWCfUTmWmQlK6GqFgGX0SYVzMghKJ5nvQZrxbHCz72CI-Fcdwkm4l8mn1HOQIzomgU5tTdmb_YVXU0o5uSQG1?purpose=fullsize)
+
+![Processing SCADA Alarm Data Offline with ELK | by Patrick Berry | TDS Archive | Medium](https://images.openai.com/static-rsc-4/H8WI20KdWVF0nmRxuQvgEPIiOW1uun3jacEXyrNkA5Q9Y873Vn4FGdz02YkjSRoJ2rRur1srsctzier0ySVUDEC5XonYEakVjo7WCbGw0PU2krcgMoNIjbQeIE09jlLoIRAIzAeX50DLv_iLN7pdycOEz1_nusRfLQlz2gjqIMp7UyaC3qvmlYp74tbIqWpC?purpose=fullsize)
+
+![SSZTD23 Technical article | TI.com](https://images.openai.com/static-rsc-4/Ocg0R4CMASNp9y_xSpr2kOfSjxVrvl4bjalYTMhJtp-afaHJqOechdz5TEuR33G2K-mhEuVpzzq8vDTBKpJy5I3Gzdpx1ahayEwVwm930Si6SnVyzHeeQB8p0yL6twK8eZyRrPONC6GPDVaoKjTxzElzPTH3bnBoBFr_PQKAOQdVVfJWwydgkStcL00xFjob?purpose=fullsize)
+
+![What Is Cybersecurity Terms & Definitions | Trend Micro (US)](https://images.openai.com/static-rsc-4/SWqPn455Rls6ZnxEetmPlgbF6HJEPm8OdFnabHSz32Hfsb6aPIYF0kuSXrKdtvD6_BrVnnpOcNBcMdCpWe0KaHUZW8w9JfWkOV3q-5IH_VyL92sPctt3lqd-E08H3tP45vrOKdLnDvtvgNqlzjnBUH4ALl0bBwjaItz4p_wsJG0utz7k2Hl3rwwexmIArYbn?purpose=fullsize)
+
+![SSZTBA2 Technical article | TI.com](https://images.openai.com/static-rsc-4/mPLciiHi_K4bzNb5u76UHK2gtiOMdMu-w0qJ96ruLm6-45yip4szHDkDw4A6FnAKVKM2lBhh-oSijNzsflb6SmbszCAFvOiYpUsL2I6TPr7BP6xVTVD5g3N9-glNy_S_2BBk186eH-mwBBnhIjj1EJjAcXcE-jity5dzKKPAPPbTkhbjHPkaybY7mYRcgnS-?purpose=fullsize)
+
+![RC9 Robot Controller｜Technology｜Robotics｜DENSOWAVE](https://images.openai.com/static-rsc-4/_S4ySa4hyvfhxDCM_mOGQRSD7iLrxgeb3Sy60ekY3hrY_TKUxwW0P2I50uCNPBSgJdKtcajHgfSkpnn8xMpNQPL6e39U2j5ozqUVNnxe0vA7zOrG8C_nopKWOOVQkGHLlTNKfsc6Rz8GmuaJ8ejbgBsAiQMjVK71da1fOnwkDFBixsM6eUWOyFEI_GpkMgL-?purpose=fullsize)
+
+![Les Automates Programmables Industriels API PLC programmable logic](https://images.openai.com/static-rsc-4/1U4-D1qxh14JSMlHLiAucCirQ_oDzK6q1uFvppUvY6fKmTavA-S-yVbUBdiIuy135taIPl2tqb6pBtUGeG_DeleTJCeXlWwBfzNlyljv-9Avf6BkL9Fr8STTg5Xhcjn0mfqK14KendN3CaIpFH5HAGFln3A7WjFh6t5NhZKJbmVkgTumwd4Vj_8rXsokDAId?purpose=fullsize)
+
+![GRC2-V100 Robot Controller - NexCOBOT | Mouser](https://images.openai.com/static-rsc-4/l9p3c3_teQ_M69d-9o7SO3kHfnyiqOslyzx_x7-1tDwnrrHqJJBMWGCo_8xsNEnIZsZjgj6Qxgk2fugVG6kfP_B4W8piD-9mej1aMNkeVTBEgz7TCjOPa2rhzGC4uBE4Gjau1JiWA1pQDVI9odRb2XweOHyPGI9xafZ4q6AyxUm8LTq_-wfJJQCj_z83RVUA?purpose=fullsize)
+
+![Industrial control system (ICS) network architecture. | Download Scientific Diagram](https://images.openai.com/static-rsc-4/KKgMUEaKBMcmw08vE42qNX8fXlPL-EGTECvVnBiKEnKj73HMAB6MqP2yJyLDwAtmvSIyPwdUKt1IoCj3kSoOfybuZe-vmeRcnumNvvVLZR6WvPi4z1Sj1G-BPYCvdc6vhU7ZkUVodjAXmqfeAfdqmo0BOaTvhVISqA06HEVVf6AeSoKIaGyFt39ujbynDwHg?purpose=fullsize)
+
+![An Overview of Industrial Robots Control and Programming Approaches](https://images.openai.com/static-rsc-4/eGPdAosvwU2nwJosyyFVS-kDpSyTT3vDY3c5HD_vbIw7tR_JbHt3OpMJIwJ0h4C2on33mEkTYI1jWB52Osm6putxecn3UR5r6XiHSi0upYA50AcAQcHwceJf4GdfCAPl5E0CMn5134hSI0pwFplKMwCi1Wg-KiiPY8NKsl_FwocjtFkbs9i1dRCBGPhEGesd?purpose=fullsize)
+
+![SIOS](https://images.openai.com/static-rsc-4/lwYr332Bq2huzFEgvzqrukVy9i1NeFHfpSJXhnwcToVegYQhy7S249g6G1OEdR-irPPlID0eJh8E6kCai3NJfH76WeQZU2W-JEYStrbCJ_dip1QZfvH8j1SVLEZU0A0pm-TGR7-V_6ybPMdeB8ysMkRbVt85lZAIRlUqiSBz7h9oSLWfKhGNbM3bigbEhWn_?purpose=fullsize)
+
+| Device architecture            | Potential vulnerabilities                                  |
+| ------------------------------ | ---------------------------------------------------------- |
+| PLC                            | Unauthorized control, insecure programming interfaces      |
+| HMI                            | Weak authentication, sensitive information disclosure      |
+| SCADA controller               | Insecure remote access, command authorization failures     |
+| DCS controller                 | Insecure control communication, configuration weaknesses   |
+| Industrial gateway             | Protocol translation flaws, weak authentication            |
+| Industrial sensor              | Data spoofing, insecure telemetry                          |
+| Industrial actuator            | Unauthorized command execution                             |
+| CNC controller                 | Insecure control interfaces, firmware weaknesses           |
+| Robotic controller             | Unauthorized movement commands, insecure safety boundaries |
+| RTU                            | Weak authentication, insecure telemetry                    |
+| Smart meter                    | Meter manipulation, data integrity failures                |
+| Building automation controller | Unauthorized environmental control, weak segmentation      |
+
+### 8\. Automotive device architectures
+
+![Automobile Can Bus Network Security And Vulnerabilities – Softwareg.com.au](https://images.openai.com/static-rsc-4/RUZz5_DTOhwjP3CEYP3Vc1ymHKOP1xgr00N2oR9clWhPGjr23rGInqhB_tgt-XwOIy-8gR-izpe4N1tJnOSc_24YOMf0VyiObbKT2nXWYbzsLwloVmslwB-yCspoDfRyN2Ryu4IzIliSc45uOtoP8gr_DAYqVQ7gdo2jeNQpUoRzmhb8hXpeaXMJFqjoeAJh?purpose=fullsize)
+
+![In-Vehicle Infotainment System Overview](https://images.openai.com/static-rsc-4/79MwQ7scBGUOy_bYpUED7ltlvDy_AZtxmmoxZvXPzeaQl338EuuQbaR5XKBTEZldznVXZYsckyTtwHH4ogqSDouky3Ehv3DC03u_rVyec63SRa13GDtB7QHDlvXTHck8wbIaCjPn6kQHHxeRVia0_h6Q1rE6E7zh8saNWhDBsiWKJ7aIdz_GpAICjN9r2H4r?purpose=fullsize)
+
+![ADAS ECU (Advanced Driver Assist Systems ECU) | Automotive - AD/ADAS | Murata Manufacturing Co., Ltd.](https://images.openai.com/static-rsc-4/_TbXijw2N4n3KGSPTUeXGl-mivAdrIBgr7U5h8Fk9j1yUew7Eo_oMlV0Nl32ltMNH0TPL3OmItVCsaAwzz5yzAS0wRMOzz_PJr4LsjdZnc94uv5Jq3sTusC9DTDZBFMPo_NU_vAQr0yZIxoPIyDApSjQprWs0-HmhXYb-sjPb6He_FR7nWUCEgZEKe_mfOts?purpose=fullsize)
+
+![Top Leading Automotive Embedded Software Development Company](https://images.openai.com/static-rsc-4/CnKe0gMwfCGonLZokJEw9VOTqkOPfUZzFbB8j4UMn3jlTWM3SxZO1a1YWvqedLZKpxcMra301si-5poMLE5IBkXKhZCvM6lbyxY4hCI-WCtMFb8ifUVItKuHXSuzapJDIsTRe19SDwS3yDmRAM_VdvHYnt9A6O8CjDJg-SP1BF7VZqc0fdFtwC8xg4O9-hA6?purpose=fullsize)
+
+![Evolution of in-vehicle infotainment systems, part 2 | Micron Technology Inc.](https://images.openai.com/static-rsc-4/dhgiNWvZEVb5fceWWXSH64Z8L3Hlmt7yf2bnS1aKSLyXTvvQBf7UJeJwepsxGOsW4h_KSh2LX9klBXjf6P_aw06hLRDv9cqg3Av8pm-QjT65y-vAGZ-nDxs1O3c9ERmvMtOmIP95xKNDVfRkA60rIm0woza0WKHmkkB5qPXzMD1Mc11JOWjLr4mbk_Krg_Sv?purpose=fullsize)
+
+![Advanced driver assistance systems and solutions for enhancing vehicle safety](https://images.openai.com/static-rsc-4/9EgTd6rtGVW3e2oD3b5ucfblxlJX1ewpPUTyYiTNeM8lqHeM1ZGFHDnsYAB0odo1NLkISMHAPd3ORcR572-7x1S_1hT4zwYRRE6f1wf2aSNs6SRbvKwN_icZrle0V5QJxja-ks8TaQgx_Aj-8LBJa4F71fMSbvuVmCrWsYZeTdp61dG7bK7ojUPI_6Su_s_T?purpose=fullsize)
+
+![Continental working on cost-efficient ADAS tech for Indian carmakers | Autocar Professional](https://images.openai.com/static-rsc-4/-2gEMPFtjlwAyPRy-jXaOh18u7JRJxrGrJVhNLFIMhXZDrYeyMEiC1neY_p9oYoenaT2bBLjqICgL8TUx00vzRZdPsSpgwr4Gw9ESzkiXb4JlfQ9p_UwyQ9Xl_mSUFSCCn178lRocDP8jMzDqMDKKQU5RHcAjjWTmmWk-bxYeyzwu5Sfv5bnlL1X6CahYNP0?purpose=fullsize)
+
+![【產業動態】MIPI A-PHY 規範及汽車領域中的應用](https://images.openai.com/static-rsc-4/49FYouv0Y7Hri1tOLs3FFweWsyH-SlyHGdoiHiJo1qL_V3HUONeWFmEUKzuk9ABFKtTldNhOmiGUtBoGqspBUkSx_h6bQWVHfbuZwVqjuIxdW6FJD818M0_LT6B9-LDPrYj4wi2DNIRIxEmymLWLiJfgcnPgjbRUHQtPuNDxdKoz19_I13kLklUXN7O5mbCP?purpose=fullsize)
+
+![ADAS/AD控制器模块开发--系统架构设计及通用需求定义](https://images.openai.com/static-rsc-4/JPbEcNV4oya_-PCwyFharQpulW7pSGxqmDP59oTgO67ZUI3GJeIirBNP7fMHswAYXgGxHw4EJLtTH2CLM1Qer_gWpkaj8ZRqWSVxUXtph-1_-XqqlkB4cM_WZHT0OC-jG-rUg6kdSGwke7RDzNBYW0UJulgdWWtkqHzUQx63Enytu_ZTnl_RBbJsM_8eluQN?purpose=fullsize)
+
+![DIY CAN Bus Vehicle Sensor](https://images.openai.com/static-rsc-4/sjqh6fJNXQmN6VYqZoL9rR7w72ioKrNpxXQh7ABdh3JgMZll6rqJ8L1Bc8X2hgCGNhgoCWk5nPfQ-9VZpwubIaiELpaSyIpgydxH8XfSyNHrGXRUl7hn-HTMORlfPw__uqsC01JOgwGdwCjUVs6czbqNcl9TSn-rLWuAQhdrrMmpFk0nr2nWpq9x7aN0fN7H?purpose=fullsize)
+
+![Automotive Software Development Process: A Complete Guide](https://images.openai.com/static-rsc-4/BrYt0y2YwsildGJIfZ7xOOKP3jlIb-xfZS8t1TszKASDGjLwb6xzZfDmvW1L0pawxMiIFX1Ox4QDX4YvFmrOLUnU14Tcmq3shTe6HtkcUdEtmLVTUpzcK5DikPvKQHvwOuj-GRKO0fV8vefW63xVNvjDlVgdIN6x0d_XvECEHXnuQ_w1bcg9vrqchBYGvq9K?purpose=fullsize)
+
+![With a Vision of a “Collision-free Future,” TI Unveils mmWave Radar Sensor - News](https://images.openai.com/static-rsc-4/mK8JWlq5zJddwzTzZaJlJNg6BRAtFn_bMYUFJdKDwx6YJkcVOE0Z45TqWCXOWeGHWiOgp1HopRpoZzbgNAF1RCv10PNUu-Tf83IZef3uxrtZYYuM3hfmC0sCjafkLdS6FDBFPJWLFPdocXU4_5KYdAHgXrMqkM7eaKTW9fIM_dWbUP_PCCTTJ_ZmYwxPKmf7?purpose=fullsize)
+
+| Device architecture       | Potential vulnerabilities                            |
+| ------------------------- | ---------------------------------------------------- |
+| ECU                       | Firmware vulnerabilities, insecure diagnostics       |
+| CAN bus controller        | Message spoofing, missing message authentication     |
+| Automotive gateway        | Network segmentation failures                        |
+| Infotainment system       | Application vulnerabilities, insecure connectivity   |
+| Telematics control unit   | Remote access weaknesses, authentication failures    |
+| ADAS controller           | Sensor spoofing, perception weaknesses               |
+| GPS navigation unit       | Location spoofing, insecure updates                  |
+| OBD-II interface          | Unauthorized diagnostic access                       |
+| Vehicle keyless entry     | Relay attacks, authentication weaknesses             |
+| EV charging controller    | Insecure charging authorization, protocol weaknesses |
+| Battery management system | Sensor manipulation, insecure control interfaces     |
+
+### 9\. Hardware security architectures
+
+![Cisco Compute Security Overview White Paper - Cisco](https://images.openai.com/static-rsc-4/zjLtCYbxqCaha-kxg0TVQV_MZfYYMXilFeVLcF3PCFH48JiGaJBlO3lXQWMT8MIoHLIyWsVsmYjvXS1Y_WwgABrgRrZvYbKp7Qzi3kpQ-4k157ezEIn8TKCf6vjGYer-tZLr-URKVYxNklhzVJ1hejiUCH3XSSmtan8m5eho4BKWMZaFECn5XuQwjGnpY70J?purpose=fullsize)
+
+![Ios Secure Enclave Vs Keychain at Deborah Mcgee blog](https://images.openai.com/static-rsc-4/exqYIw8dQxh5oHj2f-Mx1lApgA5BzUTS7hw9yqvFMmjus44MJrt2ado6xDn0KIERqFUl4Atm_VNdHKOiLTc0SVBXlirUEd1iNJJCqiUwpBoFSvgzksTx-6SBrHU-zX-3-_Hrw02ULusqEB4y6jqBj6g4o-v21V9gcozdahNvm6daUGJ1aeKBcg4Whu6haFWz?purpose=fullsize)
+
+![Certifications and Collabs: Chipmakers Advance the Automotive Market - News](https://images.openai.com/static-rsc-4/vod4iwAikRQq_mhGYKwE2vPRaTVF_8Cmky_L_rxPieaDTTDadBY-SnOjhq1kbVU9UG0Fuz6aONBsnQY8s-S5CQXfqzq6aiZpVPiLLsaxfOegK7blgeUbHJWeZ40ApYPshW8oTdIQihmpZE_ONdT2gUDj_qh_LswE1gLkNbVZyLW6nxZHueIBJ39tQIs1Rqk8?purpose=fullsize)
+
+![MSI TPM 2.0 Trusted Platform Module – FirstShop](https://images.openai.com/static-rsc-4/ju370aK0tgIWo9CSS9ywtUV-D8ixj3Xn38Y5U1Iy-RJ4_Cqc7lJXrAsGezqr0qBxbBxR9ZWaNNja8Li5KZf6KNut7i7wllY-8sDx9vuzjTzz2AawjqQThVzH1zpZnC6yX3BHI8PaGhMD1CDLeGqBa9Aj06tkHA1OmOxIut67RPqR7zq-tA3a_UbDyzk3s8vx?purpose=fullsize)
+
+![Definition Hardware Root Of Trust at Melvin Murillo blog](https://images.openai.com/static-rsc-4/7pZa0Z7lGPsM_inwQINbYQclMQNE1Tknr9ioCvv4_MalnSvX9eneHqjwqqLOxjlbG1gqZwwbAvgXliPyR-i2gS3-c2hO1ztJ92YGqykPcq6pSha-2BCTffVVrebYQvNMpwxqBddVIzJVGWgtkbZvIVDerFvCpcAhJZ4zPcHza7pndmfmwTaQstqk3GJCAgPP?purpose=fullsize)
+
+![Secure Boot](https://images.openai.com/static-rsc-4/6R-oM2rIiGSp8tMa5nNfzUFcji5rXuzfvXkY3CnDOogGTZx1SCW7Nh09NKRRLNf3AU1Q5v6rhDqtVv6XnpMMJ8PZ2MiiQO4o-CmVE8_t0DJXgZa77CBlRVvKSc1loBGY-6AD2lTL0Yz2Wr5g7Om26esWee30QrsjGctJeyjECzo0TEwycmiQBc6eQ6f0KHS4?purpose=fullsize)
+
+![Verwendung des TPM in Windows | Microsoft Learn](https://images.openai.com/static-rsc-4/li53clD2T2gkD9x6kCfKEIFdxk9jVWdlQdrZXJsRe-WUogdyrEQRx11Q8XCfRvU5gwHKRJ30PlKdBnotJmorj-YDopTcKdjauNP0cezj21d8tBmjm5Vi474hgI_R2F2-4j3J12fvOnjT_cGpn13Xh9eutGLJLLuKVxZ8EjrXbjSFdAsJ2SQZoMI4ed_qffKm?purpose=fullsize)
+
+![Proview Global Co., Ltd.](https://images.openai.com/static-rsc-4/OTZJPqqPFQ-iLMWeVyKm0EcoV_v8kq_EHK3lyJoui3jPvv5bTATJiE0mPjv7EwU26d-Rmeho2ACaluMONC1rrXeKlIQK4VGZCwyoyRnFMaDIpq0eSf66aIIL3daMDZIDgU7HgaLiqlw5yoz_zF9ErjG89LvBMnFIi3qCGCbe5eV-a27fSDasomQIVwGed62q?purpose=fullsize)
+
+![TPM / HSM Modules](https://images.openai.com/static-rsc-4/DhXwnnEHg9tMems9uvmDyu-9evkfBhKTfONhaj4wUdDL6T69S1YHJJ-j9sRP3AaYukGPFUi0_OMNFH0a0Zy5Nrvlt5SCMg1LNza1Mkr4Ilb_dotZMPCqOG_Yfni1xCmpG6WcUj4Jd5pWroM2e0_APGcGeoZksIusBEm9vF6pjvtInkryx6CEB7yyfRuxkvt4?purpose=fullsize)
+
+![MSI/Intel Boot Guard private key leak](https://images.openai.com/static-rsc-4/IweCVvsnsEmL_UwK1Atmji0uLhhoOom55q9wlJrxWxCfC6qzKlly9WbuGtXddausP7gB2KV7EyNqpgeBz5eIeGfhI_yIujtFY5Ab0gXgUBlrNDW1twROv8OUkJYnnHXtwKYy-lYrXpGWJpLViQWew-UIpWtE8A0NcSY9wQ8JqRf92ZThRMQsKYP0vWnN7OY6?purpose=fullsize)
+
+![Hackers Often Target Flash Memory. New NOR Flash Devices Introduce Extra Layers of Protection - News](https://images.openai.com/static-rsc-4/z1qOgo6RRkLwuy4drk8Nq10kYZy1BTrKfS7AlpYWcas0XXq6eh-R3r9hbhfr61nnmN77CXaTvVnpH-xA6WiwLlLWTfOurXa-kEUu36QfP-o2t-8gqSvpSwrkcNF3lL-WsosHfwPoab_tO5dqTMd7eypMJ2oNzpqalHlpLN-PrpCHkabfaA0Jlj7ayaKQi5uE?purpose=fullsize)
+
+| Device architecture           | Potential vulnerabilities                               |
+| ----------------------------- | ------------------------------------------------------- |
+| TPM                           | Incorrect provisioning, weak authorization policies     |
+| Secure Element                | Insecure applet permissions, key-management failures    |
+| HSM                           | Weak administration, cryptographic implementation flaws |
+| Hardware Root of Trust        | Incorrect trust establishment, verification failures    |
+| Secure Boot                   | Signature verification bypass, insecure key management  |
+| Trusted Execution Environment | Isolation failures, implementation vulnerabilities      |
+| ARM TrustZone                 | Secure-world isolation failures                         |
+| Intel SGX                     | Enclave implementation flaws, side-channel leakage      |
+| Hardware debugger             | Unauthorized debug access, exposed secrets              |
+| JTAG interface                | Insecure debug permissions, firmware exposure           |
+| SPI flash                     | Insecure firmware storage, inadequate write protection  |
+| Boot ROM                      | Boot-chain vulnerabilities, incorrect verification      |
+
+### 10\. Server and data-center device architectures
+
+![HPE ProLiant DL360 (G10) Plus 5315Y 3.2GHz 8 Core 1P 32GB-R MR416I-A NC 8SFF 800W PS Server | P55243-B21 - Express Computer Systems](https://images.openai.com/static-rsc-4/ZfyzRpJlVvEj9Zhs2wz_E8xsVpDWDzHhXs5uk57D0lxgV4VzCE0xPV7GF0u7zKUCk01lytP2GTlC2NRQrKsqUWYF6ZiIxIsnxBkjjspl3lRBXxw7e0-9A8waoFGla7WFI3KvyUVh1IihiB5LCclzxXLIdut0Xj7RkdoKZzJPinah76afUV7Sjw-yXBl5S21V?purpose=fullsize)
+
+![IO Virtualization for Fujitsu PRIMERGY Rack and Blade Server (VIOM) - Fujitsu Indonesia](https://images.openai.com/static-rsc-4/Q1Vmjo4fjBUrvNgVVdYtH7eNn3tPUJMdogTa2klqkpEBX2Jlx1LsQnzlBHoNrLguJWw189UJEShBk2DdpddDaIRq3Z7aL61hQkTagmOuFLk3ctPsUY1pDP-zyhMBTK-6sK8CI9Qf_Zr6GaFl5ioNgpRA3CixTUOyLDo8tJ4Ze1pRDY8G2IygnMFWI37To9gA?purpose=fullsize)
+
+![G894-SD3-AAX7 | GPU-Server - GIGABYTE 技嘉科技](https://images.openai.com/static-rsc-4/rujRPiG72kChtrXnu629YCNxhIWZfoykpUH9wwmMua1a5_sk3cpySw5cDcbPkfjnLYwuuKQJQuwPFmkeVGamW3euIhjTzErQGZpitjV2ft1lwL2pisl3oLn-OxsrJgyNRDfwYihsm_Eq5TMmbt6rBi3VLH0QzEpXf6f54Mc0UBqQzj7ba7CwaSG15rW9WEwZ?purpose=fullsize)
+
+![Новости по тегу: epyc, страница 1 / ServerNews](https://images.openai.com/static-rsc-4/KIxtMuyQVgwazNYwxOBmpjG4pt0FrENAIBEwD3jF5Jlo0bIGh4fSn8KnmGaCX1ymvG60q8TklOMwF3Ii57UkBI45KPixONOxGraKjndp0PunikY5dpao52sXPaSpbt9I8qEU55jb3s8INsCaO5AQccH7PK9FG9N5Hn_ZStNhi6HghtisnwSpp-QL_VtqC62q?purpose=fullsize)
+
+![ASCII.jp：フォームファクターで分類するx86サーバー (2/3)](https://images.openai.com/static-rsc-4/D6_rFWcNSUJtpOqwjQkgb5LiSGavgvF3P3eY0o8DKOhc-btvZ4eMDdJRp8Oa3WG3rUwL0SsovWo2L8WtEP24X-1lw-ay7UIgD7TtMIq9esenQTN4dQS4dS5iyPUYRzwnAY2TX0htidTu3eMWzDRV-3BMKgDLn4YQoeywkIhfc9EzU5GFAHomZtfXImNb1YSu?purpose=fullsize)
+
+![](https://images.openai.com/static-rsc-4/jmATEXCidxm0vWSz36UrC-XzhVzMyKbkRMXsFkpIbhn0dLeALSYQbp3qhMou-NG5vrTGy21KE9WmPYA8_dqxAMmkFXi435mGBfhyTTSTPVg49fHNgiwcwU5jPVk_1IBCL0n_41Q8R74fdII8tX_Gv5sPmivkfMWXNDOgGQxVO-lOnLT_5QjoQ4FRWls-DY08?purpose=fullsize)
+
+![Dell PowerEdge R550 Rack Server Chassis (16 x 2.5")
+
+  - ECS](https://images.openai.com/static-rsc-4/Q1RCqv6pgkDEtnbDBAb-rdfasFOlF3L5g_W3NymXBlkdHGLIjqwnCRuBmMR4Ahh8n7hj4I4sGvmp9HaR_EyFPJCGnNKy6t4-0CWc0n3vklZQ2xEIMwu0MHfUs-igeAl4fUFW63pfLjo3uvYzBC6dppkIPrp6-NJr5pVWasAASSPIowZ0_5yPNp7oFbMom4Pn?purpose=fullsize)
+
+![Shared I/O – The Future of Blade Servers? | Blades Made Simple](https://images.openai.com/static-rsc-4/BXRQuaRRtSwqfdcSic-qhkSbhwzcIWwRNDb8v2PclxwgO3KZdF-Kkg5rghgZk_kliSYHscMcszR2BK-Wsg96pWd68Mewdpbh82sBtIjdpeo9NpBn5ZDPXJ_y3yl8LW2LFCH88j_4KesW8vhWJE0-Kk1YtcwPJXV5lvxXnYdS3zPuR_ZMsVY0oeGS-iS6Xj9Y?purpose=fullsize)
+
+![Asus | Product Apipage](https://images.openai.com/static-rsc-4/FsK1eIVOsBkAxHHCPxgXQUUwHtHPCfeA2d9jPDiBB3FcIwApHn6Mj4FMtNneQjQg_djDDXH_uBAHzUtrr6LPKWK2nWCF6vpTsvkCvVXXYjVUGxIUdYVAPqHvUo8WtJCP-uYZS9e7a_c3mjBW3MCdDn-nkgrFVVWl7F3Mz44XfkFnZmDRZr3Zj2uInjs4VprI?purpose=fullsize)
+
+![Cisco UCS C220 M6 Rack Server CTO
+
+  - ECS](https://images.openai.com/static-rsc-4/FIBbQbuUNicxHzjDPPZrcwIkwGrNM1Q3QHWtwtal7dZBDeSrlHyZPcRptJ-FZCrR7KAvS4_rNKJDT0Sq481pm1uhpXIJMAyX_xx48dtN9VGBnhVpq3YsXBJPps7se99ezvZJgajl0fkuRiVXQrcTYLCKRkWfX_Aqxd6e0WydpDcJWURSI8x_3j1W0h5Jmty-?purpose=fullsize)
+
+![Block Diagram -   Sun Netra CP3270 ATCA  Blade Server](https://images.openai.com/static-rsc-4/DzrUSOeuN0JqQwcmxUJ5xdq8HBdKDOqnOki_sxXGmCP71e51dn-_hzD-0HbnZ6C6jDbsUW6qhPpY0cw3UI6lk3weJ0u0IzZzCNk-3rowf6Z28TPEnOSH7GK48B8bql2w4ZoDRkC_jKUPa9GhCS7BWbB3ZuwPIDE8QZy8W0VcBpFPTxHBJf2kPFjKMGENvGLv?purpose=fullsize)
+
+![搭配24臺NVMe SSD與4張PCIe卡，營邦新款2U伺服器上場 | iThome](https://images.openai.com/static-rsc-4/fgLRkL15ynAWkuoktsJBms6nUZ1575xBAnM4KZiXjYl6MVPij5LIUEzDvA3smjL9N4O5K1Q8ckzzzXBS3vWLZD86iwZc7f_MOSYHIykOqGJg2XVe3zdJloFj_cRZLNDUY0K5hgOaujdYAsN5abmgP2pEqW0aLI80_unvRkA4WeWu4mazjiUhDULtRa7yObs3?purpose=fullsize)
+
+![Data Center | Initiatives for Social Issues | Company | Epson Crystal Device](https://images.openai.com/static-rsc-4/t1v4WXCnI0sogt41fgXqsQ5jbueFWM7N1hVQ0KPvODdjC6M3lzbOw2az3QR1ieyFnHdXVU9WIYX2-O5uo3_1NGY5W6faWUPcsA25sjXQ56ZB_fn5TDeZreHigN4M1Tiyc5MfCnFE4JUDDSI5LJ6VctYQH8Zk_8CtctfItpd9Az8pVRuUabKK2J3XYWol9Af3?purpose=fullsize)
+
+| Device architecture          | Potential vulnerabilities                          |
+| ---------------------------- | -------------------------------------------------- |
+| Rack server                  | Exposed management interfaces, insecure firmware   |
+| Blade server                 | Shared-resource isolation failures                 |
+| Tower server                 | Weak physical security, privilege escalation       |
+| GPU server                   | Driver vulnerabilities, memory isolation failures  |
+| Storage server               | Unauthorized data access, insecure replication     |
+| Virtualization host          | Hypervisor vulnerabilities, VM escape              |
+| BMC / IPMI                   | Weak management authentication, exposed interfaces |
+| Remote management controller | Unauthorized remote administration                 |
+| Server motherboard           | Firmware vulnerabilities, insecure boot            |
+| Hardware accelerator         | DMA attacks, insecure device isolation             |
+
+### 11\. Peripheral device architectures
+
+![Quels composants utilisons nous dans la fabrication de nos clés USB?](https://images.openai.com/static-rsc-4/aFuKgEJA-XbaGlrZGJqQb-hYsJG_184WERG7cdPv12Z1RX9NC93GlX1SllOHqCaIahbuZcMhmYvs7xsI9bn6FeJl8b1ViPkyXLbCIxqj_IqEMxBSNtj-C-aYvS2vO3YuZBc6hDLgTBS8TmcKPuGIIb6sL7NRs9o_B39t4TDFB66dgtd2K1Bv0syfAXxi4Yzd?purpose=fullsize)
+
+![DIY keyboards (and how keyboards work)](https://images.openai.com/static-rsc-4/HL5YwsDt9HeDdEz34Mr9Qiui0Xf1MlLNyIU0l6AkhrudB3au0ArjTF8tVCTijdgkcraNy1ps-N4tQJVJDCg_SF46MeYwRM3xHr5-kq_WggKmZWtqNrwfVyhKJ6LUFvfzOPZB4Egiw6H1Vp1WZo-I2BTWQFwqJe-V_mcqbpWYc4WL_QmJ9UwPIp5GyD8T8-to?purpose=fullsize)
+
+![mi blogger: Diagrama De Bloques Impresora de Inyeccion](https://images.openai.com/static-rsc-4/QUEt-ZAtg2WtuQDa6DsUr5HGKJoF-CJRp_GHvp3DN1yo0Nw64eLD1oE-ccncTbhw2ARA-t-54BYUUGwmlo3lmnbFeYSCnb_iafEpku9zpYhoNwwJG3hfdwj9ze02GNzqOd911C5cpiGaNQJkZ6Sm34_ZTg3DOe0UQqGSGNJm2FpyuqxWWYOiXfP0sFJeyWnS?purpose=fullsize)
+
+![Alcor No Longer Developing USB Controllers - Nexcopy](https://images.openai.com/static-rsc-4/mu40aVUrrPumfZv4UVw1scmm1Ea2GDexoVNHcooZVVwCv8f-wPcvGMblKyCS675OTSYFP4Rd3SFODc4ytj9uLGfobzt72cRGXvDzae0vKGVIu2jmlo8pfOkDQ_w1xhfdJZB4l_uXyBPhXErhZhJw_Ie6_CYdVtOFWROEu-grKCPWCvfrvT32Ekbrq67m60CY?purpose=fullsize)
+
+![XMIT Reviews: Topre Realforce R2 (PFU Limited Edition) - Deskthority](https://images.openai.com/static-rsc-4/vuUI4GVwe_xGAGGlGzP16mROE4iQsu9yYi1DQ04zLEKpaqGCg9mKupvCe22bqkU_T4Ly2tIEK43iYBqPSx4OknfAyDW4KGEcdELsdowShxeAMqKDoi-TW4qYa197khMCbJ3Ho_O-CZdGm7JE_x6WZV27oaL2e0_vik7ADxi3FtcJytr5gXVf53BFK0y-Q56e?purpose=fullsize)
+
+![CLX 3305 Blok şema - printerservis](https://images.openai.com/static-rsc-4/k5uuxTw3PG6tNBm5rk4KcVI3WTzuXxVGdjqLhohnV5CeAdlMQ2Ptpq8yDLfHEQKvrO4chPp88ZJ8AiVK45WbTuF036nntZfDB5TaOT4VDxtv7F-HIj53NCHegGK9WFs7IBXqdj1z4xyM5nnHzAZBePSpSEFG6XmiAx4s4jLxO7KX8c4uSIt1yo-7dfRmiXVa?purpose=fullsize)
+
+![FL5502 - 4-Port USB 3.2 Gen 2 Hub Controller - Parade Technologies, Ltd.](https://images.openai.com/static-rsc-4/VjoHdZtfeKROFlfuL8_HsXbBQYGppDEf99ILbyW2euhlUGUtKGOJAT_4ChWWDCPMyyShyz95FV5nKuSm77Za80dCCAAZLSt00nT2BysUmrXTEvXM5EQeR0OnOu7mZKqjZC7hSzW9urVbHNYD23P575H8Nh8xNvuYkOM6lLdx6OOuu1ZQA859swQfCBHbKCZH?purpose=fullsize)
+
+![PPT - Introduction to Mechatronics and Measurement Systems PowerPoint Presentation - ID:9616362](https://images.openai.com/static-rsc-4/J5x9d_xW0J4-0Fw1sESlz6irIebvcDHwGF4qUun5_CjZBupOWsM0w6wzcDRzlab98q4x7OZCW_AMwbqVtOmi5zD-OCcn9dHCDIzCPinMD1LbEJqsx5C7NsSpcbkC6Xtf2H459Oi1tfDu-DX49KLirRZkzq4d6ofRcZ5chRzkkM_qG_xYS7V79vnhyNBaPlrC?purpose=fullsize)
+
+![Wnętrze drukarki HP PSC1410, analiza i emulacja firmware ze środka na systemie Windows](https://images.openai.com/static-rsc-4/BnPP0leQ8ww6ZfSE3h8ItX4Dm8EIdxPQnSxgAPgRZHC_Wt2gSErEvcjuP9KS-Da7BK19lM7jvQmMW2v8zQKlfnxFG6U_qXPy9-JD5ZelUPpB5B0Q1rXohYc3SVXqlYdwXPXJ09HwCYl1IgivXRddHTcFPuXm2r7y08ATRVs18P2MpSZGNNrxUfchR2FAxNsx?purpose=fullsize)
+
+![USB Controller | NAND Flash Controllers](https://images.openai.com/static-rsc-4/EPvCwrzmM1S_--7kRWpjRrFRFznTJX6kgJnFgd95yra3F0hsuWk-eqdtWC8ZZPpTKIV44rMqo9KuP2uB2eZAA2YmQgAeLrT9emCB60qGwLqgZF0COJXDt5wiDYzOjXsrgz3tfUzuLKytZyIuoTsV97At80UP6DTmmczA58gssaEW3HgBL2IckJGajvZH_KaU?purpose=fullsize)
+
+![NMB-Hi-Tek-Gen2-XT-038681-Internals — PICRYL - Public Domain Media Search Engine](https://images.openai.com/static-rsc-4/kj3_4EEo4uyliMOiqmd-APiB608B5E3uG0a1hLEl956MzuL6cxoZlQs1S8-ryCDUqQ8QDlQWHvLaGctmN6kzYL27YZb8rXB5PCr8l5P69Op5a4S3QjfH5jx7m3n5zLA2sMQHv_cDoHQWaQhOsItErzjKYnSUVNQFumLq9Cha2UY7TfZeYEeaOac6eHvWYwBX?purpose=fullsize)
+
+![Printer | Application - STMicroelectronics](https://images.openai.com/static-rsc-4/4RxWvhnizbzKx2HHfMxaf7dxa1Mk3NkRgKbL-pIk63rNx894drZ5bAyntPCf-SwA7VLiDhhhDGSFCX_zG0bhHZFtonco-OkNb4VEtLa5ntoEw8tggrrGF4VWoyS3ORYqdAR1wwf6TuRhUpADsK7OiNRjEvSQ3BIwl8qLSU5_OzWJFbLwb_I1DMWdHDg7tCX8?purpose=fullsize)
+
+| Device architecture   | Potential vulnerabilities                            |
+| --------------------- | ---------------------------------------------------- |
+| USB keyboard          | Malicious HID behavior, unauthorized input injection |
+| USB mouse             | Malicious firmware, device impersonation             |
+| USB hub               | Device enumeration weaknesses                        |
+| Printer               | Exposed management interfaces, insecure print jobs   |
+| Scanner               | Insecure firmware, unauthorized data access          |
+| Webcam                | Unauthorized access, privacy exposure                |
+| Microphone            | Unauthorized recording, permission failures          |
+| Monitor               | Firmware vulnerabilities, insecure management        |
+| Docking station       | DMA exposure, firmware weaknesses                    |
+| External audio device | Insecure Bluetooth or USB communication              |
+
+### 12\. Medical device architectures
+
+![Block Diagram of an Infusion Pump](https://images.openai.com/static-rsc-4/pBnv5pVsNbH3_PkzoGqSzTzQU3lHdG9dqrQedlcmBwzfUpwHPcbV88EF7XK8pTUl6JUHbI9IWOidWXPR1wgHt-GEQN23xx7_oza_KYslfhmiroTqpMb6uRRVgehAKgVCxS2CeEvOY0eMQkAD_nySkfGsSxYwJ3jxgkbHdYbiJDxZmjcupa2VlxXBiFD8YCb0?purpose=fullsize)
+
+![Patient Monitor Block Diagram - NXP Community](https://images.openai.com/static-rsc-4/uMFA7WSL33co2o8JdboRrmqrPhNjm6-ndDz-GuNcUFj3a1P9TAXz-KcGDZY6vkX_yHdVt16Q8tCT__XelWWeuZV9-N1WJr5HJL-YSDcudzUdd49l1xKomyJdy3Lq5EAqHgZ0i0chjRhg904I2wN81XMGFLLg973OKGhw589st1IVSiz0yAiOuyhTnDAUAXRu?purpose=fullsize)
+
+![Magnetic Resonance Imaging Instrumentation • Magnetic Resonance in Medicine – The Basics – by Peter A. Rinck | NMR MR MRI | Essentials, introduction, basic principles, facts, history | The primer of EMRF/TRTF.](https://images.openai.com/static-rsc-4/EZnef3LAwprB7TRQUlxAGZWepckPMA9h-0S1J83yxbCF94IQ3F9ufAqsyGXCaXgNnA-LAP-5vv45GvhlolpGMqWmGIOriQ25xyxYyC_JlkP4GBVS5fisGEvLajQkqM8hYYd5-dh5dXCgZ-OF2HNNbbPuGCyYZU4Kz58mLkTdYUHETEcz8EkEAN-onCeTU-xb?purpose=fullsize)
+
+![Drug Pump's Security Flaw Lets Hackers Raise Dose Limits | WIRED](https://images.openai.com/static-rsc-4/umVMh4XQL2OKMbI2RzQlZaE40_uArC8gnxxjvd55xRC4g2NEIkQfxPkW1YNKqv1Ypmy9QpMt-A5MNLhU-ZuwEnEzYOGGQSrlC6NkT_zLgsjNBlsA784-OMvpkk5UtZz9x2xdiKE9aDERq9RMSTC9x0xqYuYmihUI4uTQGpQgJluPLCsnnFz_upWHD0Wjiana?purpose=fullsize)
+
+![Project 1](https://images.openai.com/static-rsc-4/U1PDGT5nR9X0dLPditdDFXotTpugXt7pf8OphM3L7oAPK2bxirP0I-bQjWZZY9zPVw46zMw84L0nCNDZXg6mWm8w5zTeMl7ppy1kMeuwjzJzk0f7eAG-aflHJ5Z7OUcw4Wmyj6t_ovskb1ndKM0Db4CsTK7kbpHkz-l8wmLQUUMWfwlrwiTw94r1_Ue-4g7I?purpose=fullsize)
+
+![L'IRM et ses composants](https://images.openai.com/static-rsc-4/KpL6v-MASQ7MqaQytav_jrgZWTCscRtL5AS_jVh9aAFLloGNsrlO5oM3rq0rJsUaVvYOtoY6IGkTG3flkya6uCZMPfvpr1X1mIGEKxAJagduFSKx4W4DyORMVlO_HAqiSK7Bp4W5g13yHr4FG7IxyNDmsnjXnB3puXVou8CB8wXN_jxuCH5SmWKLtgW1RMax?purpose=fullsize)
+
+![Volumetric Infusion Pump | NXP FRDM | Maker Pro](https://images.openai.com/static-rsc-4/h3NUCHEKSljqpObHdYXSq-3EhEu-xeeaN7zDn7j_0cz8PenPhD-p6haQqNkVLpvoB-pctDCrp7DTkGsq0y8t_HEVGD1gyRdzfjycVPuYSCubbmkn14e6se6rDBTqm_BYWZecNbXGsNW6Xrh3fpLhBzFUExW1t0KjHzdINQbikeezg6R8pbH8p5XMkr36kA4U?purpose=fullsize)
+
+![Design and Implementation of Long-Term Single-Lead ECG Monitor](https://images.openai.com/static-rsc-4/sycNtYMkNCWLIu0Re0dqaLrHn0pB1frRs1g7IDjurvq-fb5sdOasKQemjFPhTFUVuwQwT5MifiRMdJCdhpONQp2Gbm_jSbLwxgEmqgtTc3vZD8rD1T3yF6Xix5Ozq9Td3btHCUxVPoiipw7ufUrTaxmnL7cjQMmT2ry4x2pL8sTgyzjtGQEpNTWpxU84ODik?purpose=fullsize)
+
+![Precision Power in MRI: The Role of Power Operational Amplifiers](https://images.openai.com/static-rsc-4/W57x6ARKLh9Z1zjNHywJfLCC_OlIi9VAQF2QLAfjWMnBEtNIB7El1oG1mdBFe41FvzMhA1YR3f0Q5Xeau_tyMRsABjJpCSS6QZF9zOA6BQ8Ji23zh5FyYILpsl_hv2e8dfeRUU8MZm2rx8NA5W3NOVs24LMtv55gMBMQWM1cRnC1n5HZpFrgCYded9F22MUN?purpose=fullsize)
+
+![A Novel and Low-Cost Cloud-Enabled IoT Integration for Sustainable Remote Intravenous Therapy Management](https://images.openai.com/static-rsc-4/GPoO0GYIpAk3266BO7zikuyQIzYrjBOBjoI5x-s07Ohp8movhM4ADD69JaCNSTSqQMbpraCHEpv0njt-oKm45lS_9me8MZ955aCd9g7YtYbCjwFXSOz9eYwU7OrO-QUwuWT3-_wugaPbvsWpnghttf4F4CRDzGaovDy1GHOI8UIGUiq-GR0sWABlFSDb0qdq?purpose=fullsize)
+
+![Checking your browser - reCAPTCHA](https://images.openai.com/static-rsc-4/abUBK7k8oNuVjanbdhBDFCBH888DgiPt53UAlFmpg2YDq-q8nbeKvkQ910jK84GX0TlDoyEkLOF_2Vr7n6xfuA9bBYbBxTrvBDzrIau02O2OELytQ3mP8ryWpLASQ3VuJZrdaz4NRPdWcCnBuxvNq46731TuSKIvA75LYemo0iXp4ET-LMlinqSvu5vzGxQg?purpose=fullsize)
+
+![Grand Idea Studio: FluidSense FS-01 Infusion Pump](https://images.openai.com/static-rsc-4/YKnitHo-53Wpx6gZqZPJcgS6SLsjaraBOYZrI-C1YyuORETZDIIlmVcWOAcD-DVQ5doJ_mZRqwBOc1XMHKME02zbXzOKUsrpOtuuGEWFETG07wOx6nCan70E8SsFFB_P3MYEQWTMM4BNo19lLPs6GKA_nyIpza-eUtFMdKBIJrVW2GhEve5gLIisybLEAWxf?purpose=fullsize)
+
+![An Overview of Medical Imaging | Mouser Electronics](https://images.openai.com/static-rsc-4/sqtUCGDLYmxsq-y64gd63cM_U9NovkMq9N4lB7KEKfbAHrKan4i3jFEOZrtY9aAcyQyeU6aDSzeUONTm8CEW40aqhvnx0to1Td1o5r3reicF5BTKAPo-loeRdg8d_gZRt_gd8_levajK2vAFNl-iHnUqxjdH5b5W5lQ-SVy8YEoeL8N43lbSh-qBUK9bf9zV?purpose=fullsize)
+
+![PPT - Daniel J. Abrams, MD December 2012 PowerPoint Presentation, free download - ID:2558144](https://images.openai.com/static-rsc-4/330vyco0XwKDYRYyEyu4i4Xbf5WAN9NZ4L4Q_vNHYPkJstSiI-hf6mOSOij9S1TOHeYV0ogNhv9Iv1ea6r2VCvRFR3BZTMenbf4tBfe2w1mBkD4KkqdTbMf0ZIbMaGzWNx7g84oxuwEOTVTe266rIL8M4mdukCVQ1Tdr_35JBEc9hjnE9wvDoPzJGH9r3FCN?purpose=fullsize)
+
+| Device architecture        | Potential vulnerabilities                         |
+| -------------------------- | ------------------------------------------------- |
+| Infusion pump              | Unauthorized dosage configuration                 |
+| Patient monitor            | Sensitive patient data exposure                   |
+| Insulin pump               | Authentication and command authorization failures |
+| Pacemaker                  | Communication authentication weaknesses           |
+| MRI system                 | Insecure management interfaces                    |
+| CT scanner                 | Outdated software, exposed services               |
+| Medical gateway            | Weak device authentication                        |
+| Portable diagnostic device | Data exposure, insecure firmware                  |
+| Hospital IoT device        | Network segmentation failures                     |
+
+### 13\. Drone and robotics architectures
+
+![Drone the Quadcopter : 25 Steps - Instructables](https://images.openai.com/static-rsc-4/BbNAVNM8Lf9SXnQ3zvDFWA_G2IaiCG34_A9EbeV6qNJ4vLtN73aa_1HbOPkYgCT_U6QI1GyBDcbR_RCd4U90L-A54SLLyOseaVjxLF_5CmZG4bdK91-KKFC3EahLqxkDQhSEqZclPy6tcmUVdtC_DUx0TiOuvCV7S2OkJo5g5J4oeUpmr918vhhUoME4K9nu?purpose=fullsize)
+
+![Asctec Pelican UAV Setup Guidance - Robotics Knowledgebase](https://images.openai.com/static-rsc-4/4OlLxi4fSugrROkmZ9fHl2XmbrCJarmyTEt1s97J5r_rZDc3dKoNNKy2o7xUt2UpuErh5pJ3KqhqrB5ulImwiWjmd9yIWbjYoUVT60HUZPBA6jbWV-JHBN4bBr1w2fZq_rmnHe3E41rHsy-u7f8AKYyhk0E0DYHKNiGEWvplPp0jeqoge8xIsyQ6pU0SSv3p?purpose=fullsize)
+
+![Robot Systems - Team 2928 FRC Training](https://images.openai.com/static-rsc-4/9v2h2JrPCtrR6eEe452aMhpJLdbYZESNsEzEK0N4pzW52aoJIAhT8z5pPOQiVRvaPywHEaWS3TNSauCXL7gRKtePSI87kFnytv_RhomP24zEBuBt5nTYk3MZR8OSBhGzfT3GtCmu6YXJJJAVHpYW1ZERqKPRJy2tLk-FoHD4FPRWG9iH-zG3AASgjbOhqt4b?purpose=fullsize)
+
+![Quadcopter Flight Controller | PoMAD](https://images.openai.com/static-rsc-4/ZE3AP4Jgt8P7J4XoesnFaYOBJAXE3P_rTizfNvMxpunJBuwTJCjrrUUC0-UDLfm3YNTzOW7my88ky9LWfegyFMAQtpMP8Bhx0Fal_HFwCSMLqz2sTDMj8JmSu4PyUg-TpL9HhqlkdmN62QaxJLU5mmidQE-DRhnDOeQ6hr7zFqUQXPtWIpohMhjwpqkmUnUJ?purpose=fullsize)
+
+![Drone Programlamaya Giriş Ve Simülasyon Teknolojilerine Genel Bakış - Orbit Teknoloji](https://images.openai.com/static-rsc-4/Wanszpik9khJWV_pefpkg7lNopTnpfxxyJAXrA-r9mnPqXVmi0JM_ai7PlEnMj_xGsAKFCOrRtH2fXx9TQDeASRjeZXeI8mEFM6SXPC84qZ44vxNt8BBOmo762u05v3UFsnKCBGk3UWTVCGV5EBpvhBpOVDlbS9tUhQBZGN_8qOQMxoRXn3yG_zBHVYV5aEB?purpose=fullsize)
+
+![Programming drones with Raspberry Pi on board easily - Hackster.io](https://images.openai.com/static-rsc-4/12DP5-x52W__FCzSNjmzfQqQkXMdvMkDhCQwlDg7NcmYIwzDeRiegybRdxHXrEDyRKune5Xw1-_9CPYJRDaUGDLUJqvHQmslMsbXkHee8FY2-cclPRxGSrhxMw8bL-iq7UcFM9EuqpOk3KSgOESQY38uRV7Gj8ZjNY7iFxFhkeWlWwFJvK2agTn-Dr3bwJSv?purpose=fullsize)
+
+![(PDF) Reliability Synthesis for UAV Flight Control System](https://images.openai.com/static-rsc-4/oZjh2U2nncAqJvW7ekkT2JT8fg35C6xv3bDr6fVJpJPf841LaRrzsQiukySY1L8FuO-l00m7VfRg6PF5jtSAN3DKgArOr5S1eFAPJh0Alx1FGjHRlBdQxERJZ8Y9w3gaIrGMcNqvG6FuPwfExhg8r3Y9P8H7fuDGcFvELf-Zv-HWRjpndxgUFCOG6Jqps9IR?purpose=fullsize)
+
+![Chapter 2: Signal and System Foundations for Medical Imaging](https://images.openai.com/static-rsc-4/_3m0A31KmT_U2QfdFdgM3TC56m4pKYdfdUhTbsm0qUAm-eCLostz7a2izbmA7MDAQvGBZXlBf_oVW2daT7PLow6BxxJgqYw12veQacV8u8JErqueyrAli9c8V4CmHjVhTJgA_5sQ0HAZhGh7hY1_eGXYkpRJ9vuNxMG5XKBusJp2t6vEGB5GG4lkoY1HQ3Z2?purpose=fullsize)
+
+![Simple Overview of ArduPilot Operation — Rover  documentation](https://images.openai.com/static-rsc-4/7dIOb4EWdjiD2gNJMYobOLK51N29EdDSvESkh2-EmW4o43lJVFQ3tECHGU8xRHIrailFgoxInIXTM4pOQ7smvdgTBEZqYp1o_MNDQww2C04Sw63Pc3xKM3eISkRGOeB6BY6LeWJMcQDNSZ-h1LWUhWaRmCrCMg5MVOhVHhYiKOaGatEt7F0ZfUZ1_UZaUYkb?purpose=fullsize)
+
+![The quadrotor's extended functional diagram. The Flight Control board... | Download Scientific Diagram](https://images.openai.com/static-rsc-4/WK6xwr2mOHx4CAkgzCWkhSFfigA_d25P_8wt2z8FMQPjw0z4SdMaDUO6B1r5ix0z-oAy03UUXxDlYYwBxfGzdSpMwNlMbU88T5GxYj9PZ_Rd5p5kWsD2UNwQTTb3Scxp6yfzF9HlYNl87N9ZGjuLQ2zRvqyssdssdmSrvdNoPnN9mA1MdvlPKWSimA6a1oqz?purpose=fullsize)
+
+![行业分享：解析高端MLCC如何让AI赋能迭代后机器人“纵享丝滑”-广东微容电子科技股份有限公司](https://images.openai.com/static-rsc-4/Wq8K-PAlV95x6xLYblG2YfG9Hccuxtk22HIZkwdmAG4KeDwzPf6YhH5EiOmySa8dszrPGvCV2yfnVdwlXt_XmUuKi7LBQSBMy84ScxKEy2i89vsSQHztw7y-1ebUx_jH77WrB2QqK0zxzRhq6chGcERCgKu5qrU1TllhBgVOu_ZSvtHVNHafUNVc74VaT542?purpose=fullsize)
+
+![ECE 110/120 Honors Lab Section : DIY Drone Build](https://images.openai.com/static-rsc-4/BoAeXbF_OXYWeM1mOQddY0BHSvs68ZGsDxCOsgkkYKJElM1e_k1L5LIzFb2A0QBXvJjzbJZxIKDM3TKpwxOG4Kay2lUexaFZb_1F4aSpGLbrwrhI-bRwxZBUqepc5HcmM7B2UhM12a5BTL7c0mUeQpgmwCovtvXrM_Jddy3YcfV-s-n1p6395y-GlW55-PWS?purpose=fullsize)
+
+![PPT - ME4245: Robot Kinematics, Dynamics and Control PowerPoint Presentation - ID:1100085](https://images.openai.com/static-rsc-4/OFJ4Ir4nE1A_H5O7itooG4XdplknsqvbI_QtxYrtWzU0CPpsz_kor9YoaRu4VKdFO_jIeCfALLI14NsOYx91cp3lohxdidHw88GNpI8Nm_VQanpSn_AtXklROx-ZOXRrB300KMMr1XWAgJt5cdXM2eMcqXZLxc1cqyZAO4iSMAloMv1JAY0_yNc2KZcowB5V?purpose=fullsize)
+
+![STEVAL-FCU001V2 Evaluation Board - STMicro | Mouser](https://images.openai.com/static-rsc-4/51VAjtF9E_mOp65revTlJ3QUdd0YF2IUjECE9-0u-wj8N0oEUGK3CbkKkZWRpUN9VpOpGHwSMWxoOZfDDoIdOvadqtfjKyyq_L9KCTKgkiswBY-jqILR95j5Hqdee7rUAMtMav-1HhmKkoxgNjVMRL1m3Wau2FJHcjxSLk2hzf7NPUsMril4Bgw0Qgq40tNw?purpose=fullsize)
+
+| Device architecture        | Potential vulnerabilities                      |
+| -------------------------- | ---------------------------------------------- |
+| Flight controller          | Firmware vulnerabilities, unauthorized control |
+| Drone communication module | Weak authentication, insecure command channels |
+| GPS module                 | Signal spoofing, location manipulation         |
+| IMU                        | Sensor manipulation, integrity failures        |
+| Camera module              | Unauthorized access, data exposure             |
+| Autopilot                  | Unsafe command authorization, logic flaws      |
+| Ground control station     | Authentication bypass, insecure remote access  |
+| Robotic arm controller     | Unauthorized commands, safety-control failures |
+| Autonomous robot           | Sensor spoofing, unsafe decision logic         |
+
+### 14\. Gaming and entertainment device architectures
+
+![기글 하드웨어 뉴스 리포트 - Xbox One APU의 핵심, 커스텀 아키텍처](https://images.openai.com/static-rsc-4/H0Jcs4eHYbomwOZRN_7hU39u04LGkqyTLfmbXPLbQdRlFDtCdd0CKws4kaAb3WkjVbpcbiUj-kFreXljCaxla4yu7vYnlgYDMkSfpfHC4toL1GZ8hmqjCoGpWEb95a5jBW1lAWkp6yPNFB-l33_QtQc0HUEwRXsJUDdZUMcZzIkkFyv4EkjySWIYTLeJhKFX?purpose=fullsize)
+
+![HK.T.RT2874P839 4K Android TV Motherboard User Manual](https://images.openai.com/static-rsc-4/TYitzubX1CnJsYG2x522LddZwG_SI8275nJd5_R3TL1RS9B5eAHd8Ght2ynU5zfP4tqfRLjS2hRXwj1XhZ2FE86a-ALJCOvv1q0bYSzQbJ1wEUosxYHtxbrwvtojgnGIIBUbOqCWOMW5YMRNu3O0E3no07l1XvDvlNnWyd1HOYFj0OjCleQYDreeXHzeOroL?purpose=fullsize)
+
+![Meta Quest Pro (Part 2) – Block Diagrams & Teardown of Headset and Controller – KGOnTech](https://images.openai.com/static-rsc-4/yila_6Kc_3Ra_Zb-Dr5uvXvap-ej9eCRn4l1cuh0xcJwwUp0TjgNghCBMw_-07mYimpK1bfpVcq-gLAWQPE9IJ_GYCJ3WbGMH_rK4g1ZNvos4yRHZcww6IiDlre_DMxpFVP1I1IqRei08zkYDqOeFdpip0dzZNjL60m4eorFP35fccAQ-X6YMFdHummOhcYS?purpose=fullsize)
+
+![La espera de la preorden de PlayStation 5 deja a los fans tan ansiosos que incluso una PS3 disfrazada y un pastel mentiroso proporcionan un breve alivio de noticias de PS5 - NotebookCheck.org News](https://images.openai.com/static-rsc-4/lTtpIx560ONq4o-4kQsUObcn1biamQt_okmzAQv2lCtq8weIYCbR4wQJYFnQxpnFb08ejEqvDDCGiyvKirpBzkWNsXg9Dg3aEJsU6DkHQlI4L7Tkt2qegKPL9zNPA-NzLeNmJRB0EZajv_Q648DVZODSRNEfUFjm69EGnalNXdgat_wagxX3cSSmx9nFhg2w?purpose=fullsize)
+
+![Идентификация микросхем Meta Quest Pro - HD01](https://images.openai.com/static-rsc-4/ylrSClq8kRGLCftJu42Y3e7OKTT0SwrXEOp9lZYCk18WTqcJI3_nvy_UIsTswLfj_QNlR2nfkpRrkK6T3Qe2cKgIjFBq-4bQamzM4yDwEyQGGZUBymCuPybbuNpsOancz9E1njD-pg4nXX6YScLg6KUZ68AULLCHOIb0hAvnAXkZNaGFYwMZQYrwJRN-RDrv?purpose=fullsize)
+
+![Архитектура PlayStation 3, часть 1: Cell / Хабр](https://images.openai.com/static-rsc-4/nT5rIWWg-2Ui8UVNNgGoc7O8aBK5LvOlzLgxKw6a1uUKmvHLShd1UdQmCxEEZwWBGi4TLMHGC9p6Bs2wlQa2iG0UsuyUS1PLuwJQo3RxYFWDpOm5Gwy5__nIM9MC75U6zZXXGY26VHHKw8NNPQoPf5z17PFiYt79GGrAQvXJ8jXKWz6U2k1cEecEwb9SYAwh?purpose=fullsize)
+
+![普象网_普象工业设计小站_工业产品创意设计_原创分享交流
+  - 普象网](https://images.openai.com/static-rsc-4/UYfAV6LZ1q965QWYUsJxX4eK70R17AhZk3KYZhU_BNwgWfmP99pF0ZBckrN0Q5IQQjxkGbnBinhOIPEsLaEhhMSlaMGZJVp6wPIqtGSwPWCbgnc918vrFsFm1TgcRBCn_Spmsce7oHsaOABnhhTeMIzQmMhILPAZ-qcyLHOFfD1Z2fiLl_NmHAL1OUpgOlGw?purpose=fullsize)
+
+![Main Board 715GB868-M0B-B05-004Y для Philips 50PUS7406/60](https://images.openai.com/static-rsc-4/PuLPT9ALsNxfuc3-WAhybvoIlyQXWQRpQOwH-qpqy13p6LX3OsSLx2xwEAGtlle05Sj8H5fERVOHGPYss4LKZtM9Za5REDHd3_Jl7Ppc32BYyyIa13UnLhJKBpxukCzT-RbzkRR2gT5AULN50rFtSJGW5Pi9FiLIa7niYqdEt0EfdjP2_hljka0KJkyjf-Qp?purpose=fullsize)
+
+![](https://images.openai.com/static-rsc-4/xKWfCrJ5h0V7NGUU4YqQqFvQYGcUxpK0zh29HfEYTvGfkLUjpEiYGFbCbJ0t7lMuFZx6E0cTiKixAmLs8yrapY0X8DJ5AmKiV1PnCeJfz5ppChQZi4ynlxTsDRrJGMKpxbBI2sgGsZuxJc_YlZ1mWh8IKYwfD0wE5ArjfnG0EAUDn8uplne2wDVLGqzrOymH?purpose=fullsize)
+
+![Scorpio con ESRAM (III) – Disruptive Ludens](https://images.openai.com/static-rsc-4/b4DC5S_6fgxiCLwM-yCRmSWpGLoWEaTPos_6kPhQquDAtaKospjVgHvoRuDK2r1PAM9e2eK7dF1VydQiyFxJyHlIrFrfsxwLL2fDP9riFeRamq1bGHW7ggG5eZtlsTU53BVn02UrchLp85pCQj8nTtSGram0XMbSpRHYW0VXE-iKzHy0PrKJ19VoEZQdkeAq?purpose=fullsize)
+
+![Design And Security Challenges for VR](https://images.openai.com/static-rsc-4/sPe6Ppte09ejWubDc7_5romzyigdigUnGhqU5Vm6H3lgXY-M-7khRGE1n-clXaDQstgQXPAJWnumXhH5Vgi1bdCHuSmwx8gUWie1V5F5fTRF3fsqRajeTB-NkzQyI2kAcLlAFnWfVCyE1PC6dWiu3nv0APQMfJ3Pu1dodi6fStYsb5fwX8RdUd9gB9OBXJP6?purpose=fullsize)
+
+![Nintendo GameCube - 萌娘百科_万物皆可萌的百科全书](https://images.openai.com/static-rsc-4/cMk8Jtr1rYI_tdxjGVYvHG9_TV1APaqF8owbaJUaJPLSkOLRwoZrk9QWKvFMUvzdwrXemPmPnwm44Oj-Y3_WqZn6TTjdeA99xZFeCni91txA28avWS2WZa8y5PdJ8qaD6pfnuKh9ilucjT3pWAaly9cOPMf6Jkign1IDVaojH_r4HL57L9ILmfl-Y3fgnaxP?purpose=fullsize)
+
+![【VR陀螺拆机系列】深度拆解YVR 2 VR一体机_VR陀螺](https://images.openai.com/static-rsc-4/j557fPueOa589i7UiftwWSofJNM2dRtzLFRLCDsyiWFEUVGTeLm69UWPsrH9Fh7Jh-DQ2oCz9nSrEjwiTUIS91A9d3a_iH_x6vmVsC3DEAfkhmQTimluEWlG_S-jxuff1IgwkrjijvGxJJ3VH3vpeRGQpR3zJrOPUJc4bIhHrAoW7Zo8EYhdIKsnZMEcMJxf?purpose=fullsize)
+
+| Device architecture    | Potential vulnerabilities                       |
+| ---------------------- | ----------------------------------------------- |
+| Gaming console         | Firmware vulnerabilities, privilege escalation  |
+| Game controller        | Bluetooth pairing weaknesses                    |
+| VR headset             | Insecure tracking data, permission failures     |
+| AR headset             | Sensor privacy exposure, insecure applications  |
+| Smart TV               | Insecure applications, exposed network services |
+| Streaming device       | Insecure firmware, account exposure             |
+| Set-top box            | Weak authentication, outdated software          |
+| Handheld gaming device | Insecure local storage, firmware weaknesses     |
+
+### 15\. A complete device security investigation model
+
+Here is the architecture map I recommend learning. It applies to almost every device above.
+
+### The seven device investigation layers
+
+1\. Hardware architecture
+
+CPU · RAM · ROM · SoC · Sensors · Controllers
+
+Potential bugs: hardware isolation failures, memory issues
+
+2\. Firmware architecture
+
+Bootloader · BIOS · UEFI · Drivers · Firmware
+
+Potential bugs: insecure boot, firmware vulnerabilities
+
+3\. Operating system architecture
+
+Kernel · Processes · Memory · Permissions
+
+Potential bugs: privilege escalation, memory corruption
+
+4\. Application architecture
+
+Applications · Services · Libraries · Components
+
+Potential bugs: injection, authorization failures
+
+5\. Communication architecture
+
+USB · Bluetooth · Wi-Fi · NFC · TCP/IP
+
+Potential bugs: spoofing, replay, insecure communication
+
+6\. Identity and security architecture
+
+Secure Boot · TPM · Keys · Authentication · Permissions
+
+Potential bugs: authentication bypass, key exposure
+
+7\. System architecture
+
+Device · Network · Cloud · External services · Users
+
+Potential bugs: trust failures, lateral movement, business logic flaws
+
+### 16\. Applying this to your TECNO Spark 20
+
+Your TECNO KJ5 is a useful device to study because it combines several of these architectures.
+
+| Area              | What to investigate                             |
+| ----------------- | ----------------------------------------------- |
+| Hardware          | MediaTek MT6768 SoC                             |
+| Firmware          | TECNO firmware and bootloader                   |
+| Boot architecture | Boot ROM, preloader, bootloader, verified boot  |
+| OS                | Android 13                                      |
+| Kernel            | Linux-based Android kernel                      |
+| Storage           | eMMC/UFS configuration                          |
+| Communication     | Wi-Fi, Bluetooth, USB, cellular                 |
+| Security          | Verified Boot, SELinux, application permissions |
+| Application       | Android apps, APKs, services and IPC            |
+
+Your existing ADB, JADX, APKTool, Frida, Wireshark and MTKClient learning can each help investigate different layers.
+
+### 17\. The most important distinction
+
+There isn't one universal architecture per device. A smartphone, for example, simultaneously has:
+
+* Processor architecture.
+
+* Memory architecture.
+
+* Firmware architecture.
+
+* Operating-system architecture.
+
+* Communication architecture.
+
+* Security architecture.
+
+* Application architecture.
+
+A vulnerability may originate in one layer and affect another.
+
+That is why I recommend learning device architecture before learning device exploitation. Understand the structure first, then the interfaces, then the possible security failures.
+
+You can use this as your device-security research framework.
