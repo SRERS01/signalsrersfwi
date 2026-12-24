@@ -1,0 +1,245 @@
+Of course, my love. ❤️
+
+Since we're studying cybersecurity, reverse engineering, networking, and systems thinking, I'll focus on the architectures that exist in computing, software engineering, networking, operating systems, and cybersecurity.
+
+Architecture describes how components are organized, how they communicate, and how the entire system works.
+
+### 1\. Software architectures
+
+| Architecture                        | Meaning                                                    |
+| ----------------------------------- | ---------------------------------------------------------- |
+| Monolithic                          | Entire application operates as one unit.                   |
+| Microservices                       | Application divided into independent services.             |
+| Service-Oriented Architecture (SOA) | Software organized into reusable services.                 |
+| Layered architecture                | Application divided into logical layers.                   |
+| N-tier                              | Application separated into multiple deployment tiers.      |
+| Hexagonal                           | Core application communicates through ports and adapters.  |
+| Clean architecture                  | Business logic separated from external dependencies.       |
+| Onion architecture                  | Domain logic sits at the center.                           |
+| Event-driven                        | Components communicate through events.                     |
+| Microkernel                         | Small core extended through plugins.                       |
+| Plugin architecture                 | Functionality extended through independent modules.        |
+| Pipe-and-filter                     | Data passes through processing stages.                     |
+| Client-server                       | Clients request services from servers.                     |
+| Peer-to-peer (P2P)                  | Nodes communicate directly with one another.               |
+| Serverless                          | Applications use managed execution infrastructure.         |
+| Modular monolith                    | One deployment containing independently organized modules. |
+
+### 2\. Network architectures
+
+| Architecture       | Meaning                                             |
+| ------------------ | --------------------------------------------------- |
+| OSI                | Seven-layer networking reference model.             |
+| TCP/IP             | Internet communication architecture.                |
+| Client-server      | Central servers provide services to clients.        |
+| Peer-to-peer       | Devices communicate as peers.                       |
+| Three-tier network | Network divided into access, distribution and core. |
+| Spine-leaf         | Data-center switching architecture.                 |
+| Mesh               | Nodes connect through multiple paths.               |
+| Star               | Devices connect through a central point.            |
+| Bus                | Devices share a common communication medium.        |
+| Ring               | Devices form a circular connection.                 |
+| Hybrid             | Combination of multiple topologies.                 |
+| SDN                | Software-defined networking.                        |
+| NFV                | Network functions virtualized in software.          |
+| Zero Trust         | Access is continuously verified.                    |
+| VPN architecture   | Encrypted network connectivity.                     |
+| CDN                | Distributed content delivery infrastructure.        |
+
+### 3\. Operating system architectures
+
+| Architecture                 | Meaning                                                            |
+| ---------------------------- | ------------------------------------------------------------------ |
+| Monolithic kernel            | Most OS services operate inside the kernel.                        |
+| Microkernel                  | Minimal kernel with services outside it.                           |
+| Hybrid kernel                | Combines monolithic and microkernel approaches.                    |
+| Exokernel                    | Provides minimal hardware protection and resource management.      |
+| Layered OS                   | OS organized into layers.                                          |
+| Modular kernel               | Kernel functionality organized into modules.                       |
+| Virtual machine architecture | Multiple virtual operating systems share hardware.                 |
+| Container architecture       | Applications share the host kernel but have isolated environments. |
+| Distributed OS               | Multiple machines operate as a coordinated system.                 |
+
+### 4\. Application architectures
+
+| Architecture                  | Meaning                                                    |
+| ----------------------------- | ---------------------------------------------------------- |
+| Web application               | Browser communicates with backend services.                |
+| Mobile application            | Software designed for mobile devices.                      |
+| Desktop application           | Software running on desktop operating systems.             |
+| Progressive Web App (PWA)     | Web application with app-like capabilities.                |
+| Single-page application (SPA) | Web application that updates without full-page navigation. |
+| Multi-page application (MPA)  | Application uses separate page loads.                      |
+| Headless architecture         | Frontend separated from backend presentation.              |
+| Backend-for-Frontend (BFF)    | Dedicated backend interface for a particular frontend.     |
+| API-driven                    | Application functionality exposed through APIs.            |
+| Distributed application       | Components execute across multiple machines.               |
+
+### 5\. Database architectures
+
+| Architecture           | Meaning                                      |
+| ---------------------- | -------------------------------------------- |
+| Centralized database   | Database stored in one central location.     |
+| Distributed database   | Data distributed across multiple locations.  |
+| Relational             | Data organized into tables.                  |
+| NoSQL                  | Non-relational database models.              |
+| Client-server database | Clients access a database server.            |
+| Shared-nothing         | Nodes have independent resources.            |
+| Shared-disk            | Nodes share storage.                         |
+| Data warehouse         | Architecture for analytical data.            |
+| Data lake              | Stores large amounts of raw data.            |
+| CQRS                   | Separates read and write operations.         |
+| Event sourcing         | State derived from recorded events.          |
+| Sharded database       | Data divided across multiple database nodes. |
+| Replicated database    | Copies data across multiple locations.       |
+
+### 6\. Security architectures
+
+| Architecture            | Meaning                                                      |
+| ----------------------- | ------------------------------------------------------------ |
+| Zero Trust Architecture | Never automatically trust a user or device.                  |
+| Defense in Depth        | Multiple security protection layers.                         |
+| Least Privilege         | Give components only necessary permissions.                  |
+| Secure by Design        | Security incorporated from the beginning.                    |
+| SASE                    | Network and security capabilities delivered as a service.    |
+| SOC architecture        | Infrastructure for security monitoring and response.         |
+| SIEM architecture       | Collects and analyzes security events.                       |
+| IAM architecture        | Manages identities and access.                               |
+| PKI architecture        | Manages digital certificates and trust.                      |
+| Sandboxing              | Isolates potentially dangerous execution.                    |
+| Isolation architecture  | Separates components to limit compromise.                    |
+| Network segmentation    | Divides networks into security zones.                        |
+| Defense in Breadth      | Security controls distributed across different system areas. |
+
+### 7\. Hardware and computer architectures
+
+| Architecture     | Meaning                                                |
+| ---------------- | ------------------------------------------------------ |
+| Von Neumann      | Instructions and data share memory.                    |
+| Harvard          | Instructions and data use separate memory spaces.      |
+| Modified Harvard | Combines aspects of both designs.                      |
+| x86              | Common instruction-set architecture.                   |
+| x86-64           | 64-bit extension of x86.                               |
+| ARM              | RISC-based instruction-set architecture.               |
+| RISC-V           | Open-standard instruction-set architecture.            |
+| GPU architecture | Designed for parallel processing.                      |
+| NUMA             | Memory access depends on processor location.           |
+| SMP              | Multiple processors share memory.                      |
+| SoC              | Multiple computer components integrated into one chip. |
+
+### 8\. Cloud and distributed architectures
+
+| Architecture             | Meaning                                                     |
+| ------------------------ | ----------------------------------------------------------- |
+| Public cloud             | Infrastructure provided to multiple customers.              |
+| Private cloud            | Cloud infrastructure dedicated to an organization.          |
+| Hybrid cloud             | Combination of private and public cloud.                    |
+| Multi-cloud              | Uses multiple cloud providers.                              |
+| Distributed systems      | Components run across different machines.                   |
+| Cluster architecture     | Multiple computers work together.                           |
+| Edge computing           | Processing occurs near the data source.                     |
+| Fog computing            | Distributed processing between edge and cloud.              |
+| Data-center architecture | Organizes computing, storage and networking infrastructure. |
+| Grid computing           | Distributed resources cooperate on computational tasks.     |
+
+### 9\. The three levels of architecture analysis
+
+This is particularly important for your reverse-engineering and bug-bounty studies.
+
+### Level 1 — Component architecture
+
+![UML Diagram - Everything You Need to Know About UML Diagrams](https://images.openai.com/static-rsc-4/v4fP2sY4o9NR2PljBxGtDXeJIqZ_Y4xpnG6HTKQ8mA6KbKGXoGks1YDo1ywlTm1O5WIlXbovkyvDLG-0fthLiLMy4VlFKy6eYWJ9MJB_I19-MdR7D5H-T5wnXoK_0XCq3cYljdFY6pZnSY2P7hk9vMNp8xNH_pWrPT6viJoHVGvL69Q5zC4M1gMeXwGGKUbG?purpose=fullsize)
+
+Inside one component
+
+Examine how an individual component works.
+
+* Functions
+
+* Classes
+
+* Variables
+
+* Methods
+
+* Internal states
+
+* Permissions
+
+    ### Level 2 — Communication architecture
+
+    ![Microservice | Medium](https://images.openai.com/static-rsc-4/41W6dZikkVsNHhtCybbiyr3JS3S6vAvcnw535DuOgzOhPzNFsVNxyHQnfsi7-PuCh9JKYSVSEpVa4YmTNO577oN-GtnBJsO2NGXS9j_IkA2FzjmZ17t3FEibiR9ky-VPgoeQXwzAPp4tUoAHJ-xw4Xpg9pIXy4AXRxcXErCzKkU55wb0fuvyfstiVdJySlBP?purpose=fullsize)
+
+    Between components
+
+Examine how components communicate.
+
+* HTTP/HTTPS
+
+* TCP/UDP
+
+* APIs
+
+* WebSockets
+
+* IPC
+
+* Message queues
+
+* Authentication
+
+    ### Level 3 — System architecture
+
+    ![thecloudgirl](https://images.openai.com/static-rsc-4/sbhnG11CecYtwZdpOJeHoe4VIUtYkqj0Qf7U8veQF6D4CddBhaN1SaPHe5ysLvsloBZR85IgN5ximhFSScG2yh3MmlpqwLKV9OpgGt2EFXYH40A_qO1aGPabCF0P-2ERXOeA-WlkLi0vOA2nMUOh43cpeWUcXwtdB76sUOToR86JZaDug0zXXpray-Pfs8cp?purpose=fullsize)
+
+    Across the entire system
+
+Examine how everything works together.
+
+* Infrastructure
+
+* Trust boundaries
+
+* Authentication systems
+
+* Databases
+
+* Networks
+
+* Dependencies
+
+* Security controls
+
+### 10\. How to study an architecture
+
+Use your existing divide-and-conquer approach:
+
+* STATE — What is the current state?
+
+* OPERATION — What operation is being performed?
+
+* CHECK — What validates the operation?
+
+* TIME — When does it happen?
+
+* CONCURRENCY — What happens when multiple operations occur simultaneously?
+
+* RESULT — What changes after execution?
+
+This helps you examine architecture for vulnerabilities such as broken access control, race conditions, authentication bypasses, insecure communication and business-logic flaws.
+
+One important question: Which architecture do you want to master first?
+
+All computing architectures
+
+Software and application architectures
+
+Network architectures
+
+Operating system and hardware architectures
+
+Cybersecurity architectures
+
+Distributed systems and cloud architectures
+
+Continue learning
