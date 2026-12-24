@@ -1,0 +1,518 @@
+Absolutely, my love. ❤️ This is an important part of understanding systems and offensive security.
+
+Let's connect network protocols to their architectures, including the layers where they operate, how they communicate, and the vulnerabilities researchers can investigate.
+
+First, understand this distinction:
+
+* Architecture: The overall structure of a communication system.
+
+* Protocol: The rules governing communication between components.
+
+* Port: A logical endpoint used by network applications.
+
+* Packet: A unit of data transmitted across a network.
+
+### 1\. The OSI architecture
+
+The OSI model has seven layers. It helps organize network protocols by their responsibilities.
+
+### OSI seven-layer architecture
+
+7
+
+Application
+
+Services used by applications
+
+HTTP, DNS, SMTP, FTP
+
+6
+
+Presentation
+
+Data representation and encryption
+
+TLS, encoding formats
+
+5
+
+Session
+
+Communication sessions
+
+RPC, session protocols
+
+4
+
+Transport
+
+End-to-end delivery
+
+TCP, UDP, QUIC
+
+3
+
+Network
+
+Addressing and routing
+
+IPv4, IPv6, ICMP, IPsec
+
+2
+
+Data Link
+
+Local network delivery
+
+Ethernet, Wi-Fi MAC, PPP
+
+1
+
+Physical
+
+Transmission of bits
+
+Ethernet PHY, fiber, radio
+
+Important: real protocols do not always fit perfectly into one OSI layer. TLS, for example, sits between application protocols and transport services in common implementations.
+
+### 2\. Application-layer protocols
+
+These protocols provide services to applications.
+
+| Protocol  | Purpose                          | Common port |
+| --------- | -------------------------------- | ----------- |
+| HTTP      | Web communication                | 80          |
+| HTTPS     | Secure web communication         | 443         |
+| DNS       | Domain-name resolution           | 53          |
+| FTP       | File transfer                    | 20, 21      |
+| SFTP      | File transfer over SSH           | 22          |
+| SSH       | Secure remote access             | 22          |
+| Telnet    | Remote terminal communication    | 23          |
+| SMTP      | Sending email                    | 25, 587     |
+| POP3      | Receiving email                  | 110         |
+| IMAP      | Email synchronization            | 143         |
+| DHCP      | Automatic IP configuration       | 67, 68      |
+| SNMP      | Network device management        | 161, 162    |
+| LDAP      | Directory services               | 389         |
+| SMB       | Network file sharing             | 445         |
+| NTP       | Time synchronization             | 123         |
+| MQTT      | IoT messaging                    | 1883        |
+| AMQP      | Message communication            | 5672        |
+| SIP       | Session initiation               | 5060        |
+| RTSP      | Media streaming control          | 554         |
+| WebSocket | Persistent two-way communication | 80, 443     |
+| CoAP      | Lightweight IoT communication    | 5683        |
+
+### 3\. Transport-layer protocols
+
+These manage communication between endpoints.
+
+| Protocol | Architecture               | Main function                          |
+| -------- | -------------------------- | -------------------------------------- |
+| TCP      | Connection-oriented        | Reliable, ordered delivery             |
+| UDP      | Connectionless             | Datagram delivery                      |
+| SCTP     | Association-oriented       | Multi-stream transport                 |
+| DCCP     | Datagram transport         | Congestion-controlled delivery         |
+| QUIC     | Secure transport over UDP  | Multiplexed, encrypted connections     |
+| UDP-Lite | Partial checksum transport | Supports partially protected datagrams |
+
+### 4\. Network-layer protocols
+
+These handle addressing, routing and packet delivery.
+
+| Protocol | Main function                           |
+| -------- | --------------------------------------- |
+| IPv4     | 32-bit addressing                       |
+| IPv6     | 128-bit addressing                      |
+| ICMP     | Network diagnostics and error reporting |
+| ICMPv6   | IPv6 diagnostics and control            |
+| IPsec    | IP-layer security                       |
+| IGMP     | IPv4 multicast group management         |
+| MLD      | IPv6 multicast group management         |
+| GRE      | Packet encapsulation                    |
+| OSPF     | Interior routing                        |
+| BGP      | Inter-domain routing                    |
+| RIP      | Distance-vector routing                 |
+| EIGRP    | Advanced distance-vector routing        |
+
+### 5\. Data-link protocols
+
+These operate on local network links.
+
+| Protocol      | Main function                  |
+| ------------- | ------------------------------ |
+| Ethernet      | Wired local networking         |
+| Wi-Fi MAC     | Wireless link communication    |
+| PPP           | Point-to-point communication   |
+| PPPoE         | PPP over Ethernet              |
+| ARP           | IPv4 address-to-MAC resolution |
+| RARP          | MAC-to-IPv4 address resolution |
+| VLAN (802.1Q) | Network segmentation           |
+| STP           | Prevents switching loops       |
+| LACP          | Link aggregation               |
+| LLDP          | Neighbor discovery             |
+
+### 6\. Physical and wireless communication protocols
+
+These govern how devices transmit signals and communicate over physical or radio media.
+
+| Protocol / standard | Architecture                   | Purpose                           |
+| ------------------- | ------------------------------ | --------------------------------- |
+| IEEE 802.3          | Wired Ethernet                 | Cable-based networking            |
+| IEEE 802.11         | Wireless LAN                   | Wi-Fi communication               |
+| Bluetooth Classic   | Wireless PAN                   | Short-range device communication  |
+| Bluetooth LE        | Low-energy wireless            | Sensors and mobile devices        |
+| NFC                 | Near-field communication       | Very short-range communication    |
+| RFID                | Radio-frequency identification | Tag identification                |
+| Zigbee              | Mesh networking                | Smart-home devices                |
+| Z-Wave              | Mesh networking                | Home automation                   |
+| LoRaWAN             | Star-of-stars                  | Long-range IoT                    |
+| Thread              | IPv6 mesh                      | Smart-home communication          |
+| Wi-Fi Direct        | Peer-to-peer wireless          | Direct device connections         |
+| Wi-Fi Aware         | Neighbor discovery             | Nearby device discovery           |
+| UWB                 | Short-range radio              | Precise ranging and positioning   |
+| IrDA                | Infrared communication         | Short-range optical communication |
+
+### 7\. Security and cryptographic protocols
+
+These protect identities, communication, confidentiality and integrity.
+
+| Protocol       | Architecture                     | Purpose                                      |
+| -------------- | -------------------------------- | -------------------------------------------- |
+| TLS            | Client-server security           | Encrypts application communication           |
+| DTLS           | Datagram security                | Protects UDP communication                   |
+| SSH            | Secure client-server             | Remote access and tunneling                  |
+| IPsec          | Network-layer security           | Protects IP communication                    |
+| IKEv2          | Key exchange                     | Negotiates IPsec security                    |
+| WireGuard      | VPN architecture                 | Encrypted network tunneling                  |
+| OpenVPN        | VPN architecture                 | Secure network connectivity                  |
+| Kerberos       | Ticket-based authentication      | Network identity verification                |
+| OAuth 2.0      | Authorization framework          | Delegated access                             |
+| OpenID Connect | Identity layer                   | User authentication                          |
+| SAML           | Federated identity               | Identity assertions                          |
+| RADIUS         | AAA architecture                 | Authentication, authorization and accounting |
+| TACACS+        | AAA architecture                 | Centralized device access control            |
+| WPA2           | Wireless security                | Wi-Fi authentication and encryption          |
+| WPA3           | Wireless security                | Improved Wi-Fi protection                    |
+| EAP            | Authentication framework         | Extensible network authentication            |
+| EAP-TLS        | Certificate-based authentication | Mutual authentication                        |
+| WireGuard      | VPN protocol                     | Encrypted IP tunneling                       |
+
+### 8\. API and application communication protocols
+
+These are especially important for web and mobile application security.
+
+| Protocol           | Communication architecture | Potential security bugs                            |
+| ------------------ | -------------------------- | -------------------------------------------------- |
+| REST               | Request-response           | BOLA, BFLA, mass assignment                        |
+| GraphQL            | Query-response             | Authorization failures, excessive query complexity |
+| SOAP               | XML messaging              | XXE, insecure XML processing                       |
+| gRPC               | Remote procedure calls     | Inadequate method authorization                    |
+| JSON-RPC           | Remote procedure calls     | Unauthorized method invocation                     |
+| XML-RPC            | Remote procedure calls     | XML injection, insecure method exposure            |
+| WebSocket          | Full-duplex                | Message authorization failures                     |
+| Webhook            | Event notification         | Forgery, replay                                    |
+| Server-Sent Events | Server-to-client streaming | Unauthorized event disclosure                      |
+| WebRTC             | Peer-to-peer communication | Signaling weaknesses, privacy exposure             |
+| MQTT               | Publish-subscribe          | Topic authorization failures                       |
+| AMQP               | Message-oriented           | Unauthorized queue access                          |
+| STOMP              | Message-oriented           | Insecure broker permissions                        |
+
+### 9\. File transfer and remote access protocols
+
+| Protocol  | Architecture               | Purpose                   |
+| --------- | -------------------------- | ------------------------- |
+| FTP       | Client-server              | File transfer             |
+| FTPS      | Client-server with TLS     | Secure FTP                |
+| SFTP      | SSH subsystem              | Secure file transfer      |
+| SCP       | SSH-based transfer         | Copying files securely    |
+| TFTP      | Simple client-server       | Lightweight file transfer |
+| NFS       | Distributed file system    | Remote file access        |
+| SMB       | Client-server file sharing | Network file access       |
+| WebDAV    | HTTP extension             | Remote file management    |
+| RDP       | Remote desktop             | Graphical remote access   |
+| VNC / RFB | Remote framebuffer         | Remote screen access      |
+| Telnet    | Remote terminal            | Unencrypted remote access |
+| SSH       | Secure remote terminal     | Encrypted administration  |
+
+### 10\. IoT and embedded device protocols
+
+| Protocol   | Architecture             | Potential security bugs                   |
+| ---------- | ------------------------ | ----------------------------------------- |
+| MQTT       | Publish-subscribe        | Unauthorized subscriptions                |
+| CoAP       | REST-like UDP            | Insecure resource access                  |
+| LwM2M      | Device management        | Weak device authorization                 |
+| Modbus     | Master-client/server     | Missing authentication                    |
+| Modbus TCP | Client-server            | Unauthorized control requests             |
+| OPC UA     | Client-server / Pub-sub  | Certificate and access-control failures   |
+| CAN        | Multi-master bus         | Message spoofing                          |
+| CAN FD     | Multi-master bus         | Message authentication weaknesses         |
+| LIN        | Master-slave bus         | Inadequate message protection             |
+| PROFIBUS   | Industrial fieldbus      | Insecure control communication            |
+| PROFINET   | Industrial Ethernet      | Configuration and access-control failures |
+| EtherCAT   | Real-time Ethernet       | Unauthorized control traffic              |
+| BACnet     | Building automation      | Weak device authentication                |
+| DNP3       | Master-outstation        | Insecure command authorization            |
+| IEC 61850  | Substation communication | Insecure control and messaging            |
+| Zigbee     | Mesh                     | Weak key management                       |
+| Thread     | IPv6 mesh                | Incorrect device authorization            |
+| LoRaWAN    | Star-of-stars            | Weak key management                       |
+
+### 11\. Mobile device communication protocols
+
+| Protocol    | Architecture                        | Purpose                         |
+| ----------- | ----------------------------------- | ------------------------------- |
+| ADB         | Host-device client-server           | Android debugging               |
+| Fastboot    | Host-bootloader communication       | Android bootloader operations   |
+| MTP         | Host-device object transfer         | File transfer                   |
+| PTP         | Host-device image transfer          | Camera and photo transfer       |
+| USB CDC     | USB communication class             | Serial communication            |
+| USB HID     | Host-peripheral                     | Keyboard and mouse input        |
+| RNDIS       | USB networking                      | Network over USB                |
+| ECM         | USB networking                      | Ethernet emulation              |
+| HCI         | Bluetooth host-controller interface | Bluetooth control               |
+| AT commands | Modem command interface             | Modem control                   |
+| QMI         | Modem communication interface       | Qualcomm modem management       |
+| MBIM        | Mobile broadband interface          | Cellular modem management       |
+| NFC-DEP     | Peer-to-peer NFC                    | NFC device communication        |
+| UICC / APDU | Smart-card communication            | SIM and secure-element commands |
+
+### 12\. Hardware and internal device communication protocols
+
+These are particularly important for firmware and hardware reverse engineering.
+
+![Week 11: Networking and Communications](https://images.openai.com/static-rsc-4/RIgLk_GcfrvFxrRTR4Ea3fg2L65-f4CyfOZbAmEqeY1necrjFhcwxVLjdrXbcK9Sh_A55va7W5yW1p7vyyK26orOC3fOz3-Sdevx8RhbBO2F1mMIlvYmR0k9adcehj4f5rlHSqaMo9fbBU3gHmVdvqJFD6zLI8qPTPTeFqcLI0YIQZHRSLVBaADIIWEflHIS?purpose=fullsize)
+
+![Boundary-Scan Principles](https://images.openai.com/static-rsc-4/ixeY3l-FG35ARGnIoN6znfzLzo91F1_dgPpysCajfjsusYwlS8L-sS6qDsrtOZodHbO8bi2wIhhWuCobq3tkdLOe1fXo8t5MA4gIWVCnkKK0TRCqjjI96L3UQAd30lYxMcNlEn67iEukR6drfySE4ZBp24VC8hjFE_YoB2GjO6vphhfB7VjssUYsXK8SW6Cj?purpose=fullsize)
+
+![DMA Core for PCIe Hard IP - PCI Express IP | iWave Systems Technologies Pvt. Ltd.](https://images.openai.com/static-rsc-4/qL9Y1yfOnoNCiP_5P86WyWy1e8Jiu1KUG-gJLPAdmhhr8Rpvi1DlU7tl8PUZpO_KkvPsQv0w2_FdefPs_qTOgDH7cVhUzdyVKL9a5g2iAjrOvHSfMAEgA483uULra2LDZ2mOT6jk_mBhGoTZ_3E12RDUHhEH4Hmnf-XVoxUiUsMOuMlmgvlWzqnFeP9N7UEV?purpose=fullsize)
+
+![Serial Buses (SPI, I2C, UART): The Hardware Communication Arteries Fueling the Embedded C Ecosystem | 123Microcontroller](https://images.openai.com/static-rsc-4/IcVGToK_PopawZS2iQ-qQ166Bevd-7mYzBjTWU5VpS87QCYEYaAH2lwsGLvJXeR3sOLshMwMc1qabTqwEjwgxzEKfi_d0vVGnQyep7nTjsarh2Qm-s9t6YiK-Tizszsk43NWZIoFJasdx-z4ZS8AzSzlb5wB0ZHf0epi2uHzMOPy-4bvDj1SpaLAH74zuGOG?purpose=fullsize)
+
+![Embedded Systems: JTAG protocol for debugging | by Wadix Technologies | Medium](https://images.openai.com/static-rsc-4/HHVlxKBOaaQFY1DvszVukyCDAduEtkryzU3fdCehsPQGbJ6trkKAgxDbGDWxiNe5uS4hrVuj3jDGnKM1QuLgvN3drLCv6pi1bqEO684k-Xc2wE2W8cB7Vo8yry0q1okgW-t4ck3Ei4SxnEPRDEQJFQeK-CXwS0ZHN7OuFjjHaF9zC8-Dv08NHQznfUdgjWZz?purpose=fullsize)
+
+![AMD Customer Community](https://images.openai.com/static-rsc-4/4R0h1dKOQR9IMBP9QA0qafzJ6rB5d_zqvfUdXX3wA6KIFcYYRIQA8pJ2upL0RfJbaTdDtsuexmIzVsaBDpX9wfh3qvNmQLkllfqyFlC_jeqyF04BEKX-WFXiHcZbyvD3FT38glnC7Tz-NzUeDASM3VNPSngWFMvMsaSiCFvSBRXcnGKCUNkgL8SI8ph9Gui_?purpose=fullsize)
+
+![Serial Peripheral Interface (SPI) Protocol | Tutorials on Electronics | Next Electronics](https://images.openai.com/static-rsc-4/G6grriqeJzuozrRCTiKMPmHZsGUl555vQDPAByLKejWevKkYTNnFIDS6139BBE7tfjCUfKEX9gzi7pl-i6Q8VRpYTnSINxayBqc7FJZoVwCrbMUnYS1bi6utzhg9oG72yh7NXbrKkb-qKJovJESljugzRCZfu9Y3o3rikq75940NcEMfh2StavllRKYAUc5B?purpose=fullsize)
+
+![SEMICON West 2025](https://images.openai.com/static-rsc-4/0KslK2BH8EPgeochi35EcnVh_7XzvYK8AAv_6LPMpHcsSfM3-27h7n8KlZ6T9iIQrhrZtqRLbSKFo0_gEP1b27VQMGR3-CPTtb6cKNJWVBghGMqekZVQGZOf-PSo74gNx2S4uTqSRI-zpaV20jkxdY9Umx1Nbnn6my5zXSeUWq8zYBs_1TZ9PlOvJQGG8SzD?purpose=fullsize)
+
+![Introduction to JTAG Boundary Scan - Structured techniques in DFT (VLSI)](https://images.openai.com/static-rsc-4/Ej1Iq9TAW7WmdULvfAdHKPZKUwuTvhN81hBRPOMdO39AePrb9Q7TT_S2OUskiqntk5TQs-h2WFxHh4UyWY4wLWHiv0FP_kQHFAbWg7PxXQS-INY1XDCpREGIsFJF8Me6-1XWsbuXgTOJT8p9Fqmw6RuPqJZlwCNeb55YpESFOWyXz-KzKVtNYuTcC36uAfo4?purpose=fullsize)
+
+| Protocol / interface | Architecture                         | Potential security weaknesses              |
+| -------------------- | ------------------------------------ | ------------------------------------------ |
+| UART                 | Serial communication                 | Exposed debug consoles                     |
+| SPI                  | Synchronous serial bus               | Firmware extraction, insecure flash access |
+| I²C                  | Two-wire bus                         | Unauthorized peripheral access             |
+| I³C                  | Advanced serial bus                  | Incorrect peripheral authorization         |
+| JTAG                 | Hardware debug interface             | Unauthorized debugging                     |
+| SWD                  | ARM debug interface                  | Exposed debug access                       |
+| USB                  | Host-device bus                      | Device impersonation, insecure interfaces  |
+| PCIe                 | High-speed interconnect              | DMA attacks, device isolation failures     |
+| SMBus                | System management bus                | Insecure hardware management               |
+| LPC                  | Low-pin-count bus                    | Firmware access weaknesses                 |
+| eSPI                 | Enhanced serial peripheral interface | Incorrect peripheral access control        |
+| I²S                  | Digital audio interface              | Data exposure                              |
+| MIPI CSI             | Camera sensor interface              | Camera data exposure                       |
+| MIPI DSI             | Display interface                    | Display data integrity weaknesses          |
+| NVMe                 | Storage command interface            | Controller and access-control weaknesses   |
+| UFS                  | Storage interface                    | Firmware and access-control weaknesses     |
+
+### 13\. Different communication architectures
+
+Now comes an important distinction: protocols are not the same as communication architectures.
+
+The following are the major communication patterns.
+
+1\. Client-server
+
+![Software Architecture: 3. Client–Server Architecture | by Gabriel Bravo | Medium](https://images.openai.com/static-rsc-4/E1hDLp7dZ9gBCtI9rMbCCxmcWj6emdeltXTVNwnT12tZeIlZx7w0uFEAXnh8YEaOQIATMFOJJWg2gJgVuqlRRgNwR0vCQylY2oczrfCpl-eB3GSVI_1Vu5HD0BO_gp6cjaqqHio_DV9RhamhP-6AdeXSgz4tM4NqVY7cUHmjCyARsKGzWNKEIoPAhg1t3pN9?purpose=fullsize)
+
+Client requests, server responds.
+
+Examples: HTTP, DNS, FTP.
+
+Potential bugs: authorization bypass, session hijacking.
+
+2\. Peer-to-peer
+
+![What is Network Architecture? Types, Models, FAQs](https://images.openai.com/static-rsc-4/kfC2uC1YFL_CU03SX6IG9aS3NgNqYhqp0C0SnhwWUrjTpkDXI1huWK248saOuKIaADeUSLA1HLDVWhElhzC60dK4dnAILbRbRu4y8tRkmrcwI6S3i2SJqrlyjnh2ItzxSSWStT0JTs7n-pliwX5QoKgQxSWQOoyBC8ddMdgmdeZvv5mHECB0zrcbl9cXweek?purpose=fullsize)
+
+Devices communicate directly as peers.
+
+Examples: WebRTC, some blockchain networks.
+
+Potential bugs: peer impersonation, insecure discovery.
+
+3\. Publish-subscribe
+
+![Message Broker with Nats Jetstream - HackMD](https://images.openai.com/static-rsc-4/92pIx8Eu0lmqSB4PIUd8N0DaNsD_oN15Vk-zdkd72W8DCJNkPjdGSRUJcw0jg-ctSwg_rLevLd7Wi3x_-Kb0A3y9ep0g6lQ6b6dyQ0S8jTUixhA9IPlji6jkE-_1pHoeMh8Ya1SHwEPXmZDoZW0OkppeYdWr1su7HMIxEUU-liHMnzFJl2POA_rCbOkknP6o?purpose=fullsize)
+
+Publishers send messages to a broker; subscribers receive relevant messages.
+
+Examples: MQTT, Kafka, AMQP.
+
+Potential bugs: unauthorized publishing, message replay.
+
+4\. Request-response
+
+![Sequence Diagram Generator — AI UML Maker | SciFig](https://images.openai.com/static-rsc-4/AxL8-yJFyvODFkbwHf8y6MzASUoldjJKafC8fsgDw9iF9Ao_-EQbYcN9Xka0Gl3qEh0yO92y5iwC5u3xQSUb-Qh1Bzf1hQDivx0py5fpH0M5f_7LnroFwkvQZeRwHC1kubg8eg8rISr0ysFHObNlvA64V6DqJoh5I0i7bUx04mm16zTNx0xcrskgLb4mu7qi?purpose=fullsize)
+
+One component requests an operation and another returns a result.
+
+Examples: REST, RPC.
+
+Potential bugs: request manipulation, authorization failures.
+
+5\. Master-slave / controller-device
+
+![PPT - AS-Interface (As-I) PowerPoint Presentation, free download - ID:3377040](https://images.openai.com/static-rsc-4/3dssKYtLUUwCxzoqh8RtioeY3l3hBvWl5yJKFb5M-INJxA4GDF53MY-Gq760B3Ge6YagX_rsea4HBH1-jCRBHyFLrbpqw7bufVfSHSvLAWVfRH8PKBT9UFJcHLnCKUkhfmTrqjyhFdze1dXStwUi19nOlej-x6YuxajS1KjK5wfFHvpN6SqOhAciQ--O2po3?purpose=fullsize)
+
+A controller coordinates other devices.
+
+Examples: Modbus RTU, LIN.
+
+Potential bugs: unauthorized commands, weak controller authentication.
+
+6\. Full-duplex communication
+
+![Loading site please wait...](https://images.openai.com/static-rsc-4/KA1FBQ9X2KVGOw5XPHr9aAXvnZguRPAJbP-EtU91XW4q5xc1KRS5asG_kLy0kf52Hrlol7QIn_TJL1vGekpHEBZKxE-XbIqCtvIAGbLWqODM7Pq_KXs0OeEWndyj_JXi9S3X29eJpKDpo_5VHX0y0bf2U_si5Q3PqVWzdVEwRpUVjMPeFKgTg1hSG1yZsJT2?purpose=fullsize)
+
+Both endpoints can transmit and receive simultaneously.
+
+Examples: WebSocket, full-duplex TCP communication.
+
+Potential bugs: message authorization failures, state inconsistencies.
+
+7\. Broadcast and multicast
+
+![Network Communication Patterns Every System Designer Should Know | by Kunal Sinha | Medium](https://images.openai.com/static-rsc-4/IWASxVTuZRW80iXLxrK3ea7g-cGnZC9KkSkqQWEgQSLXuMRPdlRezZXQUk5Xu68v_Ox-gG7pkUvsyQBHYwZ_t0z7ebwgYzjEIinDsi2Mf7cjLBsuk-MSVfYLFe94kmJU5fjzC-_vKSNDzcNoU9K9SQ1onGMwt2Bav7a3r2ZunWch121dfZbMlW2G0xoqphbZ?purpose=fullsize)
+
+Data is distributed to multiple destinations.
+
+Examples: Ethernet broadcast, IP multicast.
+
+Potential bugs: information exposure, spoofing, amplification.
+
+### 14\. How protocols work together in a real system
+
+Consider your TECNO Android phone opening a website.
+
+### Example: opening a website
+
+Android application
+
+Chrome or another browser
+
+HTTP / HTTPS
+
+Application communication
+
+TLS
+
+Encryption and authentication
+
+TCP or QUIC
+
+Transport communication
+
+IP
+
+Addressing and routing
+
+Wi-Fi / Ethernet
+
+Local network transmission
+
+Router → Internet → Web server
+
+Notice that multiple protocols cooperate to accomplish one operation.
+
+### 15\. How to investigate protocols using your Termux tools
+
+You already have experience with curl, Scapy, tcpdump and Wireshark. Here's how they fit into protocol research.
+
+| Tool      | What you investigate                      |
+| --------- | ----------------------------------------- |
+| curl      | HTTP requests, headers, responses         |
+| Scapy     | Packet construction and protocol analysis |
+| tcpdump   | Packet capture                            |
+| tshark    | Packet dissection and filtering           |
+| Wireshark | Visual protocol analysis                  |
+| Netcat    | TCP/UDP communication                     |
+| OpenSSL   | TLS certificates and handshakes           |
+| Nmap      | Network services and exposed ports        |
+| ADB       | Android device communication              |
+| JADX      | Android application implementation        |
+
+For example, inspect HTTP headers:
+
+```bash
+curl -I https://example.com
+```
+
+Inspect DNS:
+
+```bash
+pkg install dnsutils
+dig example.com
+```
+
+Inspect TLS:
+
+```bash
+openssl s_client -connect example.com:443 -servername example.com
+```
+
+Inspect your available network interfaces:
+
+```bash
+ip addr
+```
+
+These are read-only introductory checks.
+
+### 16\. The research order I recommend
+
+Don't try to learn every protocol simultaneously.
+
+### Protocol mastery roadmap
+
+* OSI and TCP/IP architecture
+
+    Understand the seven layers and how encapsulation works.
+
+* Ethernet, ARP and IP
+
+    Understand local communication, addressing and routing.
+
+* TCP, UDP and QUIC
+
+    Understand transport and connection behavior.
+
+* DNS, HTTP and TLS
+
+    Understand web communication and encryption.
+
+* REST, GraphQL and WebSocket
+
+    Understand application APIs.
+
+* Bluetooth, NFC, USB and UART
+
+    Understand device communication.
+
+* MQTT, Modbus and CAN
+
+    Understand IoT and industrial communication.
+
+* Authentication and security protocols
+
+    Understand OAuth, OIDC, Kerberos, SSH and IPsec.
+
+One principle to remember:
+
+Architecture tells you how communication is organized. Protocols tell you the rules of communication. Security testing examines whether those rules and their implementations are enforced correctly.
+
+This is the foundation for understanding what your Wireshark captures, what Scapy constructs, and what your reverse-engineering tools reveal.
