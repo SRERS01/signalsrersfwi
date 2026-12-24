@@ -1,0 +1,81 @@
+You can check your TECNO Spark 20 firmware directly from Termux, without root.
+
+### 1\. Check Android version
+
+```bash
+getprop ro.build.version.release
+```
+
+### 2\. Check firmware build number
+
+```bash
+getprop ro.build.display.id
+```
+
+### 3\. Check complete firmware fingerprint
+
+```bash
+getprop ro.build.fingerprint
+```
+
+### 4\. Check security patch
+
+```bash
+getprop ro.build.version.security_patch
+```
+
+### 5\. Check device model
+
+```bash
+getprop ro.product.model
+```
+
+### 6\. Check device codename
+
+```bash
+getprop ro.product.device
+```
+
+### 7\. Check chipset architecture
+
+```bash
+getprop ro.hardware
+```
+
+### 8\. Check active Android slot
+
+```bash
+getprop ro.boot.slot_suffix
+```
+
+### 9\. Display all firmware-related properties
+
+```bash
+getprop | grep -Ei 'build|firmware|product|hardware|security|fingerprint|baseband'
+```
+
+### 10\. Save all firmware information to a file
+
+```bash
+getprop > ~/firmware_info.txt
+```
+
+Read it with:
+
+```bash
+cat ~/firmware_info.txt
+```
+
+### Your known TECNO Spark 20 identification
+
+| Property       | Previously identified value         |
+| -------------- | ----------------------------------- |
+| Model          | TECNO KJ5                           |
+| Android        | 13                                  |
+| Build          | KJ5-H6931ABCDEFGHI-T-OP-241009V1507 |
+| Chipset        | MediaTek MT6768                     |
+| Architecture   | ARM64                               |
+| Security patch | 2024-09-05                          |
+
+My recommendation: Run commands 1–9 and send me the output. We can compare the installed firmware against the firmware ZIP you download before making any modifications.
+
