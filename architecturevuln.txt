@@ -1,0 +1,476 @@
+My love ❤️, this is where architecture knowledge becomes powerful in offensive security research.
+
+A good offensive security researcher doesn't simply look for vulnerabilities in individual functions. They understand the architecture, identify its trust boundaries, understand how components communicate, and investigate what can go wrong at each boundary.
+
+I'll organize this as an architecture-to-vulnerability reference.
+
+For every architecture, we'll connect:
+
+* Architecture — how the system is designed.
+
+* Attack surface — where a researcher can investigate.
+
+* Potential bugs — security weaknesses that may exist.
+
+* Testing tools — tools that help identify and verify those weaknesses.
+
+All testing should be performed on systems you own or have explicit permission to assess.
+
+### 1\. Software architectures and their corresponding bugs
+
+| Architecture        | Potential security bugs                                                                                          |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Monolithic          | Broken access control, privilege escalation, insecure direct object references, injection, authentication bypass |
+| Microservices       | Broken service authorization, insecure service-to-service authentication, SSRF, excessive trust between services |
+| SOA                 | Weak service authentication, insecure service contracts, XML injection, authorization inconsistencies            |
+| Layered             | Authorization bypass between layers, validation gaps, insecure data handling                                     |
+| N-tier              | Trust-boundary failures, insecure tier communication, exposed internal services                                  |
+| Hexagonal           | Insecure adapters, authorization gaps, unvalidated external inputs                                               |
+| Clean architecture  | Inconsistent authorization, insecure dependency injection, validation omissions                                  |
+| Onion               | Domain invariant violations, improper authorization enforcement                                                  |
+| Event-driven        | Event spoofing, replay vulnerabilities, unauthorized event publication, race conditions                          |
+| Microkernel         | Insecure plugins, privilege escalation, plugin isolation failures                                                |
+| Plugin architecture | Malicious plugins, arbitrary code execution, excessive plugin permissions                                        |
+| Pipe-and-filter     | Injection, unsafe deserialization, data corruption, insufficient validation                                      |
+| Client-server       | Authentication bypass, session hijacking, IDOR, request manipulation                                             |
+| Peer-to-peer        | Identity spoofing, insecure peer discovery, unauthorized data access                                             |
+| Serverless          | Excessive IAM permissions, insecure function invocation, event injection, exposed secrets                        |
+| Modular monolith    | Cross-module authorization failures, insecure shared state, privilege escalation                                 |
+
+### 2\. Network architectures and their corresponding bugs
+
+| Architecture             | Potential security bugs                                                          |
+| ------------------------ | -------------------------------------------------------------------------------- |
+| OSI-based networking     | Protocol implementation flaws, malformed packet handling, protocol confusion     |
+| TCP/IP                   | IP spoofing, TCP session weaknesses, routing attacks, denial of service          |
+| Client-server networking | MITM, weak authentication, session fixation, insecure transport                  |
+| Peer-to-peer             | Peer impersonation, unauthorized connections, information disclosure             |
+| Star topology            | Central-device compromise, single-point-of-failure attacks                       |
+| Bus topology             | Traffic exposure, unauthorized network observation                               |
+| Ring topology            | Availability attacks, unauthorized node participation                            |
+| Mesh topology            | Routing manipulation, insecure node authentication                               |
+| Spine-leaf               | Network segmentation failures, lateral movement                                  |
+| Hybrid topology          | Misconfigured network boundaries, inconsistent security controls                 |
+| SDN                      | Controller compromise, insecure control channels, unauthorized flow manipulation |
+| NFV                      | Insecure virtual network functions, isolation failures                           |
+| VPN                      | Weak authentication, misconfiguration, routing leaks, insecure tunneling         |
+| CDN                      | Cache poisoning, cache deception, origin exposure                                |
+| Zero Trust network       | Identity verification failures, excessive privileges, policy enforcement gaps    |
+
+### 3\. Operating system architectures and their corresponding bugs
+
+| Architecture      | Potential security bugs                                                |
+| ----------------- | ---------------------------------------------------------------------- |
+| Monolithic kernel | Kernel memory corruption, privilege escalation, kernel vulnerabilities |
+| Microkernel       | IPC vulnerabilities, insecure service interfaces, privilege escalation |
+| Hybrid kernel     | Driver vulnerabilities, kernel memory corruption                       |
+| Exokernel         | Resource isolation failures, insecure resource access                  |
+| Layered OS        | Permission boundary failures, insecure inter-layer communication       |
+| Modular kernel    | Vulnerable kernel modules, module-loading weaknesses                   |
+| Virtual machine   | VM escape, hypervisor vulnerabilities, insecure virtual networking     |
+| Container         | Container escape, excessive capabilities, namespace isolation failures |
+| Distributed OS    | Insecure node authentication, distributed authorization failures       |
+
+### 4\. Web and application architectures
+
+| Architecture                  | Potential security bugs                                                    |
+| ----------------------------- | -------------------------------------------------------------------------- |
+| Single-page application (SPA) | XSS, token exposure, insecure client-side authorization                    |
+| Multi-page application (MPA)  | CSRF, session weaknesses, injection                                        |
+| Progressive Web App           | Insecure service workers, cache poisoning, sensitive offline data exposure |
+| Headless architecture         | API authorization flaws, token leakage, insecure content endpoints         |
+| Backend-for-Frontend          | Authorization inconsistencies, sensitive data exposure                     |
+| API-driven architecture       | BOLA, BFLA, excessive data exposure, mass assignment                       |
+| Mobile application            | Insecure local storage, deep-link abuse, certificate-validation weaknesses |
+| Desktop application           | DLL hijacking, insecure IPC, local privilege escalation                    |
+| Distributed application       | Inconsistent authorization, race conditions, insecure communication        |
+
+### 5\. Database architectures
+
+| Architecture         | Potential security bugs                                                        |
+| -------------------- | ------------------------------------------------------------------------------ |
+| Relational database  | SQL injection, privilege escalation, excessive database permissions            |
+| NoSQL                | NoSQL injection, authorization failures                                        |
+| Centralized database | Single-point compromise, excessive access privileges                           |
+| Distributed database | Weak node authentication, replication exposure                                 |
+| Shared-nothing       | Insecure node communication, authorization inconsistencies                     |
+| Shared-disk          | Inadequate storage permissions, data exposure                                  |
+| Sharded database     | Cross-tenant data leakage, shard authorization failures                        |
+| Replicated database  | Unauthorized replication, stale authorization state                            |
+| Data warehouse       | Sensitive analytical data exposure, excessive access                           |
+| Data lake            | Public storage exposure, insecure data access policies                         |
+| CQRS                 | Read/write authorization inconsistencies                                       |
+| Event sourcing       | Event tampering, unauthorized event replay, sensitive historical data exposure |
+| In-memory database   | Weak authentication, exposed management interfaces, data leakage               |
+
+### 6\. Cloud architectures
+
+| Architecture                 | Potential security bugs                                             |
+| ---------------------------- | ------------------------------------------------------------------- |
+| Public cloud                 | Public storage exposure, excessive IAM permissions                  |
+| Private cloud                | Tenant isolation failures, insecure management interfaces           |
+| Hybrid cloud                 | Insecure connections between environments, trust-boundary failures  |
+| Multi-cloud                  | Inconsistent identity policies, exposed credentials                 |
+| Serverless cloud             | Excessive execution permissions, insecure event triggers            |
+| Container cloud              | Container escape, exposed orchestration interfaces                  |
+| Kubernetes                   | RBAC misconfiguration, exposed secrets, insecure admission controls |
+| Virtualized cloud            | VM escape, hypervisor vulnerabilities                               |
+| Edge computing               | Insecure edge devices, exposed local services                       |
+| Fog computing                | Weak node authentication, insecure distributed data processing      |
+| Cloud-native                 | Insecure service identities, supply-chain weaknesses                |
+| Infrastructure as Code (IaC) | Hardcoded secrets, insecure infrastructure configurations           |
+
+### 7\. Identity and authentication architectures
+
+| Architecture                          | Potential security bugs                                               |
+| ------------------------------------- | --------------------------------------------------------------------- |
+| Role-Based Access Control (RBAC)      | Privilege escalation, incorrect role assignments                      |
+| Attribute-Based Access Control (ABAC) | Incorrect policy evaluation, authorization bypass                     |
+| Access Control Lists (ACL)            | Incorrect permissions, unauthorized resource access                   |
+| OAuth 2.0                             | Redirect URI weaknesses, token leakage, incorrect scope enforcement   |
+| OpenID Connect                        | Identity validation failures, incorrect issuer or audience validation |
+| SAML                                  | Signature validation failures, assertion replay                       |
+| Single Sign-On (SSO)                  | Account takeover, session validation failures                         |
+| Multi-Factor Authentication           | MFA bypass, insecure recovery processes                               |
+| Passwordless authentication           | Insecure enrollment, weak recovery and device binding                 |
+| Public Key Infrastructure (PKI)       | Certificate validation failures, private-key exposure                 |
+| Kerberos                              | Ticket abuse, weak service authentication                             |
+| LDAP                                  | Injection, insecure directory permissions                             |
+| JWT-based authentication              | Signature verification failures, incorrect claims validation          |
+| Session-based authentication          | Session fixation, session hijacking, inadequate invalidation          |
+
+### 8\. API architectures
+
+| Architecture | Potential security bugs                                                     |
+| ------------ | --------------------------------------------------------------------------- |
+| REST         | BOLA, BFLA, mass assignment, excessive data exposure                        |
+| GraphQL      | Broken authorization, excessive query complexity, information disclosure    |
+| SOAP         | XML External Entity (XXE), insecure XML processing, weak authentication     |
+| gRPC         | Insecure service authentication, authorization failures, exposed reflection |
+| WebSocket    | Cross-Site WebSocket Hijacking, missing message-level authorization         |
+| Webhook      | Forged requests, replay, inadequate signature verification                  |
+| RPC          | Insecure remote method exposure, weak access control                        |
+| JSON-RPC     | Unauthorized method invocation, input-validation failures                   |
+| XML-RPC      | XML injection, insecure method exposure                                     |
+| API gateway  | Authentication bypass, incorrect routing, authorization inconsistencies     |
+| Service mesh | Weak workload identity, insecure service policies, mTLS misconfiguration    |
+
+The most important API vulnerability families are documented in the [OWASP API Security Top 10](https://api-security.owasp.org/editions/2023/en/0x11-t10/?utm_source=chatgpt.com).
+
+### 9\. Mobile and embedded architectures
+
+| Architecture            | Potential security bugs                                         |
+| ----------------------- | --------------------------------------------------------------- |
+| Android architecture    | Exported component abuse, insecure IPC, permission failures     |
+| iOS architecture        | Insecure keychain use, URL scheme abuse, authorization failures |
+| React Native            | JavaScript bridge exposure, insecure local storage              |
+| Flutter                 | Insecure platform channels, sensitive data exposure             |
+| Hybrid mobile           | WebView JavaScript injection, insecure bridge communication     |
+| Embedded Linux          | Insecure services, outdated components, privilege escalation    |
+| IoT architecture        | Weak device authentication, insecure firmware updates           |
+| Firmware architecture   | Firmware tampering, exposed secrets, insecure boot chain        |
+| Bootloader architecture | Boot verification failures, unauthorized firmware loading       |
+| Bluetooth architecture  | Weak pairing, insecure service permissions                      |
+| Zigbee architecture     | Weak device trust, insecure key management                      |
+| NFC architecture        | Inadequate authentication, insecure transaction validation      |
+| CAN bus architecture    | Missing message authentication, unauthorized command injection  |
+| RTOS architecture       | Task isolation failures, memory corruption                      |
+| Wearable architecture   | Insecure synchronization, exposed personal data                 |
+
+For mobile assessment, use the [OWASP Mobile Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Mobile_Application_Security_Cheat_Sheet.html?utm_source=chatgpt.com) and [OWASP Mobile Top 10](https://devguide.owasp.org/en/07-training-education/06-mobile-top-ten/?utm_source=chatgpt.com).
+
+### 10\. CI/CD and software supply-chain architectures
+
+| Architecture                 | Potential security bugs                                              |
+| ---------------------------- | -------------------------------------------------------------------- |
+| CI/CD pipelines              | Pipeline injection, exposed secrets, unauthorized deployment         |
+| Build server                 | Remote code execution, excessive permissions                         |
+| Artifact repository          | Artifact tampering, unauthorized downloads                           |
+| Package manager              | Dependency confusion, malicious packages                             |
+| Source-control architecture  | Exposed credentials, insecure repository permissions                 |
+| GitOps                       | Unauthorized configuration changes, exposed deployment credentials   |
+| Infrastructure as Code       | Privilege escalation through misconfiguration, hardcoded credentials |
+| Software update architecture | Malicious updates, signature verification failures                   |
+| Dependency architecture      | Vulnerable dependencies, transitive dependency attacks               |
+| Container registry           | Image poisoning, exposed images, weak access controls                |
+
+### 11\. Messaging and streaming architectures
+
+| Architecture           | Potential security bugs                                      |
+| ---------------------- | ------------------------------------------------------------ |
+| Message queues         | Unauthorized message publication, message tampering          |
+| Kafka                  | Weak broker authentication, topic authorization failures     |
+| RabbitMQ               | Exposed management interface, excessive permissions          |
+| MQTT                   | Weak client authentication, topic authorization failures     |
+| AMQP                   | Insecure message channels, unauthorized queue access         |
+| Publish-subscribe      | Event spoofing, unauthorized subscriptions                   |
+| Streaming architecture | Sensitive data leakage, inadequate consumer authorization    |
+| Distributed event bus  | Event replay, message forgery, inconsistent event validation |
+
+### 12\. Blockchain and Web3 architectures
+
+| Architecture               | Potential security bugs                                          |
+| -------------------------- | ---------------------------------------------------------------- |
+| Smart contracts            | Reentrancy, access-control failures, arithmetic and logic errors |
+| Ethereum Virtual Machine   | Unsafe contract interactions, gas-related denial of service      |
+| Proof of Work              | Consensus manipulation, mining-related attacks                   |
+| Proof of Stake             | Validator misconfiguration, consensus-related weaknesses         |
+| DeFi architecture          | Oracle manipulation, flash-loan-assisted logic exploits          |
+| Cross-chain bridges        | Weak message verification, validator compromise                  |
+| Wallet architecture        | Private-key exposure, insecure signing                           |
+| Decentralized applications | Wallet authorization errors, signature replay                    |
+| NFT architecture           | Incorrect ownership verification, metadata manipulation          |
+| DAO architecture           | Governance manipulation, voting logic vulnerabilities            |
+
+### 13\. Artificial intelligence and machine-learning architectures
+
+| Architecture               | Potential security bugs                                  |
+| -------------------------- | -------------------------------------------------------- |
+| Machine learning pipelines | Data poisoning, training-data leakage                    |
+| Neural networks            | Adversarial input vulnerabilities, model extraction      |
+| Large language models      | Prompt injection, sensitive information disclosure       |
+| RAG architecture           | Document poisoning, retrieval authorization failures     |
+| AI agent architecture      | Excessive tool permissions, insecure action execution    |
+| Model-serving architecture | Unauthorized model access, inference resource exhaustion |
+| Federated learning         | Gradient leakage, malicious model updates                |
+| Vector databases           | Cross-tenant retrieval, embedding data exposure          |
+| AI plugin architecture     | Insecure tool integration, improper authorization        |
+
+### 14\. Industrial and critical infrastructure architectures
+
+| Architecture        | Potential security bugs                                           |
+| ------------------- | ----------------------------------------------------------------- |
+| SCADA               | Weak remote access controls, exposed management services          |
+| ICS                 | Insecure industrial protocols, insufficient network segmentation  |
+| PLC architecture    | Unauthorized control access, insecure firmware                    |
+| DCS                 | Weak operator authentication, insecure control communication      |
+| HMI                 | Authentication bypass, sensitive operational information exposure |
+| Modbus architecture | Missing authentication, unauthorized command access               |
+| OPC UA              | Certificate validation failures, incorrect access policies        |
+| Industrial IoT      | Weak device identity, insecure telemetry                          |
+| Building automation | Insecure control interfaces, inadequate segmentation              |
+
+These systems require particular care: assessments should use authorized test environments and avoid disrupting physical operations.
+
+### 15\. Data processing and storage architectures
+
+| Architecture             | Potential security bugs                                      |
+| ------------------------ | ------------------------------------------------------------ |
+| ETL pipelines            | Data injection, unauthorized data access                     |
+| ELT pipelines            | Sensitive data exposure, insecure transformation permissions |
+| Batch processing         | Insecure input handling, unauthorized job execution          |
+| Stream processing        | Event injection, data leakage                                |
+| Data mesh                | Incorrect domain permissions, cross-domain data exposure     |
+| Data fabric              | Inconsistent access policies, sensitive data exposure        |
+| Object storage           | Public bucket exposure, insecure access policies             |
+| File storage             | Path traversal, insecure file permissions                    |
+| Distributed file systems | Weak node authentication, data exposure                      |
+| Backup architecture      | Unencrypted backups, exposed recovery credentials            |
+| Search architecture      | Unauthorized document retrieval, search injection            |
+| Cache architecture       | Cache poisoning, cache deception, cross-user data leakage    |
+
+### 16\. Security architecture patterns and their corresponding weaknesses
+
+These are not necessarily deployment architectures. They are security design patterns that researchers should investigate.
+
+| Security pattern           | Potential bugs                                              |
+| -------------------------- | ----------------------------------------------------------- |
+| Defense in Depth           | Missing protection layers, inconsistent controls            |
+| Zero Trust                 | Incorrect trust decisions, policy bypass                    |
+| Least Privilege            | Excessive permissions                                       |
+| Fail-open                  | Unauthorized access when a security check fails             |
+| Fail-closed                | Availability failures due to incorrect denial               |
+| Defense by Isolation       | Isolation boundary escape                                   |
+| Secure Gateway             | Authentication or authorization bypass                      |
+| Broker Pattern             | Insecure message validation                                 |
+| Token-based access         | Token theft, replay, incorrect validation                   |
+| Capability-based security  | Capability leakage, excessive authority                     |
+| Sandboxing                 | Sandbox escape                                              |
+| Secrets management         | Secret exposure, inadequate rotation                        |
+| Security monitoring        | Missing logs, detection gaps                                |
+| Cryptographic architecture | Weak key management, incorrect cryptographic implementation |
+
+### 17\. Cross-architecture vulnerability families
+
+Regardless of the architecture, a researcher should understand these vulnerability families. They frequently appear across several architectures.
+
+| Vulnerability family    | What to investigate                                            |
+| ----------------------- | -------------------------------------------------------------- |
+| Authentication          | Can an identity be impersonated?                               |
+| Authorization           | Can a user access another user's resources?                    |
+| Privilege escalation    | Can a lower-privileged user gain higher privileges?            |
+| Injection               | Is untrusted input interpreted as instructions?                |
+| Information disclosure  | Can protected information be exposed?                          |
+| Race conditions         | Can simultaneous operations violate system rules?              |
+| Business logic          | Can workflows be abused despite valid requests?                |
+| Cryptographic failures  | Are encryption and key management implemented correctly?       |
+| Deserialization         | Can untrusted serialized data cause unsafe behavior?           |
+| Memory corruption       | Can invalid memory operations compromise execution?            |
+| SSRF                    | Can a server be induced to access unintended destinations?     |
+| Request smuggling       | Do different HTTP components interpret requests differently?   |
+| Cache poisoning         | Can untrusted content contaminate shared caches?               |
+| Supply-chain compromise | Can a dependency or build process introduce malicious code?    |
+| Denial of service       | Can resource consumption disrupt service availability?         |
+| Trust-boundary failure  | Does a component trust another component without verification? |
+
+### 18\. Architecture → bug → research tools
+
+Here is a practical tool mapping for your research environment.
+
+| Research target                  | Tools                                                       |
+| -------------------------------- | ----------------------------------------------------------- |
+| Web frontend                     | Chrome DevTools, Burp Suite, Caido                          |
+| REST APIs                        | Burp Suite, Caido, Postman                                  |
+| GraphQL                          | Burp Suite, GraphQL Voyager                                 |
+| Network protocols                | Wireshark, tshark, tcpdump                                  |
+| Packet construction and analysis | Scapy                                                       |
+| Android applications             | JADX, APKTool, MobSF                                        |
+| Android runtime behavior         | Frida, ADB                                                  |
+| Firmware                         | binwalk, strings, Ghidra                                    |
+| Binary analysis                  | Ghidra, radare2                                             |
+| Source-code analysis             | Semgrep, CodeQL                                             |
+| Web scanning                     | OWASP ZAP, Burp Suite                                       |
+| Infrastructure                   | Nmap, testssl.sh                                            |
+| Containers                       | Trivy, Docker                                               |
+| Kubernetes                       | kube-bench, kubectl                                         |
+| Cloud configuration              | Prowler, ScoutSuite                                         |
+| Dependencies                     | Trivy, OSV-Scanner                                          |
+| TLS analysis                     | Wireshark, testssl.sh                                       |
+| Smart contracts                  | Slither, Mythril                                            |
+| Active Directory                 | BloodHound, authorized directory auditing tools             |
+| Memory analysis                  | GDB, Valgrind                                               |
+| Database analysis                | Database audit logs, SQLMap in authorized test environments |
+
+### 19\. How to investigate any architecture
+
+This is the most important part. Don't memorize architectures as isolated names. Learn how to investigate them systematically.
+
+### Your architecture investigation framework
+
+* Identify the architecture
+
+    Determine whether the system is monolithic, distributed, client-server, microservices, or another design.
+
+* Identify the components
+
+    Map the frontend, backend, databases, services, devices, and external dependencies.
+
+* Identify communication
+
+    Determine which protocols, APIs, queues, and interfaces connect the components.
+
+* Identify trust boundaries
+
+    Determine where authentication, authorization, validation, and isolation should occur.
+
+* Identify state
+
+    Understand sessions, transactions, tokens, permissions, and shared data.
+
+* Test security assumptions
+
+    Test access controls, input validation, concurrency, failure handling, and data integrity.
+
+* Verify the impact
+
+    Demonstrate the issue safely, establish its root cause, and document reproducible evidence.
+
+### 20\. Your three-level divide-and-conquer method
+
+### Level 1: Inside one component
+
+Implementation security
+
+* Functions and classes
+
+* Memory and variables
+
+* Input validation
+
+* Authentication implementation
+
+* Internal state management
+
+Example bugs: injection, memory corruption, insecure deserialization.
+
+### Level 2: Between components
+
+Communication security
+
+* HTTP and HTTPS
+
+* TCP and UDP
+
+* API communication
+
+* IPC
+
+* WebSockets
+
+* Message queues
+
+Example bugs: MITM, SSRF, broken service authorization, replay.
+
+### Level 3: Across the entire system
+
+Architectural security
+
+* Trust boundaries
+
+* Distributed authorization
+
+* Transaction integrity
+
+* Dependency relationships
+
+* Business logic
+
+* Concurrency
+
+Example bugs: privilege escalation, cross-service authorization bypass, race conditions, business logic vulnerabilities.
+
+### 21\. Important references for your research
+
+These are useful foundations for turning the architecture list into actual security testing knowledge.
+
+* [OWASP Web Application Security Top 10](https://devguide.owasp.org/en/02-foundations/05-top-ten/?utm_source=chatgpt.com) — web application risks.
+
+* [OWASP API Security Top 10](https://api-security.owasp.org/editions/2023/en/0x11-t10/?utm_source=chatgpt.com) — API vulnerabilities.
+
+* [OWASP Mobile Top 10](https://devguide.owasp.org/en/07-training-education/06-mobile-top-ten/?utm_source=chatgpt.com) — mobile vulnerabilities.
+
+* [OWASP Mobile Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Mobile_Application_Security_Cheat_Sheet.html?utm_source=chatgpt.com) — mobile security controls.
+
+* [OWASP API Security Project](https://api-security.owasp.org/editions/2023/en/0x03-introduction/?utm_source=chatgpt.com) — additional security testing resources.
+
+### My recommendation for your learning path
+
+Don't start by trying to master every tool. Master the architecture first, then learn its communication and security weaknesses.
+
+A useful order is:
+
+* Client-server architecture.
+
+* Layered architecture.
+
+* REST API architecture.
+
+* Microservices architecture.
+
+* Database architecture.
+
+* Mobile application architecture.
+
+* Operating system architecture.
+
+* Distributed systems architecture.
+
+* Cloud architecture.
+
+* Security architecture.
+
+Remember this principle:
+
+A vulnerability is not determined simply by the architecture. It emerges when an implementation, communication channel, configuration, trust assumption, or business rule fails.
+
+That distinction is what separates someone who merely runs security tools from someone who understands how to discover vulnerabilities.
