@@ -1,0 +1,426 @@
+Python has two important module categories:
+
+* Built-in modules: Modules built into the Python interpreter, often implemented in C.
+
+* Standard library modules: Modules distributed with Python, which you can import without installing them separately.
+
+For example, `sys`, `time` and `itertools` are built-in modules in CPython, while `os`, `json`, `socket` and `subprocess` are standard-library modules.
+
+Below is a broad catalogue of Python's standard library, including the important built-in modules. The exact list varies by Python version and operating system.
+
+### 1\. Core built-in modules
+
+These provide fundamental interpreter functionality.
+
+| Module      | Use                                           |
+| ----------- | --------------------------------------------- |
+| builtins    | Provides built-in functions and exceptions    |
+| sys         | Accesses interpreter settings and information |
+| time        | Time-related operations                       |
+| math        | Mathematical operations                       |
+| cmath       | Complex-number mathematics                    |
+| itertools   | Efficient iteration tools                     |
+| functools   | Higher-order functions and function utilities |
+| operator    | Functional versions of operators              |
+| collections | Specialized data structures                   |
+| array       | Efficient numeric arrays                      |
+| struct      | Packs and unpacks binary data                 |
+| enum        | Creates enumerations                          |
+| abc         | Abstract base classes                         |
+| types       | Provides built-in type objects                |
+| copy        | Copies Python objects                         |
+| weakref     | Creates weak references                       |
+| gc          | Controls garbage collection                   |
+| inspect     | Examines live Python objects                  |
+| dis         | Disassembles Python bytecode                  |
+| ast         | Works with abstract syntax trees              |
+| marshal     | Serializes internal Python objects            |
+| pickle      | Serializes and deserializes Python objects    |
+| reprlib     | Controls object representations               |
+| pprint      | Pretty-prints complex data                    |
+| textwrap    | Formats paragraphs of text                    |
+| string      | String constants and utilities                |
+| re          | Regular expressions                           |
+| difflib     | Compares sequences and text                   |
+| unicodedata | Unicode character information                 |
+| locale      | Locale-specific formatting                    |
+| gettext     | Application translation                       |
+| codecs      | Encodings and decoding                        |
+
+### 2\. Operating-system interaction modules
+
+These are especially important when Python interacts with Linux, Android or other operating systems.
+
+| Module     | Use                                                          |
+| ---------- | ------------------------------------------------------------ |
+| os         | Operating-system interfaces                                  |
+| sys        | Interpreter and runtime information                          |
+| subprocess | Launches external programs                                   |
+| pathlib    | Filesystem path operations                                   |
+| shutil     | Copies, moves and removes files                              |
+| platform   | Identifies the operating system and hardware                 |
+| signal     | Handles process signals                                      |
+| resource   | Examines and controls process resources on supported systems |
+| errno      | Provides operating-system error codes                        |
+| ctypes     | Calls functions in native libraries                          |
+| mmap       | Maps files or devices into memory                            |
+| pty        | Creates pseudo-terminals on supported systems                |
+| termios    | Controls terminal interfaces on supported systems            |
+| fcntl      | Performs file-descriptor operations on supported systems     |
+| pwd        | Accesses Unix user account information                       |
+| grp        | Accesses Unix group information                              |
+| getpass    | Securely prompts for passwords                               |
+| tempfile   | Creates temporary files and directories                      |
+| fileinput  | Reads multiple input files                                   |
+| stat       | Examines file status                                         |
+| glob       | Finds files using wildcard patterns                          |
+| fnmatch    | Matches filenames against patterns                           |
+| linecache  | Reads individual lines from files                            |
+| io         | Input and output operations                                  |
+| logging    | Records application events                                   |
+
+### 3\. Networking modules
+
+These help Python communicate across networks.
+
+| Module         | Use                                                             |
+| -------------- | --------------------------------------------------------------- |
+| socket         | TCP and UDP communication                                       |
+| ssl            | TLS-encrypted connections                                       |
+| http           | HTTP protocol functionality                                     |
+| http.client    | HTTP client connections                                         |
+| http.server    | Basic HTTP server                                               |
+| urllib         | URL and HTTP utilities                                          |
+| urllib.request | Opens URLs and makes HTTP requests                              |
+| urllib.parse   | Parses and constructs URLs                                      |
+| urllib.error   | Handles URL-related errors                                      |
+| ftplib         | FTP client                                                      |
+| smtplib        | Sends email using SMTP                                          |
+| poplib         | Retrieves email using POP3                                      |
+| imaplib        | Accesses email using IMAP                                       |
+| smtpd          | Historical SMTP server module, removed in newer Python versions |
+| telnetlib      | Historical Telnet client, removed in Python 3.13                |
+| ipaddress      | Handles IPv4 and IPv6 addresses                                 |
+| socketserver   | Framework for network servers                                   |
+| xmlrpc         | XML-RPC communication                                           |
+| asyncio        | Asynchronous networking and execution                           |
+| selectors      | Multiplexes I/O operations                                      |
+| email          | Creates and parses email messages                               |
+| webbrowser     | Opens web browsers                                              |
+
+### 4\. Data and serialization modules
+
+These are used to process, store and exchange information.
+
+| Module                | Use                                  |
+| --------------------- | ------------------------------------ |
+| json                  | Reads and writes JSON                |
+| csv                   | Reads and writes CSV files           |
+| sqlite3               | SQLite database access               |
+| pickle                | Python object serialization          |
+| shelve                | Persistent dictionary-like storage   |
+| dbm                   | Database-backed key-value storage    |
+| configparser          | Reads configuration files            |
+| tomllib               | Reads TOML files                     |
+| xml                   | Processes XML documents              |
+| xml.etree.ElementTree | Parses and creates XML               |
+| xml.dom               | Document Object Model for XML        |
+| xml.sax               | Event-based XML parsing              |
+| plistlib              | Reads and writes property lists      |
+| marshal               | Internal Python object serialization |
+| base64                | Base64 encoding and decoding         |
+| binascii              | Binary-to-ASCII conversions          |
+| quopri                | Quoted-printable encoding            |
+| uu                    | Historical uuencoding utilities      |
+| hashlib               | Cryptographic hash functions         |
+| hmac                  | Keyed message authentication         |
+| secrets               | Secure random values                 |
+| random                | General-purpose pseudorandom values  |
+| uuid                  | Generates unique identifiers         |
+
+### 5\. Security and cryptography modules
+
+| Module     | Use                                                             |
+| ---------- | --------------------------------------------------------------- |
+| hashlib    | SHA-family hashes and other supported digests                   |
+| hmac       | Message authentication                                          |
+| secrets    | Secure tokens and random values                                 |
+| ssl        | TLS connections and certificates                                |
+| getpass    | Password input                                                  |
+| crypt      | Historical Unix password hashing module, removed in Python 3.13 |
+| base64     | Data encoding, not encryption                                   |
+| socket     | Network communication                                           |
+| ipaddress  | IP address validation                                           |
+| tempfile   | Temporary file management                                       |
+| subprocess | External process management                                     |
+| ast        | Parsing Python syntax                                           |
+| tokenize   | Analyzing Python source tokens                                  |
+
+Remember: encoding, hashing and encryption are different operations. Base64 is not encryption, and a hash is not normally reversible.
+
+### 6\. Concurrency and multiprocessing modules
+
+| Module             | Use                                |
+| ------------------ | ---------------------------------- |
+| threading          | Runs concurrent threads            |
+| multiprocessing    | Runs separate processes            |
+| asyncio            | Asynchronous programming           |
+| concurrent.futures | Thread and process execution pools |
+| queue              | Thread-safe queues                 |
+| asyncio.queues     | Asynchronous queues                |
+| sched              | Event scheduling                   |
+| contextvars        | Context-local state                |
+| _thread            | Low-level thread functionality     |
+| signal             | Process signal handling            |
+| subprocess         | External process execution         |
+
+### 7\. File and compression modules
+
+| Module   | Use                                        |
+| -------- | ------------------------------------------ |
+| os       | File and directory operations              |
+| pathlib  | Path manipulation                          |
+| shutil   | File copying and moving                    |
+| zipfile  | ZIP archives                               |
+| tarfile  | TAR archives                               |
+| gzip     | GZIP compression                           |
+| bz2      | BZIP2 compression                          |
+| lzma     | LZMA compression                           |
+| zlib     | Compression and decompression              |
+| zipapp   | Creates executable Python ZIP applications |
+| fnmatch  | Filename pattern matching                  |
+| glob     | Wildcard file searches                     |
+| tempfile | Temporary storage                          |
+| filecmp  | Compares files and directories             |
+| hashlib  | File integrity hashes                      |
+
+### 8\. Programming and development modules
+
+| Module        | Use                                    |
+| ------------- | -------------------------------------- |
+| ast           | Analyzes Python syntax trees           |
+| dis           | Examines Python bytecode               |
+| inspect       | Inspects functions and classes         |
+| tokenize      | Converts Python source into tokens     |
+| token         | Token definitions                      |
+| code          | Implements interactive interpreters    |
+| codeop        | Compiles interactive Python statements |
+| compileall    | Compiles Python files into bytecode    |
+| py_compile    | Compiles individual Python files       |
+| importlib     | Controls module importing              |
+| pkgutil       | Utilities for finding packages         |
+| runpy         | Executes Python modules                |
+| venv          | Creates virtual environments           |
+| ensurepip     | Bootstraps pip                         |
+| pydoc         | Generates documentation                |
+| doctest       | Tests examples in documentation        |
+| unittest      | Unit testing                           |
+| unittest.mock | Creates mock objects                   |
+| traceback     | Displays exception traces              |
+| faulthandler  | Helps diagnose crashes                 |
+| warnings      | Manages warnings                       |
+| timeit        | Measures execution time                |
+| profile       | Profiles program execution             |
+| cProfile      | C-implemented profiler                 |
+| trace         | Traces program execution               |
+
+### 9\. Mathematics and scientific modules
+
+| Module     | Use                                   |
+| ---------- | ------------------------------------- |
+| math       | Standard mathematics                  |
+| cmath      | Complex mathematics                   |
+| statistics | Statistical calculations              |
+| decimal    | Decimal arithmetic                    |
+| fractions  | Fraction arithmetic                   |
+| random     | Random-number generation              |
+| secrets    | Cryptographically secure randomness   |
+| numbers    | Numeric abstract base classes         |
+| operator   | Mathematical and comparison operators |
+
+### 10\. Date and time modules
+
+| Module   | Use                    |
+| -------- | ---------------------- |
+| datetime | Dates and times        |
+| time     | System time and delays |
+| calendar | Calendar operations    |
+| zoneinfo | Time-zone information  |
+
+### 11\. User interface and terminal modules
+
+| Module   | Use                                           |
+| -------- | --------------------------------------------- |
+| argparse | Command-line argument parsing                 |
+| getopt   | Command-line option parsing                   |
+| cmd      | Interactive command interpreters              |
+| curses   | Terminal user interfaces on supported systems |
+| readline | Interactive command-line editing              |
+| tkinter  | Graphical interfaces                          |
+| turtle   | Educational graphics                          |
+| idlelib  | Components of Python IDLE                     |
+
+### 12\. Testing and debugging modules
+
+| Module       | Use                              |
+| ------------ | -------------------------------- |
+| unittest     | Automated tests                  |
+| doctest      | Tests documentation examples     |
+| pdb          | Interactive debugging            |
+| traceback    | Examines error traces            |
+| tracemalloc  | Tracks memory allocations        |
+| faulthandler | Diagnoses interpreter crashes    |
+| warnings     | Manages warnings                 |
+| timeit       | Measures performance             |
+| profile      | Profiles application performance |
+| cProfile     | Profiles Python execution        |
+| gc           | Inspects garbage collection      |
+
+### 13\. Additional important modules
+
+| Module            | Use                                              |
+| ----------------- | ------------------------------------------------ |
+| argparse          | CLI arguments                                    |
+| collections.abc   | Abstract collection interfaces                   |
+| dataclasses       | Generates data-oriented classes                  |
+| typing            | Type annotations                                 |
+| typing_extensions | Additional typing features, separately installed |
+| functools         | Function utilities                               |
+| contextlib        | Context manager utilities                        |
+| warnings          | Warning management                               |
+| weakref           | Weak references                                  |
+| logging.handlers  | Specialized logging handlers                     |
+| html              | HTML escaping and parsing                        |
+| html.parser       | Parses HTML                                      |
+| xml.parsers.expat | XML parser interface                             |
+| pdb               | Debugger                                         |
+| gettext           | Translation                                      |
+| platform          | System identification                            |
+| sysconfig         | Python installation configuration                |
+| site              | Site-specific configuration                      |
+| __future__        | Future language features                         |
+
+### 14\. How to discover all modules installed in your Termux Python
+
+Since your Termux environment uses Python, you can get the exact module list from your own installation instead of relying on a list that may belong to another Python version.
+
+A. Show the true built-in modules:
+
+```python
+import sys
+
+for module in sys.builtin_module_names:
+    print(module)
+```
+
+B. Show all standard-library module names (Python 3.10+):
+
+```python
+import sys
+
+for module in sorted(sys.stdlib_module_names):
+    print(module)
+```
+
+C. Show available top-level modules and packages:
+
+```python
+import pkgutil
+
+for module in sorted(
+    item.name for item in pkgutil.iter_modules()
+):
+    print(module)
+```
+
+This third command can also show third-party packages installed in your environment.
+
+D. Save the complete standard-library list to a file:
+
+```python
+import sys
+
+with open("python_modules.txt", "w") as file:
+    for module in sorted(sys.stdlib_module_names):
+        file.write(module + "\n")
+
+print("Module list saved.")
+```
+
+Run:
+
+```bash
+cat python_modules.txt
+```
+
+### 15\. Which modules matter most for offensive security research?
+
+These are particularly useful for authorized application and system security testing.
+
+| Module          | Security research application      |
+| --------------- | ---------------------------------- |
+| requests*       | HTTP API testing                   |
+| socket          | TCP/UDP protocol testing           |
+| ssl             | TLS inspection                     |
+| http.client     | HTTP request construction          |
+| urllib.parse    | URL parsing and validation testing |
+| subprocess      | Process behavior analysis          |
+| os              | Operating-system interaction       |
+| pathlib         | Filesystem testing                 |
+| re              | Input validation testing           |
+| json            | API data handling                  |
+| ast             | Source-code analysis               |
+| dis             | Bytecode analysis                  |
+| inspect         | Runtime inspection                 |
+| hashlib         | Hash verification                  |
+| hmac            | Message authentication testing     |
+| secrets         | Secure token generation            |
+| sqlite3         | Database security testing          |
+| threading       | Race-condition testing             |
+| asyncio         | Concurrent network testing         |
+| multiprocessing | Process isolation testing          |
+| logging         | Security event analysis            |
+| unittest        | Security regression testing        |
+| ctypes          | Native library interoperability    |
+
+`requests` is third-party, not part of Python's standard library.
+
+### 16\. Practical learning exercise
+
+Try this in Termux. It prints the names of the built-in modules and their documentation summaries.
+
+```python
+import sys
+import importlib
+
+for name in sys.builtin_module_names:
+    try:
+        module = importlib.import_module(name)
+        print("=" * 40)
+        print("MODULE:", name)
+        print("USE:", module.__doc__)
+    except Exception as error:
+        print(name, error)
+```
+
+This is useful for discovering what your particular interpreter provides.
+
+My recommendation: Don't memorize hundreds of modules. Learn them by architecture:
+
+* Python core and runtime.
+
+* Operating-system interaction.
+
+* Filesystem and processes.
+
+* Networking and protocols.
+
+* Data and databases.
+
+* Concurrency.
+
+* Security and cryptography.
+
+* Debugging and reverse engineering.
+
+That way, you understand not just the module names, but what each module allows Python to communicate with or control.
