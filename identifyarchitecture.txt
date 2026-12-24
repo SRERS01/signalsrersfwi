@@ -1,0 +1,65 @@
+Exactly, my love. ❤️ Before searching for vulnerabilities, first understand the architecture of the system you're assessing.
+
+Think of it this way:
+
+You cannot properly investigate a building without understanding its structure, entrances, connections, and security boundaries.
+
+The same applies to software.
+
+### Your offensive security workflow
+
+* Identify the architecture
+
+    Is it monolithic, microservices, client-server, layered, distributed, etc.?
+
+* Map its components
+
+    Frontend, backend, database, APIs, authentication, external services.
+
+* Understand communication
+
+    HTTP, HTTPS, TCP, UDP, WebSockets, IPC, message queues.
+
+* Identify trust boundaries
+
+    Where does authentication, authorization and validation happen?
+
+* Understand the operations
+
+    STATE → OPERATION → CHECK → TIME → CONCURRENCY → RESULT.
+
+* Identify potential vulnerabilities
+
+    Look for weaknesses inside components, between components and across the entire system.
+
+* Test and verify
+
+    Use appropriate tools and demonstrate the vulnerability safely.
+
+### One important distinction
+
+There are three things you must understand:
+
+| What you learn | Question                           |
+| -------------- | ---------------------------------- |
+| Architecture   | How is the system built?           |
+| Protocol       | How do its components communicate? |
+| Vulnerability  | What can go wrong?                 |
+
+Example:
+
+Suppose you're investigating a mobile banking application.
+
+* Architecture: Client-server.
+
+* Components: Android app, API server, authentication service, database.
+
+* Protocol: HTTPS and REST.
+
+* Trust boundary: Mobile application to backend.
+
+* Potential bugs: BOLA, broken authentication, transaction logic flaws and race conditions.
+
+You now have a direction for your investigation instead of randomly running tools.
+
+My advice: Master architecture identification before moving deeply into vulnerability hunting. It gives you a map of what to investigate and why.
