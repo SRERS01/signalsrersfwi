@@ -1,0 +1,78 @@
+My love ❤️, ABI means Application Binary Interface.
+
+An ABI defines how compiled programs interact with the operating system, processor and other compiled components.
+
+Think of it as a set of rules that allows compiled software to work correctly on a particular platform.
+
+### 1\. What does an ABI do?
+
+An ABI defines:
+
+| Function                     | Explanation                                              |
+| ---------------------------- | -------------------------------------------------------- |
+| Function calling conventions | How functions receive arguments and return results.      |
+| Register usage               | Which CPU registers are used and how.                    |
+| Data types                   | How integers, pointers and structures are represented.   |
+| Memory layout                | How data is arranged in memory.                          |
+| Binary format                | How executable programs are structured.                  |
+| System calls                 | How programs request services from the operating system. |
+| Linking                      | How compiled libraries interact with programs.           |
+
+### 2\. Android ABI types
+
+| ABI         | Architecture     |
+| ----------- | ---------------- |
+| arm64-v8a   | 64-bit ARM       |
+| armeabi-v7a | 32-bit ARM       |
+| x86         | 32-bit Intel/AMD |
+| x86_64      | 64-bit Intel/AMD |
+
+### 3\. Why is ABI important in cybersecurity?
+
+ABI knowledge helps you understand:
+
+* Binary reverse engineering.
+
+* Native Android libraries.
+
+* Memory corruption.
+
+* Function calling conventions.
+
+* Exploit compatibility.
+
+* Dynamic library loading.
+
+* Operating-system interactions.
+
+For example, a native Android library compiled for `arm64-v8a` is not automatically compatible with an x86 device.
+
+### 4\. Check your phone's ABI in Termux
+
+Run:
+
+```bash
+getprop ro.product.cpu.abi
+```
+
+Then:
+
+```bash
+getprop ro.product.cpu.abilist
+```
+
+### 5\. Architecture versus ABI
+
+| Concept             | What it describes                                 |
+| ------------------- | ------------------------------------------------- |
+| CPU architecture    | How the processor executes instructions           |
+| ABI                 | How compiled software interacts with the platform |
+| ISA                 | The processor's instruction set                   |
+| Kernel architecture | How the operating system kernel is built          |
+| Operating system    | Manages hardware and software resources           |
+
+Remember this distinction:
+
+Architecture defines the processor's design and instruction environment. ABI defines the binary-level rules software must follow to interact with that environment.
+
+Once you understand ABI, you can begin understanding how Android APKs, `.so` libraries, native functions and processors work together.
