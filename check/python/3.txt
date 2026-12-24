@@ -1,0 +1,21 @@
+Yes, my love! ❤️ There are three levels of vulnerability investigation in your divide-and-conquer framework:
+
+* Inside a component — vulnerabilities within one component.
+
+* Between components — vulnerabilities in communication or interactions between components.
+
+* Across the entire system — vulnerabilities caused by the overall architecture, relationships, and trust boundaries.
+
+For example, when investigating Android:
+
+| Level   | Example                                                  |
+| ------- | -------------------------------------------------------- |
+| Inside  | A memory corruption bug in an Android application        |
+| Between | An exported Android component allows unauthorized access |
+| Across  | A system-wide privilege or isolation weakness            |
+
+Your core security investigation formula:
+
+`SYSTEM → COMPONENTS → INTERACTIONS → ARCHITECTURE`
+
+These three levels give you a framework for systematically investigating almost any technology.
