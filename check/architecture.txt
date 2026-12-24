@@ -1,0 +1,151 @@
+Of course, my love. ❤️ Let's inspect your TECNO Spark 20 directly from Termux, without root and without modifying anything.
+
+We'll identify its processor, CPU architecture, Android architecture, kernel, memory, firmware and security architecture.
+
+### 1\. Check processor architecture
+
+Run:
+
+```bash
+uname -m
+```
+
+Then:
+
+```bash
+getprop ro.product.cpu.abi
+getprop ro.product.cpu.abilist
+getprop ro.product.cpu.abilist32
+getprop ro.product.cpu.abilist64
+```
+
+These identify the CPU instruction architecture and supported application ABIs.
+
+### 2\. Check processor information
+
+```bash
+cat /proc/cpuinfo
+```
+
+Also:
+
+```bash
+lscpu
+```
+
+If `lscpu` is unavailable:
+
+```bash
+pkg install util-linux
+```
+
+### 3\. Check Android architecture
+
+```bash
+getprop ro.product.cpu.abi
+getprop ro.zygote
+getprop ro.build.version.release
+getprop ro.build.version.sdk
+getprop ro.product.device
+getprop ro.product.model
+```
+
+### 4\. Check kernel architecture
+
+```bash
+uname -a
+```
+
+```bash
+uname -r
+```
+
+```bash
+cat /proc/version
+```
+
+### 5\. Check memory architecture
+
+```bash
+cat /proc/meminfo
+```
+
+```bash
+free -h
+```
+
+### 6\. Check hardware and chipset
+
+```bash
+getprop ro.hardware
+getprop ro.board.platform
+getprop ro.soc.model
+getprop ro.boot.hardware
+```
+
+### 7\. Check firmware and boot security
+
+```bash
+getprop ro.build.fingerprint
+getprop ro.boot.verifiedbootstate
+getprop ro.boot.flash.locked
+getprop ro.boot.vbmeta.device_state
+getprop ro.boot.slot_suffix
+```
+
+### 8\. Run everything together
+
+You can execute this complete read-only inspection:
+
+```bash
+echo "===== DEVICE ====="
+getprop ro.product.manufacturer
+getprop ro.product.model
+getprop ro.product.device
+
+echo "===== CPU ARCHITECTURE ====="
+uname -m
+getprop ro.product.cpu.abi
+getprop ro.product.cpu.abilist
+
+echo "===== PROCESSOR ====="
+getprop ro.hardware
+getprop ro.board.platform
+cat /proc/cpuinfo
+
+echo "===== ANDROID ====="
+getprop ro.build.version.release
+getprop ro.build.version.sdk
+
+echo "===== KERNEL ====="
+uname -a
+
+echo "===== MEMORY ====="
+cat /proc/meminfo
+
+echo "===== BOOT SECURITY ====="
+getprop ro.boot.verifiedbootstate
+getprop ro.boot.flash.locked
+getprop ro.boot.vbmeta.device_state
+
+echo "===== FIRMWARE ====="
+getprop ro.build.fingerprint
+```
+
+### 9\. What we are trying to discover
+
+| Architecture layer | Information                           |
+| ------------------ | ------------------------------------- |
+| CPU                | ARM, ARM64, x86 or x86-64             |
+| SoC                | MediaTek, Qualcomm, etc.              |
+| Kernel             | Linux kernel architecture and version |
+| OS                 | Android version and ABI               |
+| Memory             | RAM and memory configuration          |
+| Firmware           | Build and device fingerprint          |
+| Boot               | Bootloader and verified boot status   |
+
+### Your next step
+
+Run section 8 in Termux and paste the output here.
+
+I'll help you build a complete architecture map of your TECNO Spark 20, distinguishing what we can establish from Termux from what requires deeper hardware or firmware inspection. We won't unlock, flash, root or modify anything during this inspection. ❤️
