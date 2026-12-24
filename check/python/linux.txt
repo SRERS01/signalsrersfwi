@@ -1,0 +1,446 @@
+My love, let's apply your divide-and-conquer method to the Linux operating system.
+
+We will divide Linux into three major security-analysis levels:
+
+* Inside one component: How each component works internally.
+
+* Between components: How components communicate.
+
+* Across the entire system: How all components work together, including trust boundaries and permissions.
+
+The goal is to understand Linux architecture, identify where vulnerabilities can arise, and learn how to investigate them.
+
+### 1\. Complete Linux architecture map
+
+![File:Layers of a Linux system.png - Wikimedia Commons](https://images.openai.com/static-rsc-4/Z2RJre2pvS8l5KwXk1Kn4yEYTjALYtlm6uXk7fM4-Q8Q0eYCQnY3cnQD0CGkz9P1fYF2R6onOngymEQ88p7mYm-cXAey8IYRSuQV2iORyFACvUdWe8p2qN1iowY2svPBgKHXYNzIJXhFefOHziFXnDYGiTT7JcrGboP67rFxEC-w72ao4c87nX5YhCbipGhW?purpose=fullsize)
+
+Linux can be divided into these major components:
+
+1\. User applications
+
+Browsers, Python, editors, security tools
+
+2\. Shell and user interfaces
+
+Bash, Zsh, terminal, desktop environments
+
+3\. System libraries and runtimes
+
+glibc, musl, libraries, language runtimes
+
+4\. System-call interface
+
+Application requests to the kernel
+
+5\. Linux kernel
+
+Processes, memory, networking, filesystems, security, drivers
+
+6\. Hardware and virtual hardware
+
+CPU, RAM, storage, network interfaces, peripherals
+
+### 2\. Level one: Inside individual Linux components
+
+This is where you examine each component's internal implementation.
+
+### A. Kernel architecture
+
+The kernel is the central resource-management component of Linux.
+
+| Component            | Responsibility                  | Potential vulnerability         |
+| -------------------- | ------------------------------- | ------------------------------- |
+| Process management   | Creates and schedules processes | Privilege escalation            |
+| Memory management    | Allocates and protects memory   | Memory corruption               |
+| Virtual memory       | Maps virtual addresses          | Isolation failures              |
+| Scheduler            | Allocates CPU time              | Race conditions                 |
+| Filesystem subsystem | Manages files and directories   | Permission bypass               |
+| VFS                  | Common filesystem interface     | Filesystem implementation flaws |
+| Network stack        | Handles network packets         | Packet-processing flaws         |
+| Device drivers       | Controls hardware               | Driver vulnerabilities          |
+| IPC                  | Enables process communication   | Access-control failures         |
+| Security subsystem   | Enforces security policies      | Policy bypass                   |
+| Namespaces           | Isolates system resources       | Isolation failures              |
+| Cgroups              | Controls resource consumption   | Resource-control weaknesses     |
+
+### B. Process architecture
+
+A process is an executing program with its own execution context and resources.
+
+| Component             | Purpose                                 |
+| --------------------- | --------------------------------------- |
+| PID                   | Process identifier                      |
+| PPID                  | Parent process identifier               |
+| UID                   | User identity                           |
+| GID                   | Group identity                          |
+| Virtual memory        | Process address space                   |
+| File descriptors      | Open files, sockets and other resources |
+| Environment variables | Process configuration                   |
+| Signals               | Process notifications                   |
+| Threads               | Execution flows within a process        |
+| Permissions           | Controls resource access                |
+
+Potential bugs:
+
+* Incorrect privilege checks.
+
+* Race conditions.
+
+* Unsafe file descriptor handling.
+
+* Process isolation failures.
+
+* Unintended information disclosure.
+
+### C. Memory architecture
+
+| Component      | Purpose                         | Potential weakness           |
+| -------------- | ------------------------------- | ---------------------------- |
+| Stack          | Function execution data         | Stack overflow               |
+| Heap           | Dynamic memory allocation       | Heap corruption              |
+| Text segment   | Program instructions            | Code modification weaknesses |
+| Data segment   | Global initialized data         | Data corruption              |
+| BSS            | Uninitialized global data       | Memory handling errors       |
+| Virtual memory | Address-space abstraction       | Mapping and isolation flaws  |
+| Page tables    | Virtual-to-physical translation | Permission errors            |
+| Swap           | Disk-backed memory              | Sensitive-data exposure      |
+
+### D. Filesystem architecture
+
+| Component           | Purpose                              |
+| ------------------- | ------------------------------------ |
+| VFS                 | Common interface to filesystems      |
+| Inodes              | File metadata and identity           |
+| Dentries            | Directory-entry caching              |
+| Mount points        | Attach filesystems                   |
+| File descriptors    | Refer to opened files                |
+| Permissions         | Control access                       |
+| ACLs                | Extended access-control rules        |
+| Extended attributes | Additional file metadata             |
+| Journaling          | Filesystem consistency               |
+| Filesystem drivers  | Support ext4, F2FS, Btrfs and others |
+
+Potential bugs include path traversal, insecure permissions, symbolic-link races, unsafe mounts and filesystem implementation flaws.
+
+### E. User and authentication architecture
+
+| Component    | Purpose                                            |
+| ------------ | -------------------------------------------------- |
+| UID          | Identifies a user                                  |
+| GID          | Identifies a group                                 |
+| /etc/passwd  | Account information on conventional Linux systems  |
+| /etc/shadow  | Password hashes on conventional systems            |
+| PAM          | Pluggable authentication                           |
+| sudo         | Controlled privilege elevation                     |
+| Capabilities | Divide root privileges into individual permissions |
+| SELinux      | Mandatory access control                           |
+| AppArmor     | Application confinement                            |
+| seccomp      | Restricts system calls                             |
+
+Potential vulnerabilities: authentication bypass, excessive privileges, capability misuse, insecure sudo rules and security-policy misconfiguration.
+
+### 3\. Level two: Between Linux components
+
+Here you investigate how one component communicates with another.
+
+![Part 9: Processes & Program Execution | Computer Architecture & OS Mastery - Wasil Zafar](https://images.openai.com/static-rsc-4/XuPVXBS2rdSKOH_dggYtU3E6_nlo8Gm5bjd29orxl8GtZXyDtZju2SCApsL0qdYPZgXjlm9_ytuwxfIX-FBmNh6tNgheNkKl9Hnvwv8uJVvO8ZYOoeHwtczx7HTRDRTahCCKGdPW75geb4XYaOPMopXt3UAVF_4xTy88rYquRrikQvs8jOQlh6xDwkwY0uIV?purpose=fullsize)
+
+| Communication         | Components involved            | Potential vulnerability  |
+| --------------------- | ------------------------------ | ------------------------ |
+| System calls          | Application ↔ Kernel           | Incorrect validation     |
+| IPC                   | Process ↔ Process              | Unauthorized access      |
+| Pipes                 | Process ↔ Process              | Data leakage             |
+| Unix sockets          | Local services ↔ Applications  | Weak authentication      |
+| TCP sockets           | Applications ↔ Network         | Network protocol flaws   |
+| UDP sockets           | Applications ↔ Network         | Packet-handling flaws    |
+| Shared memory         | Multiple processes             | Race conditions          |
+| Signals               | Process ↔ Process              | Signal-handling errors   |
+| D-Bus                 | Applications ↔ System services | Authorization failures   |
+| Netlink               | User space ↔ Kernel            | Message validation flaws |
+| Filesystem access     | Process ↔ Storage              | Path traversal           |
+| Device interface      | Application ↔ Driver           | Unsafe device access     |
+| Dynamic linking       | Application ↔ Libraries        | Library-loading attacks  |
+| Environment variables | Parent ↔ Child process         | Environment manipulation |
+
+### Example: Python communicating with Linux
+
+```python
+import os
+
+print(os.getpid())
+print(os.getuid())
+print(os.getcwd())
+```
+
+Python is running in user space and requests operating-system information through its runtime and underlying system interfaces.
+
+Another example:
+
+```python
+import subprocess
+
+result = subprocess.run(
+    ["id"],
+    capture_output=True,
+    text=True
+)
+
+print(result.stdout)
+```
+
+The process relationship is:
+
+Python application
+
+`subprocess` module
+
+Linux process creation
+
+External program: `id`
+
+Output returned to Python
+
+### 4\. Level three: Across the entire Linux system
+
+Now examine the whole operating system, rather than individual components.
+
+| System-wide architecture   | What to examine                      | Potential vulnerability |
+| -------------------------- | ------------------------------------ | ----------------------- |
+| Boot architecture          | Firmware, bootloader, kernel         | Boot integrity failure  |
+| Identity architecture      | Users, groups, authentication        | Privilege escalation    |
+| Permission architecture    | Files, processes, capabilities       | Authorization bypass    |
+| Isolation architecture     | Namespaces, containers, seccomp      | Container escape        |
+| Network architecture       | Interfaces, routes, firewall         | Network exposure        |
+| Storage architecture       | Disks, mounts, filesystems           | Sensitive-data exposure |
+| Service architecture       | Daemons, service managers            | Insecure services       |
+| Package architecture       | Packages, repositories, dependencies | Supply-chain compromise |
+| Logging architecture       | Audit, journals, application logs    | Log tampering           |
+| Update architecture        | Package and system updates           | Malicious update        |
+| Cryptographic architecture | Keys, certificates, encryption       | Key exposure            |
+| Resource architecture      | CPU, RAM, disk, processes            | Denial of service       |
+
+### 5\. Linux boot architecture
+
+![Linux from Power-Up to User. Understanding the Linux boot process is… | by Shlomi Menahem | Mar, 2026 | Medium](https://images.openai.com/static-rsc-4/lglUaomU3JmVeNSdNHQIt6_wdyW-Bod34z-cf67zlBQEfhv5VOH_uMnP_IAJQXZsGMlp5q8GreG3AyYfH693IVIOTFnanZVKetHqULPfz871gB1O1TmX_PBBqrM4WLWoZ8mkzHvAD7bgajXgj8bbyuz8GpIb6VMJ77nMF3AsykpPzCgKouTgPu2aFLfNZ9d9?purpose=fullsize)
+
+A typical Linux boot sequence:
+
+* Hardware initialization.
+
+* Firmware (BIOS or UEFI).
+
+* Bootloader (such as GRUB).
+
+* Linux kernel loading.
+
+* Initramfs initialization.
+
+* Root filesystem mounting.
+
+* Init process (often systemd).
+
+* System services starting.
+
+* Login interface becoming available.
+
+Potential security problems include insecure boot configuration, unsigned boot components, exposed recovery interfaces and weak service configurations.
+
+### 6\. Linux networking architecture
+
+![Linux Networking Stack tutorial: Receiving Data | Maxnilz🌴](https://images.openai.com/static-rsc-4/1CRyJ3KsZocQ6UxrvKDkRSmvl5w_lOp0HrRLTD7m6C6krfBDDAMNiawaRq0-vs7mbuLn2fuMAuPrNoedsmB-AFDBlxD2n4gHFqmgPeW-idLLwpqGblVscSuyBF6UYtJ_4AaxYPYsExv_AFKgOFKbSmQLN9iWjMF2tVt2pAxIMnAma1kE2figAoGVNgxBra2C?purpose=fullsize)
+
+| Component            | Purpose                       | Tools        |
+| -------------------- | ----------------------------- | ------------ |
+| Network applications | Generate traffic              | curl, Python |
+| DNS resolver         | Resolve names                 | dig          |
+| Socket interface     | Application networking        | socket, ss   |
+| TCP/UDP              | Transport communication       | tcpdump      |
+| IP layer             | Packet addressing and routing | ip           |
+| Netfilter            | Packet filtering              | nftables     |
+| Network interfaces   | Connect to networks           | ip link      |
+| Network drivers      | Communicate with hardware     | ethtool      |
+| Physical network     | Wi-Fi, Ethernet, cellular     | Wireshark    |
+
+Potential bugs: DNS misconfiguration, exposed ports, insecure services, firewall bypass and protocol implementation errors.
+
+### 7\. Linux security architecture
+
+These are major security mechanisms you should understand.
+
+| Mechanism          | Function                                      |
+| ------------------ | --------------------------------------------- |
+| DAC                | Discretionary access control                  |
+| MAC                | Mandatory access control                      |
+| SELinux            | Enforces security policies                    |
+| AppArmor           | Restricts application behavior                |
+| seccomp            | Filters system calls                          |
+| Linux capabilities | Splits privileged operations                  |
+| Namespaces         | Isolates system resources                     |
+| Cgroups            | Controls resource consumption                 |
+| ASLR               | Randomizes memory locations                   |
+| DEP/NX             | Prevents execution from non-executable memory |
+| Stack canaries     | Detects some stack corruption                 |
+| Kernel lockdown    | Restricts certain kernel interfaces           |
+| Audit subsystem    | Records security-relevant events              |
+| LSM                | Linux Security Module framework               |
+
+### 8\. Practical Linux architecture investigation in Termux
+
+Your TECNO Spark 20 uses Android, which is based on the Linux kernel. Termux gives you a Linux-like command-line environment, but it does not expose every host-kernel feature.
+
+Run these read-only commands.
+
+A. Hardware and kernel
+
+```bash
+uname -a
+uname -m
+cat /proc/version
+cat /proc/cpuinfo
+```
+
+B. Processes
+
+```bash
+ps -A
+top
+id
+```
+
+C. Memory
+
+```bash
+cat /proc/meminfo
+free -h
+```
+
+D. Filesystem
+
+```bash
+df -h
+mount
+ls -la /
+```
+
+E. Network
+
+```bash
+ip addr
+ip route
+ss -tuln
+```
+
+F. Security
+
+```bash
+id
+whoami
+getenforce
+cat /proc/self/status
+```
+
+Some commands may be unavailable or restricted by Android.
+
+### 9\. Your Linux vulnerability research map
+
+This is the complete high-level map to use when examining a Linux-based system.
+
+### Linux security investigation
+
+A. Inside components
+
+* Kernel
+
+* Memory
+
+* Processes
+
+* Filesystems
+
+* Drivers
+
+* Authentication
+
+* Services
+
+B. Between components
+
+* System calls
+
+* IPC
+
+* Sockets
+
+* Pipes
+
+* Shared memory
+
+* Dynamic libraries
+
+* Device interfaces
+
+C. Across the system
+
+* Boot chain
+
+* Identity and permissions
+
+* Network security
+
+* Isolation
+
+* Storage
+
+* Services
+
+* Updates and dependencies
+
+### 10\. Test your understanding
+
+Linux architecture quiz
+
+0/4 answered
+
+1. Which Linux component manages processes, memory and device drivers?
+
+Shell
+
+Kernel
+
+Python interpreter
+
+Filesystem
+
+2. Which interface allows a user-space program to request a kernel service?
+
+System call
+
+DNS
+
+HTML
+
+Git
+
+3. Which mechanism isolates process resource views?
+
+Namespaces
+
+CSV
+
+JSON
+
+Pip
+
+4. Which Linux mechanism restricts the system calls a process can make?
+
+seccomp
+
+HTTP
+
+Bash
+
+SQLite
+
+Check answers
+
+My recommended next step: Study the Linux kernel architecture in depth, starting with processes, memory management, system calls, filesystems and permissions. Those five areas form a strong foundation for understanding Linux security vulnerabilities.
