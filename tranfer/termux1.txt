@@ -1,0 +1,101 @@
+Excellent! Let's verify the firmware on your TECNO Spark 20 using Termux before transferring it to Ubuntu.
+
+### 1\. Locate the downloaded firmware
+
+Open Termux and run:
+
+```bash
+termux-setup-storage
+```
+
+Allow storage permission, then:
+
+```bash
+cd ~/storage/downloads
+ls -lh
+```
+
+Look for the firmware ZIP file.
+
+### 2\. Check the file size
+
+Run:
+
+```bash
+du -h *.zip
+```
+
+Your expected firmware size is approximately 6.6 GB.
+
+### 3\. Check the ZIP archive integrity
+
+First, install the required tool:
+
+```bash
+pkg update
+pkg install unzip
+```
+
+Then run:
+
+```bash
+unzip -t "YOUR_FIRMWARE_FILENAME.zip"
+```
+
+Replace the filename with the actual filename.
+
+A successful result should end with:
+
+```text
+No errors detected in compressed data
+```
+
+### 4\. View the contents without extracting
+
+```bash
+unzip -l "YOUR_FIRMWARE_FILENAME.zip"
+```
+
+Look for firmware-related files such as:
+
+* `scatter.txt`
+
+* `preloader`
+
+* `boot.img`
+
+* `vbmeta.img`
+
+* `super.img`
+
+* `vendor_boot.img`
+
+The exact contents depend on the firmware package.
+
+### 5\. Calculate SHA256 checksum
+
+```bash
+sha256sum "YOUR_FIRMWARE_FILENAME.zip"
+```
+
+This produces a fingerprint you can use to verify that the file hasn't changed during transfer.
+
+Important: Your target is:
+
+* Device: TECNO Spark 20
+
+* Model: KJ5
+
+* Build: `KJ5-H6931ABCDEFGHI-T-OP-241009V1507`
+
+* Android: 13
+
+Do not flash anything yet. First, we need to establish that the downloaded firmware matches your device and build.
+
+Send me the output of these two commands:
+
+```bash
+ls -lh ~/storage/downloads
+```
+
+I'll help you verify the exact firmware filename, size, and contents before you do anything with it.

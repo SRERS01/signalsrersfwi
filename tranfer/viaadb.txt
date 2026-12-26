@@ -1,0 +1,113 @@
+Perfect. We'll transfer the 6.7 GB firmware ZIP from your TECNO Spark 20 to your Ubuntu laptop, then work with it using ADB and Linux tools.
+
+Since you already have ADB working on Ubuntu, USB is the simplest transfer method.
+
+### 1\. Connect your phone to Ubuntu
+
+* Connect your TECNO to your Dell laptop using USB.
+
+* Unlock your phone.
+
+* Select File Transfer (MTP) if prompted.
+
+* Enable USB debugging.
+
+On Ubuntu, run:
+
+```bash
+adb devices
+```
+
+You should see your TECNO device listed as `device`.
+
+### 2\. Transfer the firmware using ADB
+
+First, create a working directory:
+
+```bash
+mkdir -p ~/TECNO_FIRMWARE
+```
+
+Now transfer the ZIP:
+
+```bash
+adb pull /sdcard/Download/KJ5-H6931ABCDEFGHI-T-OP-241009V1507.zip ~/TECNO_FIRMWARE/
+```
+
+ADB will display transfer progress.
+
+### 3\. Verify the transferred file
+
+On Ubuntu:
+
+```bash
+cd ~/TECNO_FIRMWARE
+ls -lh
+```
+
+Calculate its SHA256:
+
+```bash
+sha256sum KJ5-H6931ABCDEFGHI-T-OP-241009V1507.zip
+```
+
+For comparison, calculate the original checksum in Termux:
+
+```bash
+sha256sum ~/storage/downloads/KJ5-H6931ABCDEFGHI-T-OP-241009V1507.zip
+```
+
+Both hashes must match exactly.
+
+### 4\. Start examining the firmware on Ubuntu
+
+Install the tools:
+
+```bash
+sudo apt update
+sudo apt install unzip p7zip-full android-sdk-platform-tools -y
+```
+
+Test the archive:
+
+```bash
+7z t KJ5-H6931ABCDEFGHI-T-OP-241009V1507.zip
+```
+
+List its contents:
+
+```bash
+7z l KJ5-H6931ABCDEFGHI-T-OP-241009V1507.zip
+```
+
+### 5\. Our firmware analysis workflow
+
+* Transfer
+
+    Move the original firmware from Android to Ubuntu.
+
+* Integrity verification
+
+    Compare SHA256 checksums.
+
+* Archive inspection
+
+    Identify scatter files, images and partition metadata.
+
+* Partition analysis
+
+    Examine boot, vendor_boot, vbmeta and super.
+
+* Device comparison
+
+    Compare firmware partition information with your actual KJ5.
+
+Important: ADB is being used to transfer and inspect files, not to flash firmware. Keep your original phone firmware untouched.
+
+### First, run this on Ubuntu:
+
+```bash
+adb devices
+```
+
+Send me the output. We'll proceed with the transfer.

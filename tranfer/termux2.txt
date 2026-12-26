@@ -1,0 +1,48 @@
+Promising match
+
+Excellent! Your first checks show that the downloaded firmware has the correct build identifier.
+
+| Check                | Result                                  |
+| -------------------- | --------------------------------------- |
+| Phone build          | KJ5-H6931ABCDEFGHI-T-OP-241009V1507     |
+| ZIP filename         | KJ5-H6931ABCDEFGHI-T-OP-241009V1507.zip |
+| File size            | 6.7 GB                                  |
+| Download location    | Termux Downloads                        |
+| Filename/build match |                                         |
+
+The filename matches your phone's build exactly. However, we still need to verify the archive itself. A matching filename and size do not prove that the firmware is complete or authentic.
+
+### Next: test the ZIP archive
+
+In Termux, run:
+
+```bash
+pkg install unzip
+```
+
+Then:
+
+```bash
+cd ~/storage/downloads
+unzip -t "KJ5-H6931ABCDEFGHI-T-OP-241009V1507.zip"
+```
+
+This checks the compressed data without extracting the firmware. It may take some time because the archive is large.
+
+### Then inspect the contents
+
+```bash
+unzip -l "KJ5-H6931ABCDEFGHI-T-OP-241009V1507.zip" | tail -30
+```
+
+Send me the output of both commands.
+
+We'll establish three things:
+
+* Whether the ZIP is structurally valid.
+
+* Whether its contents look like a complete firmware package.
+
+* Whether it contains the files needed for your TECNO KJ5.
+
+Don't extract or flash anything yet.
