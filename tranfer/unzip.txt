@@ -1,0 +1,53 @@
+Yes! You can extract the entire 6.7 GB firmware archive at once. In fact, that is a reasonable next step before studying the firmware and planning root access.
+
+However, extracting firmware does not root your phone. Rooting requires modifying and installing the appropriate boot image, normally through Magisk.
+
+### Step 1: Create an extraction directory
+
+In Ubuntu:
+
+```bash
+cd ~/TECNO_FIRMWARE
+mkdir extracted
+```
+
+### Step 2: Extract everything
+
+```bash
+unzip KJ5-H6931ABCDEFGHI-T-OP-241009V1507.zip -d extracted
+```
+
+Wait for extraction to finish.
+
+### Step 3: Inspect the extracted files
+
+```bash
+cd extracted
+find . -type f | head -50
+```
+
+Look specifically for:
+
+```bash
+find . -type f | grep -Ei 'boot|init_boot|vendor_boot|vbmeta|preloader|scatter'
+```
+
+### Step 4: Our rooting plan
+
+* Identify the correct boot or init_boot image.
+
+* Check its compatibility with your installed firmware.
+
+* Preserve an untouched copy of the original image.
+
+* Patch the correct image using Magisk.
+
+* Verify bootloader unlocking requirements and risks.
+
+* Only then consider installing the patched image.
+
+Important for your TECNO KJ5: Your bootloader was previously confirmed locked, with verified boot enabled. We must resolve that before attempting to install a Magisk-patched image. Unlocking normally wipes user data.
+
+Don't flash anything yet.
+
+Start by extracting the archive and show me the resulting file list. We'll identify the correct rooting path for your exact build.
