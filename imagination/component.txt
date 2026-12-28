@@ -1,0 +1,85 @@
+You're thinking in the right direction. There is an important principle here:
+
+The more you understand the components of a system, the more possibilities you can imagine about that system.
+
+However, you don't need to know absolutely everything before you start imagining. Imagination and learning should develop together.
+
+### Why understanding components matters
+
+Imagine studying a smartphone.
+
+![CHEQUEAR PC, PHONES Y TABLETS ® Test gratuito online : Partes de un telefono movil](https://images.openai.com/static-rsc-4/ICz4XISTnPZ9YfYBsp9qNHIxKO-dHVU8mGC3sRX5gu-JYnSN1RO6H4kF8q-_sl0wvQv51DQqlbdAxvE4XT8oqggtmqZQsPsCv_-nKerdPmCKD-Ojlyd2E3_hCNyonCgOlSQYbAxDLAJHbJ_aMB4SqlpomWYamidTwOnL9dmpS0JAvlRmeal1eXfK70GhfjYg?purpose=fullsize)
+
+You first identify its components:
+
+* CPU — processes instructions.
+
+* RAM — holds data temporarily.
+
+* Storage — stores persistent data.
+
+* Operating system — manages hardware and software.
+
+* Drivers — allow software to communicate with hardware.
+
+* Network interfaces — provide communication.
+
+* Sensors — collect environmental information.
+
+* Applications — provide user functionality.
+
+Once you understand these components, you can start imagining relationships between them.
+
+For example:
+
+* What happens when RAM becomes exhausted?
+
+* What happens when a driver receives unexpected data?
+
+* What happens when two applications compete for resources?
+
+* What happens when a network connection fails during a transaction?
+
+Now you're moving from component knowledge to systems thinking.
+
+### The learning method I recommend
+
+* Identify
+
+    Discover all the major components.
+
+* Understand
+
+    Learn the purpose and internal operation of each component.
+
+* Connect
+
+    Study how components communicate and depend on one another.
+
+* Challenge
+
+    Question their assumptions, limitations and failure conditions.
+
+* Imagine
+
+    Develop alternative designs and possible scenarios.
+
+* Experiment
+
+    Test your ideas and compare the results with your expectations.
+
+### One important distinction
+
+There are three levels of understanding:
+
+| Level        | What you study                         |
+| ------------ | -------------------------------------- |
+| Component    | How one component works internally     |
+| Interaction  | How two or more components communicate |
+| Architecture | How the entire system is organized     |
+
+This connects directly to your divide-and-conquer approach to security research.
+
+My advice: Don't just memorize components. Understand their responsibilities, inputs, outputs, dependencies, states and limitations.
+
+That is how you develop the ability to imagine possibilities grounded in technical knowledge.
