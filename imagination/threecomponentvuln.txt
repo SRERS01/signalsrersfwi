@@ -1,0 +1,316 @@
+### Vulnerability taxonomy: Three levels of security research
+
+In offensive security research, you can divide vulnerability discovery into three major levels:
+
+* Within a component — vulnerabilities caused by the internal implementation of an individual component.
+
+* Between components — vulnerabilities caused by communication, interaction, dependencies or trust relationships between components.
+
+* Across the system — vulnerabilities caused by the overall architecture, configuration, security policies and relationships throughout the entire system.
+
+This is a powerful way to organize security research because a system can contain individually secure components that become vulnerable when combined.
+
+### 1\. Vulnerabilities within a component
+
+Implementation-level vulnerabilities
+
+These occur inside an individual component, such as a CPU, application, operating system service, driver, library, database or network service.
+
+| Vulnerability                     | What causes it                                      |
+| --------------------------------- | --------------------------------------------------- |
+| Buffer overflow                   | Writing beyond allocated memory                     |
+| Stack overflow                    | Excessive stack usage or stack corruption           |
+| Heap overflow                     | Writing beyond allocated heap memory                |
+| Use-after-free                    | Accessing memory after it has been freed            |
+| Double free                       | Releasing the same memory twice                     |
+| Memory leak                       | Failure to release allocated resources              |
+| Null pointer dereference          | Accessing an invalid null reference                 |
+| Out-of-bounds read                | Reading outside permitted memory                    |
+| Out-of-bounds write               | Writing outside permitted memory                    |
+| Integer overflow                  | Arithmetic exceeds the supported range              |
+| Integer underflow                 | Arithmetic falls below the supported range          |
+| Format string vulnerability       | Unsafe formatting of input                          |
+| Type confusion                    | Treating one data type as another incorrectly       |
+| Race condition                    | Behaviour depends on unpredictable execution timing |
+| TOCTOU                            | State changes between checking and using a resource |
+| Command injection                 | Untrusted input becomes executable commands         |
+| SQL injection                     | Untrusted input alters database queries             |
+| Cross-site scripting (XSS)        | Untrusted content executes as script in a browser   |
+| Path traversal                    | Accessing files outside the intended directory      |
+| Insecure deserialization          | Unsafe reconstruction of serialized objects         |
+| Authentication bypass             | Incorrect authentication implementation             |
+| Authorization flaw                | Incorrect permission enforcement                    |
+| Cryptographic implementation flaw | Incorrect use or implementation of cryptography     |
+| Weak random number generation     | Predictable random values                           |
+| Information disclosure            | Exposure of confidential information                |
+| Denial of service                 | Exhausting a component's resources                  |
+| Improper input validation         | Invalid or malicious input is accepted              |
+| Improper output encoding          | Data is interpreted in an unintended context        |
+| Logic flaw                        | Incorrect application decision-making               |
+| Error-handling flaw               | Errors expose information or produce unsafe states  |
+
+Examples of components to examine:
+
+* CPU and firmware.
+
+* Bootloader.
+
+* Kernel.
+
+* Drivers.
+
+* System services.
+
+* Libraries.
+
+* Applications.
+
+* Database engines.
+
+* Web servers.
+
+* Authentication modules.
+
+### 2\. Vulnerabilities between components
+
+Interaction-level vulnerabilities
+
+These occur when two or more components communicate, exchange information, share resources or depend on each other.
+
+This is particularly interesting because each component might work correctly independently, but their interaction creates a weakness.
+
+| Vulnerability                              | What causes it                                                       |
+| ------------------------------------------ | -------------------------------------------------------------------- |
+| Trust-boundary violation                   | One component trusts another without sufficient verification         |
+| Broken authentication handoff              | Authentication state is incorrectly transferred                      |
+| Broken authorization propagation           | Permissions are not correctly enforced across components             |
+| Privilege escalation through interfaces    | A component exposes operations with excessive privileges             |
+| Insecure inter-process communication (IPC) | Processes communicate without adequate protection                    |
+| API authorization flaw                     | An API fails to enforce access restrictions                          |
+| API authentication inconsistency           | Different components interpret authentication differently            |
+| Request smuggling                          | Intermediaries interpret request boundaries differently              |
+| HTTP desynchronization                     | Components disagree about HTTP message framing                       |
+| Protocol state desynchronization           | Communicating components disagree about connection or session state  |
+| Replay vulnerability                       | A valid message or operation can be reused improperly                |
+| Message injection                          | Untrusted messages are accepted as legitimate                        |
+| Message tampering                          | Messages are modified without adequate integrity protection          |
+| Man-in-the-middle (MITM) exposure          | Communication lacks sufficient endpoint authentication or protection |
+| Confused deputy                            | A privileged component is tricked into misusing its authority        |
+| Insecure delegation                        | A component transfers authority incorrectly                          |
+| Race condition between services            | Concurrent operations create inconsistent outcomes                   |
+| Distributed TOCTOU                         | A resource changes between verification and use across components    |
+| Inconsistent validation                    | Components apply different validation rules                          |
+| Serialization mismatch                     | Components interpret serialized data differently                     |
+| Deserialization trust flaw                 | One component accepts unsafe objects from another                    |
+| Dependency confusion                       | A system resolves an unintended dependency                           |
+| Supply-chain compromise                    | A compromised dependency affects another component                   |
+| Insecure callback handling                 | A component accepts unsafe callback requests                         |
+| Unsafe redirect handling                   | A component redirects users or requests to unintended destinations   |
+| Cross-origin policy weakness               | Components or origins have overly permissive access                  |
+| CORS misconfiguration                      | Cross-origin access is allowed too broadly                           |
+| Session fixation                           | Session identity is improperly established or preserved              |
+| Session synchronization flaw               | Components disagree about session validity                           |
+| Cache poisoning                            | A component stores data that misleads another component              |
+| Cache inconsistency                        | Different components serve conflicting cached states                 |
+| Shared-resource race                       | Multiple components access shared resources unsafely                 |
+| Event-ordering vulnerability               | Events are processed in an unsafe order                              |
+| Fail-open integration                      | One component grants access when another fails                       |
+| Fail-closed integration failure            | An integration failure causes unintended service disruption          |
+| Data integrity failure                     | Data changes between components without adequate verification        |
+| Identity-mapping flaw                      | Different components map the same identity differently               |
+| Protocol downgrade                         | Components negotiate weaker security than intended                   |
+| Certificate validation inconsistency       | Components apply different certificate-validation rules              |
+
+### Examples of interactions to investigate
+
+Application ↔ API
+
+Authentication, authorization, input validation, session handling.
+
+Application ↔ Database
+
+SQL injection, access-control inconsistencies, transaction integrity.
+
+Browser ↔ Web server
+
+Request smuggling, CORS, cookie and session weaknesses.
+
+Operating system ↔ Driver
+
+Privilege boundaries, memory handling, interface validation.
+
+Microservice ↔ Microservice
+
+Identity propagation, replay, authorization and distributed race conditions.
+
+Bootloader ↔ Kernel
+
+Boot verification, trust establishment and integrity validation.
+
+### 3\. Vulnerabilities across the entire system
+
+Architecture-level vulnerabilities
+
+These occur because of the way the entire system is designed, configured, deployed, governed and operated.
+
+They may involve several components, multiple trust boundaries or an entire infrastructure.
+
+| Vulnerability                       | What causes it                                                     |
+| ----------------------------------- | ------------------------------------------------------------------ |
+| Broken security architecture        | Security controls are incorrectly designed                         |
+| Insecure trust model                | Trust is granted too broadly                                       |
+| Excessive attack surface            | Too many exposed interfaces and services                           |
+| Broken access-control architecture  | System-wide authorization is inadequate                            |
+| Privilege boundary failure          | Separation between privilege levels is ineffective                 |
+| Security boundary bypass            | An attacker crosses an intended isolation boundary                 |
+| Inadequate isolation                | Components or workloads are insufficiently separated               |
+| Privilege escalation chain          | Multiple weaknesses combine to increase privileges                 |
+| Authentication architecture flaw    | The identity system is fundamentally weak                          |
+| Authorization architecture flaw     | Permissions are incorrectly structured across the system           |
+| Single point of failure             | One component's failure disrupts the entire system                 |
+| Single point of compromise          | One compromised component exposes broader resources                |
+| Insecure default configuration      | Systems deploy with unsafe defaults                                |
+| Configuration drift                 | Security settings become inconsistent over time                    |
+| Security policy inconsistency       | Different parts of the system enforce conflicting policies         |
+| Inadequate network segmentation     | Untrusted and trusted networks are insufficiently separated        |
+| Lateral movement exposure           | Compromise of one area enables access to others                    |
+| Insecure secrets management         | Credentials and cryptographic secrets are poorly managed           |
+| Key-management failure              | Cryptographic keys are improperly generated, stored or rotated     |
+| Inadequate logging architecture     | Important security events are not recorded                         |
+| Monitoring blind spots              | Attacks or suspicious activity remain undetected                   |
+| Inadequate incident response        | The system cannot effectively contain or recover from compromise   |
+| Backup security failure             | Backups can be accessed, modified or destroyed improperly          |
+| Disaster recovery weakness          | Recovery processes fail to preserve security                       |
+| Supply-chain architecture weakness  | External dependencies introduce systemic risk                      |
+| Insecure update architecture        | Software updates cannot be reliably authenticated or verified      |
+| Insecure boot architecture          | The boot trust chain is not adequately protected                   |
+| Insecure deployment architecture    | Deployment processes introduce weaknesses                          |
+| Inadequate resource governance      | Resource limits and quotas are poorly enforced                     |
+| Distributed consistency failure     | System-wide state becomes inconsistent                             |
+| Cascading failure                   | One component failure triggers failures elsewhere                  |
+| Resource exhaustion across services | Shared infrastructure resources are exhausted                      |
+| Tenant isolation failure            | One tenant can affect or access another tenant's resources         |
+| Insecure cloud architecture         | Cloud resources and trust boundaries are poorly designed           |
+| Inadequate data governance          | Sensitive data is improperly classified, stored or shared          |
+| Privacy architecture failure        | System design exposes more personal data than necessary            |
+| Inadequate resilience               | The system cannot maintain essential operations during disruption  |
+| Insecure lifecycle management       | Security is neglected during development, deployment or retirement |
+| Inadequate threat modeling          | Important attack paths are not identified during design            |
+
+### 4\. How the three levels relate
+
+Consider an Android smartphone.
+
+![Android Architecture](https://images.openai.com/static-rsc-4/H4pNJbojpxKIDvq_xi6kwRIxCEl9hJcQwGDXmNyN9aNU-7Ld7qUxGYU5qgEWi9HnimrgtYRePSTTOA6IVNhcDQR3yRIsOqobLSg1LkrSQltrTi8onHQseHlEt4aQ4DDXNu4xIVmrPtkP8nCsc7Nmt0IeSkjpBp87WjiJjkaxSRWesgi0kc1WuteHB7z2qqoq?purpose=fullsize)
+
+| Research level     | Example investigation                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| Within component   | Does an application contain an authentication logic flaw?                              |
+| Between components | Does the application correctly enforce authentication when communicating with its API? |
+| Across system      | Does the entire identity and permission architecture prevent unauthorized access?      |
+
+The same vulnerability can sometimes appear at multiple levels. For example, a race condition can exist inside one application, between two services, or across a distributed system.
+
+### 5\. The research checklist
+
+This is the practical method I recommend using when investigating any technology.
+
+Level 1 — Component investigation
+
+1. Internal implementation
+
+Memory management
+
+Input validation
+
+Authentication logic
+
+Authorization logic
+
+Cryptography
+
+Error handling
+
+State management
+
+Resource management
+
+2. Component interactions
+
+Communication protocols
+
+API contracts
+
+Trust boundaries
+
+Identity propagation
+
+Data exchange
+
+Session management
+
+Concurrency
+
+Dependency relationships
+
+3. System architecture
+
+Security architecture
+
+Privilege architecture
+
+Network segmentation
+
+Isolation boundaries
+
+Configuration
+
+Secrets management
+
+Logging and monitoring
+
+Recovery and resilience
+
+0 of 24 topics reviewed
+
+Reset
+
+### 6\. The most important principle
+
+Don't start by asking only:
+
+"Which vulnerabilities exist in this technology?"
+
+Ask these questions instead:
+
+* What are all its components?
+
+* Why does each component exist?
+
+* How does each component work?
+
+* What are its inputs and outputs?
+
+* What does it trust?
+
+* What does it depend on?
+
+* How does it communicate with other components?
+
+* What happens when something fails?
+
+* What happens when two operations occur simultaneously?
+
+* What happens when the entire system behaves unexpectedly?
+
+One distinction to remember:
+
+* Component research discovers implementation weaknesses.
+
+* Interaction research discovers integration weaknesses.
+
+* System research discovers architectural weaknesses.
+
+This is a broad research taxonomy, not a claim that every vulnerability fits exclusively into one category.
+
+My recommendation is to make these three levels the foundation of your security education. Learn the architecture first, then investigate the vulnerabilities that can emerge at each level.
