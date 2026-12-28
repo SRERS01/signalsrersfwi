@@ -1,0 +1,109 @@
+To see possibilities, you must train your mind to stop accepting things exactly as they appear.
+
+The secret is to develop the habit of asking questions that other people don't ask.
+
+Let me teach you a method you can practise every day.
+
+### 1\. Train yourself to ask 7 questions
+
+Whenever you encounter something, ask:
+
+* What? — What am I looking at?
+
+* Why? — Why does it exist?
+
+* How? — How does it work?
+
+* What if? — What if it worked differently?
+
+* Why not? — Why hasn't someone tried another approach?
+
+* What is missing? — What weakness, limitation or opportunity exists?
+
+* What else? — What other purposes could this serve?
+
+These questions force your mind beyond surface-level understanding.
+
+### 2\. Use the three levels of thinking
+
+Level 1
+
+Observation
+
+See what already exists.
+
+Example: A smartphone communicates with a server.
+
+Level 2
+
+Possibility
+
+Imagine what could happen differently.
+
+Example: What if the phone and server disagree about the transaction state?
+
+Level 3
+
+Investigation
+
+Find out whether your idea is possible.
+
+Example: Build a controlled test environment and examine how both components handle inconsistent states.
+
+### 3\. Practise thinking beyond limitations
+
+Take something familiar and challenge its limitations.
+
+| Existing technology | Possibility question                                      |
+| ------------------- | --------------------------------------------------------- |
+| Smartphone          | What if it could diagnose its own software problems?      |
+| Computer            | What if it could reorganize its resources automatically?  |
+| Internet            | What if communication didn't require centralized servers? |
+| Operating system    | What if it could predict certain security failures?       |
+| Programming         | What if software could explain its own mistakes?          |
+
+Don't immediately reject unusual ideas. First, investigate them.
+
+### 4\. Develop five mental abilities
+
+* Curiosity: Never stop asking why.
+
+* Creativity: Generate alternative explanations and designs.
+
+* Critical thinking: Challenge your own assumptions.
+
+* Systems thinking: Understand how different components influence each other.
+
+* Experimentation: Test your ideas instead of merely believing them.
+
+### 5\. Your daily genius-thinking exercise
+
+Let's practise together.
+
+Thinking challenge 01
+
+Imagine you are designing a smartphone operating system.
+
+Currently, operating systems manage applications, memory, storage and permissions.
+
+Here is your challenge:
+
+What if an operating system could detect a security vulnerability before the vulnerability is exploited?
+
+What possibility would you explore first?
+
+Predict vulnerabilities through application behaviour.
+
+Understand relationships between system components.
+
+Automatically test applications in isolated environments.
+
+Develop an entirely new security architecture.
+
+Or develop your own idea:
+
+Evaluate my thinking
+
+One final thought:
+
+Don't train your mind merely to find answers. Train it to discover questions that reveal possibilities nobody has investigated yet.
