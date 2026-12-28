@@ -1,0 +1,65 @@
+Gold is used in electrical contacts because it allows electricity to pass through reliably and does not easily corrode.
+
+Let's use your TECNO Spark 20 as an example.
+
+### 1\. What is an electrical contact?
+
+An electrical contact is a point where two conductive surfaces touch to allow electric current or signals to pass between them.
+
+![Der Kontaktwerkstoff macht bei Schaltgeräten den Unterschied](https://images.openai.com/static-rsc-4/bYnEoDsYtXtucP_lTftGYhRyBvsIbWrOF2VQZSkFL0JsjdfkCCO47x6L7Yk729oE5nEZBcZEhQLZ6On8Lc5SGt6jnFCdZysBPWI4nh1JyIKAHwZ2CauNyCswSXVdrWTYgBMfZqguSbiDXe2pAdbmSDcutbzhtPsr1zZP6G4bs9kEv-X_FIaJWT7HEZm1OHBN?purpose=fullsize)
+
+For example, consider:
+
+* USB charging connectors.
+
+* SIM card contacts.
+
+* Memory card contacts.
+
+* Circuit-board connectors.
+
+### 2\. Why use gold?
+
+Gold has three important properties:
+
+| Property                | Benefit                          |
+| ----------------------- | -------------------------------- |
+| Electrical conductivity | Allows current to flow           |
+| Corrosion resistance    | Maintains reliable connections   |
+| Chemical stability      | Helps contacts remain dependable |
+
+Gold is not the best electrical conductor (silver is better), but gold's resistance to corrosion makes it particularly useful for contact surfaces.
+
+### 3\. How does electricity pass through?
+
+![PCB Gold Fingers - Everything You Need to Know | LionCircuits](https://images.openai.com/static-rsc-4/qn8TY7RKwgbZlhMPxnkvEP7KftHrYsdmM83lXvKL7AriHjbI95c2s2_4xFNdd_YqJgVXf1G3JvlEC-WXXXVOndsLdrZQp7_m9SVBSLtPORTUrvqkO3A9xwIPX9_-UCMzCsAhzQa5bNp7eP2b9m6cdSgbFmcTjiJ7IllJnG7kpc8_O1Qj_PNugMV92qwzIvPJ?purpose=fullsize)
+
+Imagine two gold-plated connector surfaces:
+
+* The first contact connects to a power source.
+
+* The second contact touches it.
+
+* Their conductive surfaces establish an electrical connection.
+
+* Electric current passes through the connection.
+
+### 4\. Connect this to cybersecurity
+
+Consider a smartphone:
+
+Hardware level
+
+Electrical contacts connect the processor, memory and other components.
+
+Communication level
+
+Components exchange electrical signals representing information.
+
+System level
+
+The processor, memory, storage and operating system work together to run applications.
+
+Remember: Gold does not store information or perform calculations. It helps create reliable electrical connections that allow electronic systems to function.
+
+You can think of electrical contacts as bridges through which electricity and signals travel.
