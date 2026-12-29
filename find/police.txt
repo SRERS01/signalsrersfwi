@@ -1,0 +1,211 @@
+For your stolen TECNO phone in Cameroon, the police can combine IMEI investigation, telecommunications records, digital evidence, and physical investigation.
+
+I'll explain the process from the initial report to possible recovery, including the tools involved and what you can do to support the investigation.
+
+### 1\. The police investigation process
+
+* Register the theft
+
+    The police record:
+
+    * Your statement.
+
+    * Date and approximate location of theft.
+
+    * Phone make and model.
+
+    * IMEI number(s).
+
+    * Proof of ownership.
+
+* Identify the stolen device
+
+    They use the IMEI to distinguish the stolen handset from other phones.
+
+    Tools and records:
+
+    * IMEI database or operator equipment records.
+
+    * Purchase invoice.
+
+    * Original phone box.
+
+    * Device identification records.
+
+* Contact telecommunications operators
+
+    Investigators can make lawful requests to mobile operators for relevant records.
+
+    In Cameroon, these include:
+
+    * MTN Cameroon.
+
+    * Orange Cameroon.
+
+    * Nexttel/Viettel.
+
+    * CAMTEL.
+
+    The objective is to establish whether the handset appears on a network after the theft.
+
+* Investigate SIM-card changes
+
+    If another SIM is inserted, the operator may have records associating the handset's IMEI with the new SIM and its network activity.
+
+    This can provide investigative leads, but it does not automatically reveal the thief's identity.
+
+* Analyze network location records
+
+    Authorized investigators may request available cell-site information.
+
+    Depending on network records, this may help establish an approximate area where the phone was connected.
+
+    It is not necessarily GPS-level accuracy.
+
+* Investigate digital evidence
+
+    Investigators may examine available account, device and transaction records, subject to appropriate legal authorization.
+
+* Locate and recover the phone
+
+    Police can follow verified leads, investigate suspects, recover the handset and document its return.
+
+### 2\. Technical tools and systems investigators may use
+
+These are the main technologies involved. Not every police unit has access to all of them.
+
+| Tool or system                    | Purpose                                          |
+| --------------------------------- | ------------------------------------------------ |
+| IMEI / equipment identity records | Identify the handset                             |
+| EIR (Equipment Identity Register) | Check device identity and blacklist status       |
+| CDR (Call Detail Records)         | Examine relevant call and communication metadata |
+| Cell-site records                 | Estimate network connection locations            |
+| GPS / Find Hub                    | Obtain device location when available            |
+| CCTV systems                      | Investigate the theft and movements              |
+| Digital forensic workstations     | Examine lawfully acquired digital evidence       |
+| Evidence management systems       | Preserve records and investigation history       |
+
+Some specialist forensic products include:
+
+* Cellebrite: Mobile-device forensic extraction and examination.
+
+* MSAB XRY: Mobile-device forensic examination.
+
+* Magnet AXIOM: Digital evidence analysis.
+
+* Oxygen Forensic Detective: Mobile and cloud evidence analysis.
+
+These are specialist investigative products, not ordinary Kali Linux commands. Their availability and use depend on the investigating unit, equipment, training and legal authority.
+
+### 3\. The legal and telecommunications side in Cameroon
+
+There are two particularly important provisions.
+
+Decree on subscriber and terminal identification:
+
+* Article 22 requires subscribers to report loss or theft to their operator without delay.
+
+* Article 23 provides for blocking mobile devices reported stolen, including upon the subscriber's express request, subject to competent police or judicial requirements. art.cm
+
+MTN Cameroon:
+
+MTN's subscriber terms say you can personally visit an MTN agency with proof of ownership and request device blocking. MTN Cameroon
+
+Orange Cameroon:
+
+Orange instructs customers to suspend the line, report theft to police or gendarmerie, and provide the 15-digit IMEI to request handset blocking. Orange Cameroun
+
+Useful official links:
+
+* [Orange Cameroon – Lost or stolen phone](https://www.orange.cm/fr/assistance/perte-et-vol-de-mobile.html?utm_source=chatgpt.com)
+
+* [MTN Cameroon – Subscriber terms](https://mtn.cm/fr/subscriber-terms-and-conditions/?utm_source=chatgpt.com)
+
+* [Telecommunications Regulatory Agency of Cameroon (ART)](https://art.cm/?utm_source=chatgpt.com)
+
+### 4\. What you should prepare for the police
+
+For your TECNO, prepare the following evidence:
+
+| Evidence                | Why it matters                                 |
+| ----------------------- | ---------------------------------------------- |
+| IMEI 1 and IMEI 2       | Identifies the handset                         |
+| TECNO model             | Identifies the device type                     |
+| Serial number           | Additional identification                      |
+| Purchase receipt        | Establishes ownership                          |
+| Original box            | May contain device identifiers                 |
+| Google account          | Helps with Find Hub                            |
+| SIM card number         | Helps identify the affected subscription       |
+| Theft location and date | Establishes the investigation's starting point |
+
+### 5\. What you can do yourself using Ubuntu or Kali Linux
+
+You can prepare a digital evidence report without attempting to access the stolen phone.
+
+Since you already work with Python, ADB and Termux, you can build a small evidence-management tool.
+
+Suggested tools:
+
+| Tool            | Your task                                                  |
+| --------------- | ---------------------------------------------------------- |
+| Python 3        | Organize evidence                                          |
+| hashlib         | Calculate SHA-256 hashes of evidence files                 |
+| SQLite          | Store device and incident records                          |
+| ADB             | Examine your own available Android backups                 |
+| Nmap            | Discover devices on networks you are authorized to inspect |
+| Google Find Hub | Check the last available location                          |
+| Git             | Maintain a history of your evidence files                  |
+
+For example, your evidence directory could look like this:
+
+```text
+phone_recovery/
+├── device/
+│   ├── imei.txt
+│   ├── model.txt
+│   └── serial.txt
+├── evidence/
+│   ├── purchase_receipt/
+│   ├── screenshots/
+│   └── police_report/
+├── network/
+│   └── operator_responses/
+└── reports/
+    └── incident_report.pdf
+```
+
+Remember: Python cannot query private telecom location databases or turn an IMEI into GPS coordinates.
+
+### 6\. Protect your accounts immediately
+
+Because your stolen phone contained your Binance passkey:
+
+* Visit [Google Find Hub](https://android.com/find?utm_source=chatgpt.com).
+
+* Try to locate and secure the phone.
+
+* Contact your mobile operator to suspend your SIM.
+
+* Secure your Google account.
+
+* Contact Binance through [Binance Support](https://www.binance.com/en/support?utm_source=chatgpt.com) and explain that your passkey device was stolen.
+
+* Ask Binance about securing your account and replacing the lost passkey.
+
+Do not erase the phone remotely until you have considered whether you still need its location information.
+
+### 7\. Where to report in Cameroon
+
+The official Cameroon police website lists 1500 for police assistance and information. You can also visit your nearest police station or gendarmerie. dgsn.cm +1
+
+[Cameroon National Police – Official website](https://www.dgsn.cm/?utm_source=chatgpt.com)
+
+### Three questions to determine the best recovery approach
+
+* Was the stolen phone a TECNO Spark 20 (KJ5)?
+
+* Was your SIM card inside the phone when it was stolen?
+
+* Was the phone switched on and connected to the internet before it was stolen?
+
+These details help determine which recovery methods are still available.

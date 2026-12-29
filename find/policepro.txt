@@ -1,0 +1,417 @@
+### Complete police investigation process for recovering your stolen phone
+
+Let's follow the investigation from the moment you report the theft until the police either recover the phone or close the investigation.
+
+I'll use your TECNO Spark 20 (KJ5) as the example and explain four things at every stage:
+
+* Action: What the police do.
+
+* Tools: What systems or equipment they use.
+
+* Why: Why that step is necessary.
+
+* Result: What information they expect to obtain.
+
+The central idea is that police do not simply enter an IMEI into Kali Linux and receive a GPS location. They combine device identification, telecommunications evidence, legal procedures and physical investigation.
+
+### Investigation lifecycle
+
+* Receive the theft complaint
+
+* Verify ownership and identify the device
+
+* Preserve digital evidence
+
+* Notify telecommunications operators
+
+* Investigate IMEI and SIM activity
+
+* Request relevant network records lawfully
+
+* Analyze possible location information
+
+* Develop and verify investigative leads
+
+* Recover the phone
+
+* Examine, document and return the device
+
+### Stage 1. Receiving the theft complaint
+
+Action: You report the stolen phone to the police or gendarmerie.
+
+Tools and records:
+
+* Incident report form.
+
+* Your statement.
+
+* Purchase receipt.
+
+* Original phone box.
+
+* IMEI information.
+
+* Available photographs or screenshots.
+
+Why?
+
+The police need to establish that an actual theft has been reported and create an official record. Without this, it is difficult to establish the investigation's legal basis.
+
+Expected result: A registered complaint and an investigation reference.
+
+### Stage 2. Device identification
+
+Action: Investigators establish exactly which phone was stolen.
+
+Tools:
+
+* IMEI identification records.
+
+* Manufacturer and model information.
+
+* Serial number.
+
+* Purchase documentation.
+
+For your device, the identification would look like this:
+
+| Property         | Identification           |
+| ---------------- | ------------------------ |
+| Manufacturer     | TECNO                    |
+| Model            | Spark 20                 |
+| Model number     | KJ5                      |
+| Operating system | Android 13               |
+| IMEI             | Your 15-digit identifier |
+| Serial number    | Your device's serial     |
+
+Why?
+
+There may be thousands of TECNO Spark 20 phones. The model alone cannot distinguish yours from another person's phone.
+
+The IMEI provides a more specific device identifier.
+
+Expected result: A documented identity for the stolen handset.
+
+### Stage 3. Digital evidence preservation
+
+Action: Investigators collect and preserve evidence that may help establish what happened.
+
+Tools:
+
+* Computer forensics workstation.
+
+* SHA-256 hashing tools.
+
+* Evidence registers.
+
+* CCTV recordings.
+
+* Photographs and screenshots.
+
+* Google account security and device activity records, where lawfully available.
+
+Why?
+
+Evidence can disappear. CCTV footage may be overwritten, account records may have retention limits, and screenshots can be altered.
+
+Investigators need to preserve the original evidence and document where it came from.
+
+For example, a SHA-256 hash can help verify that a collected evidence file has not changed.
+
+Expected result: A documented evidence collection with a traceable history.
+
+### Stage 4. Notify the mobile network operator
+
+Action: The victim reports the stolen SIM and handset to the relevant operator. Police can also communicate with the operator through appropriate official procedures.
+
+Tools:
+
+* Subscriber registration records.
+
+* IMEI records.
+
+* SIM identification records.
+
+* Operator theft-reporting system.
+
+* Equipment Identity Register (EIR), where implemented.
+
+Why?
+
+There are two different things to protect:
+
+* The SIM card, which can be used to access your telephone number.
+
+* The handset, which can potentially be used with another SIM.
+
+Cameroon's Decree No. 2015/3759 addresses these issues.
+
+Article 22 requires reporting theft or loss to the operator so the SIM can be deactivated. Article 23 provides for blocking stolen handsets on the operator's network. art.cm +1
+
+Expected result: The stolen subscription can be suspended and the handset can be blocked through the applicable operator process.
+
+### Stage 5. Investigate the IMEI
+
+Action: Investigators and authorized operator personnel use the device identifier to investigate whether the handset is appearing in available network records.
+
+Tools:
+
+* IMEI records.
+
+* Equipment Identity Register.
+
+* Operator network management systems.
+
+* Relevant device and subscriber records.
+
+Why?
+
+A SIM card identifies a mobile subscription. An IMEI identifies the handset.
+
+These identifiers serve different purposes.
+
+For example:
+
+Illustrative investigation record
+
+Handset
+
+TECNO KJ5
+
+IMEI
+
+Device identifier
+
+SIM
+
+Subscription identifier
+
+Network
+
+Operator records
+
+If a different SIM is used in the stolen handset, available network records may help investigators establish that the same handset has appeared with a different subscription.
+
+Expected result: A possible new investigative lead connecting the handset with network activity.
+
+### Stage 6. Request telecommunications records
+
+Action: Authorized investigators request relevant information from the operator using the applicable legal process.
+
+Tools and records:
+
+| Record                     | What it can establish                     |
+| -------------------------- | ----------------------------------------- |
+| Subscriber records         | Registered subscription information       |
+| IMEI records               | Handset identity observed by the network  |
+| Call Detail Records (CDRs) | Relevant communication metadata           |
+| Cell-site records          | Network cell associated with an event     |
+| Connection timestamps      | When particular network activity occurred |
+
+Why?
+
+Investigators need more than an IMEI number. They need supporting records to determine whether there is evidence that the stolen phone is being used.
+
+A cell-site record can indicate a general network coverage area. It does not necessarily identify a precise building or room.
+
+Expected result: Documented telecommunications evidence that may help narrow the investigation.
+
+### Stage 7. Investigate possible location information
+
+Action: Investigators compare available location evidence.
+
+There are two important sources.
+
+A. Google Find Hub
+
+![Lost Phone? Android Find Hub Helps You Find It](https://images.openai.com/static-rsc-4/DqKvLY8DIXIhtZcQOQizf1H8I4vfN_pHlB6YN4v6P6US7GqB1jiCuac4hIAa687XpWDNpwzONmnM-0-03a8Y8vnP6t4-Ft4hjIQmXrPXtWLbOnaTQJNhI8T2LeBL2GF3wE_4z53LobqX7qfXuIbgqahjclRbujnjZOCv3tg7pxozAHbLPAvwTj9NTb7vXkxC?purpose=fullsize)
+
+Official service: [Google Find Hub](https://support.google.com/accounts/answer/6160491/find-lock-or-erase-a-lost-android-device?hl=en&utm_source=chatgpt.com)
+
+It can provide:
+
+* Current location, if available.
+
+* Last known location.
+
+* Device security options.
+
+Google explains that location can be estimated using GPS, Wi-Fi and mobile networks. Google Account Help +1
+
+B. Mobile network location records
+
+Investigators may use relevant operator-provided cell-site information.
+
+Why use both?
+
+Because Google location information and mobile-network location information come from different systems. Comparing them may help assess whether the evidence is consistent.
+
+Expected result: One or more possible geographic areas for further investigation.
+
+Neither source guarantees a current location. A phone that is switched off, damaged or disconnected may not provide fresh location information.
+
+### Stage 8. Develop and verify investigative leads
+
+Action: Police investigate the people, places or circumstances suggested by the evidence.
+
+Possible sources:
+
+* Witness statements.
+
+* CCTV footage.
+
+* Verified network records.
+
+* Reports of attempted resale.
+
+* Information from the original theft location.
+
+* Other independently obtained evidence.
+
+Why?
+
+A location or SIM association alone does not prove who stole the phone.
+
+Police need corroboration before identifying a suspect or taking further action.
+
+Expected result: A verified investigative lead rather than an unsupported suspicion.
+
+### Stage 9. Recover the handset
+
+Action: Police act on the verified evidence and use lawful investigative procedures to locate and recover the device.
+
+Tools:
+
+* Investigation records.
+
+* Police communications.
+
+* Search and seizure documentation where legally required.
+
+* Evidence collection equipment.
+
+* Device identification records.
+
+Why?
+
+The purpose is not simply to find a device. It is to recover the correct handset while respecting the law and preserving evidence.
+
+Expected result: The phone is recovered, or investigators establish that further leads are needed.
+
+### Stage 10. Examine and document the recovered phone
+
+Action: The recovered phone is checked against the original report.
+
+Tools:
+
+* IMEI verification.
+
+* Serial number verification.
+
+* Photographs.
+
+* Evidence register.
+
+* Digital forensic tools, where justified and authorized.
+
+Why?
+
+Police must establish that the recovered phone is actually the stolen handset.
+
+They also need to document its condition and preserve any relevant evidence.
+
+Specialist tools such as Cellebrite, MSAB XRY and Magnet AXIOM may be used by trained forensic personnel when appropriate. They are not necessary for every recovery.
+
+Expected result: A documented recovery and evidence record.
+
+### Stage 11. Return the phone and conclude the investigation
+
+Action: The police follow the applicable procedure for returning the property to its verified owner.
+
+Why?
+
+Ownership must be established, and the recovery must be properly documented.
+
+Expected result:
+
+* Recovery documentation.
+
+* Confirmation of ownership.
+
+* Return of the handset, where authorized.
+
+* Further investigation or prosecution if evidence supports it.
+
+### 12\. What happens if the phone is switched off?
+
+This is important because the investigation does not necessarily end when the phone goes offline.
+
+| Situation              | Possible investigative option                                     |
+| ---------------------- | ----------------------------------------------------------------- |
+| Phone switched off     | Use previously preserved records and last known location          |
+| SIM removed            | Investigate available handset identification records              |
+| Different SIM inserted | Check whether network records associate it with the IMEI          |
+| Internet disabled      | Investigate available operator records                            |
+| Factory reset          | Continue investigating the handset's identity and network records |
+| Phone sold             | Investigate resale evidence and establish ownership               |
+
+There is no guarantee of recovery. Some situations may leave insufficient evidence to establish the handset's current whereabouts.
+
+### 13\. The Cameroon-specific reporting process
+
+These are useful official resources:
+
+Cameroon telecommunications regulation
+
+[Decree No. 2015/3759 – Subscriber and device identification](https://www.art.cm/sites/default/files/documents/Decret%20%202015_3759%20du%2003%20sept%202015%20fixant%20les%20modalit%C3%A9s%20d_identification%20des%20abonn%C3%A9s.pdf?utm_source=chatgpt.com#page=5)
+
+Orange Cameroon
+
+[Lost or stolen mobile phone procedure](https://www.orange.cm/fr/assistance/perte-et-vol-de-mobile.html?utm_source=chatgpt.com)
+
+MTN Cameroon
+
+[Subscriber terms and handset blocking](https://mtn.cm/subscriber-terms-and-conditions/?utm_source=chatgpt.com)
+
+Google
+
+[Find, secure or erase a lost Android device](https://support.google.com/accounts/answer/6160491/find-lock-or-erase-a-lost-android-device?hl=en&utm_source=chatgpt.com)
+
+### 14\. Understanding the entire investigation technically
+
+Think of the investigation as a system:
+
+STOLEN PHONE
+
+Physical device and ownership evidence
+
+IMEI
+
+Device identity
+
+SIM
+
+Subscriber identity
+
+NETWORK
+
+Connection records
+
+LOCATION
+
+Geographic evidence
+
+POLICE INVESTIGATION
+
+Correlate, verify and investigate evidence
+
+RECOVERY AND OWNERSHIP VERIFICATION
+
+The key lesson: IMEI identifies the handset, SIM identifies the subscription, network records establish activity, and location evidence helps investigators find the device.
+
+### Let us apply this to your stolen TECNO
+
+I need one important detail to determine which investigation path is most promising:
+
+Have you already reported the theft to the police, or have you only reported it to your mobile network operator?
