@@ -1,0 +1,250 @@
+There are several tools used in recovering a stolen phone. They do not all perform the same function: some locate the phone, some identify it, some examine network activity, and others preserve evidence for police investigations.
+
+For your stolen TECNO Spark 20 (KJ5), here is a technical toolkit organized by purpose.
+
+### 1\. Phone location and recovery tools
+
+![How to Find Your Android Device: Step-by-Step Guide | Beebom Gadgets](https://images.openai.com/static-rsc-4/LR18HpZoU3iEG_IRJINEuUq5e2DjmzPOh64WBcFN3Q64UBovGotCKsXylVEyxp1L9u_eeq8XjawzhgT836rPJEnhzz_OVZ52klQlCTmvkI3Bj56KYVTtYF43F1sDEzTs7XHS1PojErNQF_Bp1eOQcgHyaXkQNISuQNHZw4lIMl8LAfLzrZ-IoaWCC6WPM87I?purpose=fullsize)
+
+1\. Google Find Hub
+
+Primary recovery tool
+
+* Locates your Android phone.
+
+* Displays current or last available location.
+
+* Allows remote locking.
+
+* Supports offline finding under compatible settings.
+
+Why: Uses Google account association and available device or network location information.
+
+[Open Find Hub](https://support.google.com/accounts/answer/6160491?hl=en&utm_source=chatgpt.com)
+
+![How to get my building outline (object which depicts the shape of the building) on Google Maps? - Google Maps Community](https://images.openai.com/static-rsc-4/3yU5Us9ZyxOT8K8HHMlCnDLNZuBYUFeJcRRDPRKF26UmtZFbS11TU9P8TEWydvPDe5anKBxwpoQjpeKYciNFcxYQp0ThivnYdkoC2-Uri9000IhoyFlXbJkpFGPdSvO0M8humsKTpPSdLESqpSPxKM1ldohsXyYCyKWALrjbnksd6aQkK-9TnpFyZr8afD_w?purpose=fullsize)
+
+2\. Google Maps
+
+* Helps visualize geographic locations.
+
+* Helps understand routes and surrounding areas.
+
+* Can assist in interpreting a location shared by Find Hub.
+
+Why: Makes geographic evidence easier to understand.
+
+[Google Maps](https://maps.google.com?utm_source=chatgpt.com)
+
+### 2\. IMEI and device identification tools
+
+![GSMA TAC Explained: What Cellular Device Manufacturers Need to Know](https://images.openai.com/static-rsc-4/660P3oCJZ2A8viXKO7gOXataPnTMJFjdNP25XuVhDjSaniHcxN_ih4w0p0l0N0OjQogDKX81wjjRN3BfZRe5v0_VJI9FFuPcDXlgaScBbtLNpBsDNXZSp-rI6sy5GPZOFD5c7lG06NI5b5EHAyKZ4-Oe6veqdwqwsfxS2mpb3lHwRtQFUvb7IKBg0GJj-eRA?purpose=fullsize)
+
+3\. GSMA Device Check
+
+* Device identity and status checking through supported services.
+
+* Helps identify reported lost or stolen devices where records are available.
+
+Why: Helps establish device identity and reported status.
+
+Note: Access and available records vary; it is not a public live IMEI tracker.
+
+[GSMA](https://www.gsma.com/?utm_source=chatgpt.com)
+
+![Recommendation ITU-T Q.5055 (03/2026) - Technical requirements, interfaces and generic functions of a central equipment identity register (CEIR)](https://images.openai.com/static-rsc-4/T4NUDt9fyDJuG1c5bR0qF6YQ_fBPAvOGAPeEMobOCY9XhsIM56wRfYRAlO8Mye_DeTLcquWGkz8ZQjRW96wh5cWYo8enpms_UEN3QVv1UpN3IbnzcU4GVDkYcmbNaIoA1pfkeJUi1WIoznGyDfuprVWViHNQfehcPhiDQpsWEpWHdXB9nYDVQC6DHWO2uCYS?purpose=fullsize)
+
+4\. Equipment Identity Register (EIR)
+
+* Stores or checks equipment identity information.
+
+* Can identify blacklisted devices.
+
+* Supports handset blocking.
+
+Why: Helps prevent a reported stolen phone from accessing participating mobile networks.
+
+This is generally an operator system, not a Kali application.
+
+### 3\. Network investigation tools
+
+These tools are useful for network analysis, but they cannot independently locate a stolen phone through its IMEI.
+
+![Top 13 Web Application Penetration Testing Tools in 2026](https://images.openai.com/static-rsc-4/SFlWDLVoYNcwvPvb4tCub_AcFCy7tGLSEtyuxpVSLhPeGETtifT-vyR9J38Exxw_w5C7qIIznmr_dOxlroeHt6qb58LM5C6xVlZqj6xV1SmwIpbOgU99Mw9nkZXn6XcLufYqO-FFICr9NZ4_QmjJgcZTUHjHjDRJNNs5xZfTuKT6fywNO9DTWsD8gMSRqRyW?purpose=fullsize)
+
+5\. Nmap
+
+* Discovers devices on authorized networks.
+
+* Identifies open ports.
+
+* Detects network services.
+
+Why: Helps investigate devices on a network you are authorized to inspect.
+
+```bash
+nmap -sn 192.168.1.0/24
+```
+
+![Packet Analysis With Wireshark & tcpdump - Project Security](https://images.openai.com/static-rsc-4/_titJuiHPXkK1wtXl2oxeH16Z3NHMqqQzGvxLb-ntVD66eAAeRgrnvPMjKYnxIBm506GpV_IAKtBiJ3v1IfGm0xHTAD84z4-y54p8DG8jLrSqBTy4i8NfvpDn2_jjhI-WHTKSoqeI0aB5vHaHxo0k-ckoizc-jjxyTJB39plV9q7Qa1P47qtKkoSVRiWGB6i?purpose=fullsize)
+
+6\. Wireshark
+
+* Examines network packets.
+
+* Analyzes communication protocols.
+
+* Helps investigate network connections.
+
+Why: Helps understand network activity on networks where you have authorization.
+
+![Grandstream PBX Hacking. Simple Vulnerabilities. Big Pay Off. | by Jacob Baines | Tenable TechBlog | Medium](https://images.openai.com/static-rsc-4/xl9RGiwjqaTjd-EKbcgMIxP4CjZTQVxk37JPga-qlDilQby40w60s9QnnmOpLgPJ3BTXn01Odgz-_uOO7729K7vjOt3Eanfc_1rw59E5BuGVk12MrzKnEsfOd2mtIbEWRA4hrp-5T-aqSlsZT5zgFlrra8m1pkQoWHHZ3n2mY5R01IoXG6nwcOlIBrMlwpWJ?purpose=fullsize)
+
+7\. Shodan
+
+* Searches publicly exposed Internet-connected devices.
+
+* Identifies exposed services.
+
+* Provides information about public IP infrastructure.
+
+Why: Useful for Internet exposure research, not stolen-phone GPS tracking.
+
+[Shodan](https://www.shodan.io?utm_source=chatgpt.com)
+
+![Mobile Network Operators | K-Towers](https://images.openai.com/static-rsc-4/pKbLNOsdxxLxGYzsk-WXPMwCyZmLUHBN4pILsq95hc1XCYGnr14McEK2yiFM3KRBvnAqTVrQjzAiRQXYOV1OMMf1l0kH-JH8mBy6yCFPUOwT9xCY8qINfM938Q47PSUXu6um2JLg7bNC9DI9RP14wd9b-CAcFQAaTCNDLJGKhl9pa0e1lNSvREk8pUnPnFb6?purpose=fullsize)
+
+8\. Mobile Network Operator Systems
+
+* Examine relevant subscriber records.
+
+* Associate observed IMEIs with network activity.
+
+* Provide authorized cell-site information.
+
+Why: Helps police investigate where a handset was observed on a mobile network.
+
+These systems are controlled by telecommunications operators.
+
+### 4\. Digital forensic tools
+
+These are specialist tools used by trained investigators.
+
+![CLBX - A New File Format for Full File System Extractions - Cellebrite UFED - Cellebrite](https://images.openai.com/static-rsc-4/pORRI5usoRo4Rkd0poRJBbG64jkMpBrUA3Xf5UPxo1p3G-w52D5E3HzeUk7Y9KHHWy8O5_adxTQDmyLjA0b9POiF2CaqDGoFvq4gQo1UV2ocSd8bRaejsPw-f0CsfHpUuXkLW_SMXjh7g0pIhJtdSgTAjrjk_ovEJ1qYmuT9A5Ubz1r-IIzSl8tbYUXxo5kq?purpose=fullsize)
+
+9\. Cellebrite UFED
+
+Examines supported mobile devices and extracts digital evidence under appropriate authorization.
+
+Why: Helps investigators examine evidence stored on a recovered device.
+
+![Magnet Axiom (Magnet Forensics) Bounga Solusi Informatika](https://images.openai.com/static-rsc-4/_f1Rx4Ho1F3dxVPU077C1blfPZd7RhQ2j57YvZ_2_nrOK2oDGGJKEycQV6z1oiyEMXaJjtSg2tOs6UYacKC9xxf9alRTPaqG33xvVWB5XobYjW61U3hrJsn-FQnCJIdRloz9P8gl52SIWU9Zgk1343Q9NGuT9husU9SlyoiB-Fu3kLGDyK9EvWlQYhn_bl9m?purpose=fullsize)
+
+10\. Magnet AXIOM
+
+* Examines digital evidence.
+
+* Correlates supported artifacts.
+
+* Helps reconstruct relevant digital activity.
+
+Why: Helps organize evidence from devices and other authorized sources.
+
+![#digitalforensics #mobileforensics #msab #cyberinvestigation #forensicscience #scientificofficer #evidenceintegrity | Megha Soni](https://images.openai.com/static-rsc-4/8yOH3Q0GS1dR9Xcx09AeRrhAnDaPQZvmDZJ62Lx6vyBW43QgIUUwj1c0orIFwNDwfVxRpMYMDIjOKlzCEQHQKyIMmQ8cOVXu_QN-rrVQs0VVrQFFYxKf7eCK3fpvbY4FsOvS9Zir35KqA07YbxGs1ouAl8TTjSyPXYdJIpc6wYHJVEHVXbpTFxOtERGO4yeq?purpose=fullsize)
+
+11\. MSAB XRY
+
+Mobile-device forensic acquisition and examination.
+
+Why: Helps investigators recover and examine supported digital evidence.
+
+![Oxygen Forensic Detective : SUMURI Digital Forensics](https://images.openai.com/static-rsc-4/tQ00MnI5Vsezn1OkO7soa5CipulPJ0Uvk6WoAx3VdXADFWxTgJPnJ2A3kIG4PBW4BomOMmGHkmmi852pMqAiwBDWx7hidAI4-vBKiIGTYzWqdFAv-0FiM0ct4hmQj_6dUhSpF7gRQk6TIztcQXa2qNns2bYYvxlyMyuKPX1neWVienhrHubPlVCujKt4eeax?purpose=fullsize)
+
+12\. Oxygen Forensic Detective
+
+Examines supported mobile, application and cloud evidence.
+
+Why: Helps correlate information from different digital sources.
+
+### 5\. Evidence collection and analysis tools
+
+These are particularly useful for building your own Python evidence-management project.
+
+| Tool     | Purpose              | Why it is used                                   |
+| -------- | -------------------- | ------------------------------------------------ |
+| Python 3 | Automation           | Organize recovery information                    |
+| SQLite   | Database             | Store incident records                           |
+| SHA-256  | File integrity       | Verify evidence has not changed                  |
+| Git      | Version control      | Maintain investigation history                   |
+| ExifTool | Metadata examination | Examine available image metadata                 |
+| ADB      | Android debugging    | Examine an authorized connected device or backup |
+| Autopsy  | Digital forensics    | Examine disk and file-system evidence            |
+
+For example, calculate a SHA-256 hash on Ubuntu:
+
+```bash
+sha256sum police_report.pdf
+```
+
+This creates a fingerprint of the evidence file so that subsequent copies can be checked.
+
+### 6\. Which tools actually perform which jobs?
+
+This distinction is important.
+
+| Tool            | GPS location        | IMEI identification             | Network investigation       | Digital forensics            |
+| --------------- | ------------------- | ------------------------------- | --------------------------- | ---------------------------- |
+| Google Find Hub | Yes, when available | No                              | Indirectly                  | No                           |
+| Google Maps     | Displays locations  | No                              | No                          | No                           |
+| GSMA services   | No                  | Yes, depending on service       | No                          | No                           |
+| EIR             | No                  | Yes                             | Operator system             | No                           |
+| Nmap            | No                  | No                              | Yes                         | No                           |
+| Wireshark       | No                  | No                              | Yes                         | No                           |
+| Shodan          | No                  | No                              | Internet exposure           | No                           |
+| Cellebrite      | No                  | Can examine device identifiers  | No                          | Yes                          |
+| Magnet AXIOM    | No                  | Can examine available artifacts | No                          | Yes                          |
+| Python          | No, by itself       | Can process IMEI records        | Can analyze authorized data | Yes, with suitable libraries |
+
+### 7\. My recommended recovery toolkit for your situation
+
+### TECNO Spark 20 recovery toolkit
+
+Google Find Hub
+
+Use now
+
+[Open Google Find Hub](https://android.com/find?utm_source=chatgpt.com)
+
+Orange / MTN operator
+
+Contact now
+
+Report the theft, suspend the SIM and request handset blocking.
+
+[Orange theft procedure](https://www.orange.cm/fr/assistance/perte-et-vol-de-mobile.html?utm_source=chatgpt.com) · [MTN subscriber terms](https://mtn.cm/subscriber-terms-and-conditions/?utm_source=chatgpt.com)
+
+Police / Gendarmerie
+
+Report theft
+
+Provide your IMEI, proof of ownership and theft report.
+
+Ubuntu / Kali Linux
+
+Use Python, SQLite, SHA-256, ExifTool and Autopsy to organize and preserve evidence.
+
+### 8\. The most important technical concept
+
+Think of phone recovery as four separate systems:
+
+* Identification: Which physical phone is it? (IMEI)
+
+* Communication: Is it connecting to a mobile network? (Telecom records)
+
+* Location: Where was it last detected? (GPS, Find Hub or cell-site records)
+
+* Verification: Is the recovered phone actually yours? (IMEI, serial number and ownership evidence)
+
+No single Kali Linux tool performs all four functions.
+
+My suggestion: Build a Python-based phone recovery evidence system on your Ubuntu laptop. It can store your TECNO's identifiers, hash evidence, organize police reports and document every recovery lead. It should not attempt unauthorized access to telecom databases.
