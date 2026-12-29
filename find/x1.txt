@@ -1,0 +1,134 @@
+A smartphone communicates with telecommunications infrastructure through several hardware and software components. These components work together to connect your phone to MTN, Orange, CAMTEL or another mobile operator.
+
+For your TECNO Spark 20 (KJ5), let's examine the communication architecture from the physical hardware to the network.
+
+### 1\. Physical components that communicate with telecom infrastructure
+
+![Antennes smartphone? - Technique - Forum Retrotechnique](https://images.openai.com/static-rsc-4/w4bRu0lPrn6VQorm7RuS_DyFZELBCeKd1km0xwnaL8l6ilBspufU2ZeSrzHymE7vExoe01EsrBV8gwAQA_7wXBc9M-wT0PyRg_IygSAHq5XJAT9RI3TIvmZ-jQaCADx1U0NDy9WEAdkIqTwGqpa2DzzW82QreoQcHyvH-XwYyzZXt-KPVPfQgX1JGLmfeu3f?purpose=fullsize)
+
+| Component                | Function                                                            | What it communicates with           |
+| ------------------------ | ------------------------------------------------------------------- | ----------------------------------- |
+| Cellular antenna         | Transmits and receives radio signals                                | Cellular base stations              |
+| RF transceiver           | Converts radio signals to electrical/digital signals and vice versa | Antenna and modem                   |
+| Baseband modem           | Handles cellular communication protocols                            | Mobile network                      |
+| SIM card                 | Stores subscriber credentials and identifiers                       | Authentication system through modem |
+| SIM controller/interface | Allows phone to communicate with SIM                                | SIM card                            |
+| RF front-end module      | Amplifies, filters and switches radio signals                       | Antenna and transceiver             |
+| Power amplifier          | Amplifies outgoing radio signals                                    | Antenna                             |
+| Low-noise amplifier      | Amplifies weak received signals                                     | Receiver                            |
+| Filters and duplexers    | Separate and filter radio frequency signals                         | RF front end                        |
+| Clock circuitry          | Provides timing references                                          | Modem and radio circuitry           |
+
+### 2\. Communication-related software components
+
+Hardware alone cannot communicate with a mobile network. Software controls the process.
+
+| Component                    | Function                                                          |
+| ---------------------------- | ----------------------------------------------------------------- |
+| Modem firmware               | Controls cellular communication                                   |
+| Radio Interface Layer (RIL)  | Connects Android telephony services with modem functionality      |
+| Android telephony framework  | Manages cellular services                                         |
+| Baseband protocol stack      | Implements cellular communication protocols                       |
+| SIM Toolkit                  | Supports operator-provided SIM applications                       |
+| Network registration service | Manages registration with cellular networks                       |
+| Location services            | Helps determine geographic position                               |
+| IMS services                 | Supports operator-provided VoLTE and other IP multimedia services |
+
+### 3\. The identifiers involved in communication
+
+These identifiers have different purposes.
+
+| Identifier | Identifies                                              |
+| ---------- | ------------------------------------------------------- |
+| IMEI       | Physical mobile equipment                               |
+| IMSI       | Mobile subscription identity                            |
+| ICCID      | SIM card identity                                       |
+| MSISDN     | Mobile telephone number                                 |
+| TMSI       | Temporary subscriber identity used in cellular networks |
+| GUTI       | Temporary subscriber identity in 5G                     |
+| TAC        | Device type allocation within the IMEI                  |
+
+Important distinction: IMEI identifies the handset, while IMSI identifies the mobile subscription. They are not interchangeable.
+
+### 4\. How the components communicate
+
+![What is the Mobile Station (MS) in GSM? | by Brenda Rose | Medium](https://images.openai.com/static-rsc-4/IzNMH8qgR2WNCTGC5rfePTyT9JmsPPA9W2YToC9f-dI2uRR6J5lXNUG3sxBh8AiFkzdHlZDh28YqMFaLVZQ6Bm5dswtQ4wK_s0ZKhBzUMD-SdIjmU340OW2s9kkqcl1DbBiw7eKwqPWMvZgxFf6Ma1Mkp2odBbfIZnAED304kTFS_bf_Z1E9JTmFKCp9yP44?purpose=fullsize)
+
+The simplified communication chain is:
+
+SIM CARD
+
+Subscriber credentials
+
+BASEBAND MODEM
+
+Cellular protocol processing
+
+RF TRANSCEIVER AND RF FRONT END
+
+Radio signal processing
+
+CELLULAR ANTENNA
+
+BASE STATION (CELL TOWER)
+
+MOBILE OPERATOR CORE NETWORK
+
+The diagram is simplified: the SIM does not directly transmit radio signals. It supplies authentication information to the modem, which communicates with the network.
+
+### 5\. What happens when your stolen phone connects to a network?
+
+Consider this example:
+
+* Someone switches on your TECNO.
+
+* The modem searches for available cellular networks.
+
+* The phone selects a suitable network.
+
+* The SIM participates in subscriber authentication.
+
+* The phone registers with the network.
+
+* The network can obtain equipment identity information, including IMEI where applicable.
+
+* The operator manages the connection and relevant network records.
+
+This is why the IMEI can be useful in a stolen-phone investigation even if the original SIM has been removed.
+
+### 6\. How to inspect your TECNO using ADB
+
+Since you have previously worked with ADB on Ubuntu, you can inspect some of the phone's communication-related software properties when you have an authorized device connected.
+
+```bash
+adb shell getprop | grep -Ei \
+'baseband|radio|ril|modem|telephony'
+```
+
+Check the Android radio interface:
+
+```bash
+adb shell service list | grep -i phone
+```
+
+Check the phone's architecture:
+
+```bash
+adb shell uname -m
+```
+
+These commands inspect Android properties and services; they do not reveal all physical modem components or private operator records.
+
+### 7\. The three levels of communication architecture
+
+This is particularly important when studying your phone's security.
+
+| Level                | Components                          | Possible investigation                            |
+| -------------------- | ----------------------------------- | ------------------------------------------------- |
+| Inside one component | Modem, SIM controller, RF amplifier | Hardware and firmware integrity                   |
+| Between components   | SIM ↔ modem ↔ RF transceiver        | Interface and protocol security                   |
+| Across the system    | Phone ↔ cell tower ↔ operator core  | Authentication, registration and network security |
+
+The key idea: A stolen phone does not need to communicate with Google to be visible to a cellular operator. Cellular communication and Google account services are separate systems.
+
+If you understand these components, you can understand exactly why IMEI investigation works, why removing a SIM does not necessarily hide a handset from the mobile network, and why an IMEI cannot independently reveal GPS coordinates.
