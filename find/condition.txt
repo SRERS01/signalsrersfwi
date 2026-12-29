@@ -1,0 +1,129 @@
+For police or Google to locate your stolen TECNO Spark 20 (KJ5), certain conditions must be satisfied. However, the conditions depend on the tracking technology being used.
+
+There are three main tracking methods: GPS/Google, mobile-network tracking and IMEI-based investigation.
+
+### 1\. Google Find Hub conditions
+
+![How to Find Your Android Device: Step-by-Step Guide | Beebom Gadgets](https://images.openai.com/static-rsc-4/LR18HpZoU3iEG_IRJINEuUq5e2DjmzPOh64WBcFN3Q64UBovGotCKsXylVEyxp1L9u_eeq8XjawzhgT836rPJEnhzz_OVZ52klQlCTmvkI3Bj56KYVTtYF43F1sDEzTs7XHS1PojErNQF_Bp1eOQcgHyaXkQNISuQNHZw4lIMl8LAfLzrZ-IoaWCC6WPM87I?purpose=fullsize)
+
+Official website: [Google Find Hub](https://android.com/find?utm_source=chatgpt.com)
+
+| Condition                                 | Why it matters                                     |
+| ----------------------------------------- | -------------------------------------------------- |
+| Phone registered with your Google account | Associates the phone with your account             |
+| Find Hub enabled                          | Allows Google's finding service to work            |
+| Location available                        | Helps determine geographic position                |
+| Phone has power                           | Allows normal operation                            |
+| Internet connection                       | Allows the phone to communicate with Google        |
+| Google services functioning               | Supports device location and reporting             |
+| Device discoverable                       | Allows supported finding mechanisms to identify it |
+
+Important: Some Android devices can be found through Google's offline finding network, depending on their settings and availability. Therefore, an internet connection is not always necessary.
+
+### 2\. Mobile-network tracking conditions
+
+This is particularly relevant to police investigations.
+
+| Condition                               | Why it matters                       |
+| --------------------------------------- | ------------------------------------ |
+| Phone connects to a cellular network    | Creates network activity             |
+| Operator can identify the handset       | IMEI can identify the device         |
+| Operator retains relevant records       | Provides historical evidence         |
+| SIM or another subscription is used     | May provide a subscriber association |
+| Network coverage exists                 | Allows cellular communication        |
+| Investigators have lawful authorization | Allows access to protected records   |
+
+Important: The phone does not necessarily need your original SIM card. If another SIM is inserted, the operator may record the handset's IMEI during network activity.
+
+### 3\. IMEI investigation conditions
+
+The police need:
+
+* Correct IMEI number.
+
+* Proof that the handset belongs to you.
+
+* A formal theft complaint.
+
+* Cooperation from the relevant mobile operator.
+
+* Available network records.
+
+* Appropriate legal authorization for protected information.
+
+The IMEI alone cannot transmit a location.
+
+### 4\. Conditions that can prevent tracking
+
+| Situation            | Effect                                                 |
+| -------------------- | ------------------------------------------------------ |
+| Phone switched off   | No new normal network location updates                 |
+| Battery exhausted    | No new normal device transmissions                     |
+| No cellular coverage | Cellular tracking unavailable in that area             |
+| No internet          | Google live reporting may be unavailable               |
+| SIM removed          | Original subscription is no longer active in the phone |
+| Factory reset        | May disrupt the original Google account association    |
+| IMEI altered         | Can complicate device identification                   |
+| Records unavailable  | Historical investigation may be limited                |
+
+These conditions do not all prevent every form of investigation.
+
+### 5\. Understanding the three tracking technologies
+
+![نظام GPS – المفهوم، المكونات، الاستخدامات](https://images.openai.com/static-rsc-4/UgF8LV1cpnh50cx3x7tb1enVrmJE3qmwm-VO5km-1kQtF3aUJ3YfrxU0KthNz34nabcCF_20Ljc-IIgmCRXPgdTmLsdq1CbZqYPfmEqY04G75lYIrhCN64qW9rHMqQkwp8Vj32kk_skgFTV_H9Oba_tjHH7mD8W1JjWYILAXWrWv92QQ68aUdckBB7ArQfnH?purpose=fullsize)
+
+GPS
+
+Uses satellite signals to calculate geographic position. The phone needs suitable GPS reception and a way to report its position.
+
+![В Казахстане с 1 июня 2026 года вырастет счет за связь: как изменят тарифы Beeline, Tele2, Altel и Kcell  | Новости 24  | Восточный экспресс](https://images.openai.com/static-rsc-4/5sve11mqiMEBw1kIYTob8LCrd76aOGx5PGD_CGInCXg0ywDiEC4MANofxcwbIV2331G2GIzQlNpIO13GRgJYhgYSGAJzmGQ_VF9zDY9yjx5UhZIj9HfjX3y3Df1mEtdWxCPF42Xy9Vi7zvE284OY3pg8yhDGmPQ7tgx92cdOpUlegddpsJM6Od9D0aSIf8G8?purpose=fullsize)
+
+Cellular network
+
+Uses mobile-network infrastructure and operator records to establish approximate location information.
+
+![What Is the IMEI Number? A Complete Guide for Smartphone Users](https://images.openai.com/static-rsc-4/oqO_bqkx0t4C1LupW47HJJWDYMqUFW-cWLsrlaE9B80AzI2Pb6GDb7C5XEZxF76ncKcX5ROjh4n8cBj1tybDW7HzHhx9P2cTjXC_Hr4EEyyOQ-myWy4OWtQ4zG-e6cyeLEISyrJ0SghJA_Dz-yd63IvDMbfYeWdqcmJVMxQBsWnu8vgYe8zGqeFqRFgFE3V5?purpose=fullsize)
+
+IMEI
+
+Identifies the handset. It is not a GPS transmitter or a tracking satellite.
+
+### 6\. Let's check your phone's recovery possibilities
+
+Since your stolen phone was a TECNO Spark 20, answer these four questions:
+
+1\. Was your Google account registered on the stolen phone?
+
+Yes
+
+No
+
+Not sure
+
+2\. Was the phone switched on when it was stolen?
+
+Yes
+
+No
+
+I don't know
+
+3\. Was mobile data or Wi-Fi enabled?
+
+Yes
+
+No
+
+I don't know
+
+4\. What happened to the SIM card?
+
+It was inside the phone
+
+It was removed before the theft
+
+I don't know
+
+Assess my recovery possibilities
+
+Your answers will help us distinguish between live location tracking, offline finding, and police IMEI investigation.
