@@ -1,0 +1,102 @@
+You can use Python on Linux to verify, organize and report your stolen phone's IMEI, but there is an important limitation:
+
+An IMEI number alone cannot reveal a phone's live GPS location.
+
+IMEI tracking requires access to mobile-network operator systems. Those systems can associate a device with network activity and cell towers, but that information is not publicly accessible through Python.
+
+Since you're using Ubuntu, we can build a small Python tool to help you manage the IMEI and prepare a report.
+
+### 1\. Understand what the IMEI does
+
+* Identifies the mobile device.
+
+* Helps a mobile operator identify a device connecting to its network.
+
+* Helps operators blacklist a stolen phone.
+
+* Can help police and operators investigate a stolen device.
+
+### 2\. Create an IMEI checker in Ubuntu
+
+Open your terminal:
+
+```bash
+mkdir -p ~/phone_recovery
+cd ~/phone_recovery
+nano imei_check.py
+```
+
+Paste this Python code:
+
+```python
+def validate_imei(imei):
+    if not imei.isdigit() or len(imei) != 15:
+        return False
+
+    digits = [int(x) for x in imei]
+
+    total = 0
+
+    for i, digit in enumerate(digits):
+        if i % 2 == 1:
+            digit *= 2
+            if digit > 9:
+                digit -= 9
+        total += digit
+
+    return total % 10 == 0
+
+imei = input("Enter your phone IMEI: ").strip()
+
+if validate_imei(imei):
+    print("[+] IMEI format and checksum are valid")
+    print("[+] Device identifier is ready for reporting")
+else:
+    print("[-] Invalid IMEI or checksum")
+```
+
+Run it:
+
+```bash
+python3 imei_check.py
+```
+
+This checks the IMEI checksum. It does not locate the phone.
+
+### 3\. How to actually recover your stolen phone
+
+![Lost Phone? Android Find Hub Helps You Find It](https://images.openai.com/static-rsc-4/DqKvLY8DIXIhtZcQOQizf1H8I4vfN_pHlB6YN4v6P6US7GqB1jiCuac4hIAa687XpWDNpwzONmnM-0-03a8Y8vnP6t4-Ft4hjIQmXrPXtWLbOnaTQJNhI8T2LeBL2GF3wE_4z53LobqX7qfXuIbgqahjclRbujnjZOCv3tg7pxozAHbLPAvwTj9NTb7vXkxC?purpose=fullsize)
+
+Google Find Hub
+
+[Open Google's phone locator](https://www.google.com/android/find/?utm_source=chatgpt.com)
+
+Use the Gmail account registered on the stolen phone.
+
+![eSIM: la carte SIM passe au niveau supérieur](https://images.openai.com/static-rsc-4/ek_TLU5rf8KJFR7MY0WW8wlbIA9aqQg5fe9_Mo-e2fnoiJYGaycpQqhuybI55Ltmg1utV0WoUGJg6vMvdep6kLxAC8KL0O2kYfNgXzKwtI0b0TaW_6aMuf0CVnjtF1fB3z9glLC4-jq0K-mkZjYHwOxY3JbqPzWSPfV0_M0JgEiLPgB733bo7FStnzCOr-tC?purpose=fullsize)
+
+Mobile network operator
+
+Contact your operator and request SIM suspension and IMEI blacklisting where supported.
+
+![รวมรูปภาพของ "กานต์" อดีตเมีย "เสก โลโซ" เปิดศึกอีกรอบ หลัง "อีฟ" ขึ้นโรงพักแจ้งความ รูปที่ 2 จาก 14](https://images.openai.com/static-rsc-4/fsxC5JQXB2lcDyMg0o9KSaMqRYCnQ_efwrbIZKFaS6kKOCj6vU0y8xv8ZamY7a6dC9WDQN6s-eVKjsWxyhCoowZqCtS_AT_h8lUdafrSqrk9YIzSNDdypKNXCdLvYJddDCVKM5iIvL8A6NEEZ_v-o-TwB1zzkcgJWlC5s1Ysu85Cb97AXgR7P3Da4a6ZJvLo?purpose=fullsize)
+
+Police
+
+Provide the IMEI, phone model, proof of ownership and theft report. Authorities can request network assistance through lawful channels.
+
+### 4\. One important question
+
+Which phone was stolen?
+
+* TECNO
+
+* Samsung
+
+* iPhone
+
+* Other
+
+And do you still have its Gmail account?
+
+I can help you build a Linux/Python phone-recovery utility that checks IMEI validity, records device details and organizes evidence for reporting.
