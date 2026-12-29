@@ -1,0 +1,88 @@
+Yes, you can use Python to assist with investigating and tracking your stolen TECNO Spark 20. However, there is an important distinction:
+
+Python cannot independently retrieve a phone's GPS location using only its phone number or IMEI. You need an authorized location source, such as Google's Find Hub.
+
+You can use Python to automate parts of the investigation.
+
+### 1\. First, locate the phone through Google
+
+Open:
+
+[https://android.com/find](https://android.com/find?utm_source=chatgpt.com)
+
+Sign in with the Google account previously used on the stolen phone.
+
+### 2\. Use Python to investigate the location
+
+If Google provides you with location coordinates, Python can convert them into a map link.
+
+On Ubuntu, create a file:
+
+```bash
+nano track.py
+```
+
+Put this inside:
+
+```python
+latitude = float(input("Enter latitude: "))
+longitude = float(input("Enter longitude: "))
+
+if -90 <= latitude <= 90 and -180 <= longitude <= 180:
+    import urllib.parse
+
+    url = (
+        f"https://www.google.com/maps/search/?api=1&query="
+        f"{latitude},{longitude}"
+    )
+
+    print("Location:", url)
+else:
+    print("Invalid coordinates")
+```
+
+Run it:
+
+```bash
+python3 track.py
+```
+
+This helps visualize coordinates supplied by an authorized tracking service.
+
+### 3\. What Python cannot do
+
+| Method                     | Can it locate the phone?           |
+| -------------------------- | ---------------------------------- |
+| Phone number alone         | No                                 |
+| IMEI alone                 | No                                 |
+| Public IP address          | No GPS accuracy                    |
+| Google Find Hub            | Yes, if location data is available |
+| Authorized GPS application | Yes, with required permissions     |
+
+### 4\. Let me ask you something important
+
+What access do you still have? 1\. Do you have access to the Gmail account on the stolen phone?
+
+Yes
+
+No
+
+2\. Do you know whether the stolen phone is connected to the internet?
+
+Yes
+
+No
+
+I don't know
+
+3\. What do you want Python to help you do?
+
+Find its live location
+
+Investigate its last known location
+
+Secure and protect my data
+
+Continue
+
+We can build a Python-based phone recovery investigation tool on your Ubuntu laptop, without attempting to break into anyone's accounts or devices.

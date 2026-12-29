@@ -1,0 +1,65 @@
+I'm sorry this happened. Let's act quickly to protect your phone and possibly locate it.
+
+Since your phone was a TECNO Spark 20 (Android 13), you can use Google's Find Hub (Find My Device) to locate, secure or erase it remotely.
+
+### 1\. Track your stolen phone immediately
+
+![Consomac : Localiser : Google lance son réseau Find My Device](https://images.openai.com/static-rsc-4/KCBWfQXM0rMyTJ1kJd--rHiBNoEWkNbcNu008FwEGlvgd1FNZTLKPX4QTUSDnMeNmaqjmhUlRLjaPfWP_spgJs6n4bs1NgywUr3igX0xY0LM7H86MLkV9BEMcmY3BQbqx_cZbuNYA1l_1ho5mZGBf-FyOQXd_YKpy1WcS7mm-4f1gpueMbLzRTtUFEUbCOIt?purpose=fullsize)
+
+Google Find Hub
+
+Start here[Open Google's phone tracking service](https://android.com/find?utm_source=chatgpt.com)
+
+* Open that link on another phone or computer.
+
+* Sign in using the same Google account that was on your stolen TECNO.
+
+* Select your stolen phone.
+
+* Check its last known or current location.
+
+* If available, use Secure device to lock it and display a message or contact number.
+
+Important: Don't confront the thief yourself, even if you see the location. Share the location with the police.
+
+### 2\. Protect your information
+
+* Lock the phone remotely.
+
+* Contact your mobile network provider to block your SIM.
+
+* Change your Google password.
+
+* Secure your banking, email and social media accounts.
+
+* Report the theft to the police.
+
+Don't erase the phone immediately if you're still trying to locate it. Erasing can prevent further tracking.
+
+### 3\. Find your phone using its IMEI
+
+Your IMEI can help your network provider and police identify and potentially blacklist the stolen device.
+
+You may find it:
+
+* On the original phone box.
+
+* On your purchase receipt.
+
+* In your Google account's device information, if available.
+
+Ask your network provider about blocking the device using its IMEI.
+
+### 4\. Tell me these three things
+
+I want to guide you through tracking it step by step.
+
+* Was the phone switched on when it was stolen?
+
+* Do you still have access to the Gmail account that was on the phone?
+
+* Was the SIM card inside the phone MTN or Orange Cameroon?
+
+Most importantly: Can you sign in to [https://android.com/find](https://android.com/find?utm_source=chatgpt.com) right now?
+
+Don't share your Google password or verification codes with anyone.
