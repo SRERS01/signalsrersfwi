@@ -1,0 +1,225 @@
+As an offensive security researcher, you can approach this as a mobile-device recovery and digital-forensics project using Python on Ubuntu.
+
+The important distinction is that your IMEI is a device identifier, not a GPS transmitter. Python can automate identification, evidence collection, reporting and authorized recovery checks. It cannot independently query cellular towers or locate a phone using an IMEI.
+
+Let's build a proper toolkit rather than just an IMEI calculator.
+
+### 1\. Design your phone-recovery toolkit
+
+### PHONE_RECOVERY
+
+Ubuntu · Python 3 · Digital forensics
+
+01 — IMEI validation
+
+Verify the IMEI checksum and record device identifiers.
+
+02 — Device identification
+
+Record TECNO model, serial number and device details.
+
+03 — Evidence collection
+
+Maintain timestamps, receipts and incident records.
+
+04 — Recovery verification
+
+Open Google's Find Hub and organize authorized recovery information.
+
+05 — Incident reporting
+
+Generate a report for your network operator and police.
+
+### 2\. Python modules you will need
+
+Ubuntu already includes most of these in its Python standard library.
+
+| Module     | Purpose                          |
+| ---------- | -------------------------------- |
+| re         | Validate identifier formats      |
+| json       | Store device records             |
+| datetime   | Record incident timestamps       |
+| pathlib    | Manage evidence files            |
+| hashlib    | Generate evidence hashes         |
+| argparse   | Build command-line options       |
+| webbrowser | Open Google recovery             |
+| getpass    | Enter IMEI without displaying it |
+| os         | Set restrictive file permissions |
+
+No third-party package is required for the first version.
+
+### 3\. Build the recovery program
+
+In Ubuntu:
+
+```bash
+mkdir -p ~/phone_recovery
+cd ~/phone_recovery
+nano recovery.py
+```
+
+Paste this:
+
+```python
+
+import re
+import json
+import os
+import hashlib
+import getpass
+import webbrowser
+
+from pathlib import Path
+from datetime import datetime, timezone
+
+# Project directories
+BASE = Path.home() / "phone_recovery"
+EVIDENCE = BASE / "evidence"
+
+BASE.mkdir(exist_ok=True)
+EVIDENCE.mkdir(exist_ok=True)
+
+def validate_imei(imei):
+    if not re.fullmatch(r"\d{15}", imei):
+        return False
+
+    digits = [int(x) for x in imei]
+
+    total = 0
+
+    for i, digit in enumerate(digits):
+        if i % 2 == 1:
+            digit *= 2
+            if digit > 9:
+                digit -= 9
+        total += digit
+
+    return total % 10 == 0
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+
+    with open(path, "rb") as file:
+        for chunk in iter(lambda: file.read(4096), b""):
+            digest.update(chunk)
+
+    return digest.hexdigest()
+
+def collect_device():
+    print("\n=== DEVICE IDENTIFICATION ===")
+
+    imei = getpass.getpass("Enter IMEI from original box: ").strip()
+
+    if not validate_imei(imei):
+        print("[-] Invalid IMEI checksum or format")
+        return
+
+    model = input("Phone model: ").strip()
+    serial = input("Serial number (optional): ").strip()
+
+    record = {
+        "device": model,
+        "imei": imei,
+        "serial_number": serial,
+        "incident_type": "Stolen phone",
+        "recorded_at": datetime.now(timezone.utc).isoformat(),
+        "imei_checksum_valid": True
+    }
+
+    filename = EVIDENCE / "device_record.json"
+
+    filename.write_text(
+        json.dumps(record, indent=4),
+        encoding="utf-8"
+    )
+
+    os.chmod(filename, 0o600)
+
+    print("\n[+] IMEI validated")
+    print("[+] Device record saved")
+    print("[+] SHA256:", sha256_file(filename))
+
+def recovery_portal():
+    print("\nOpening Google's device recovery service...")
+    webbrowser.open("https://android.com/find")
+
+def main():
+    while True:
+        print("""
+=================================
+       PHONE RECOVERY TOOL
+=================================
+
+1. Validate and record device
+2. Open Google recovery
+3. Exit
+""")
+
+        choice = input("Select: ").strip()
+
+        if choice == "1":
+            collect_device()
+
+        elif choice == "2":
+            recovery_portal()
+
+        elif choice == "3":
+            print("Exiting...")
+            break
+
+        else:
+            print("Invalid selection")
+
+if __name__ == "__main__":
+    main()
+```
+
+Run it:
+
+```bash
+python3 recovery.py
+```
+
+### 4\. Understand the limitations
+
+Your program can establish that an IMEI passes its checksum and preserve the device information. It cannot establish that a phone is currently connected to a network.
+
+
+
+For actual recovery:
+
+* Google Find Hub: requires the phone to be associated with your Google account and suitable location/network conditions.
+
+* Mobile operator: can advise on IMEI blocking and authorized network-side assistance.
+
+* Police: can handle formal requests for lawful investigation.
+
+Do not attempt to access a telecom operator's private systems without authorization.
+
+### 5\. Your next investigation
+
+I want to establish which recovery evidence you have available.
+
+1\. Is the Google account still yours and accessible?
+
+Yes
+
+No
+
+2\. Was a SIM card inside the stolen phone?
+
+Yes
+
+No
+
+3\. What does Google Find Hub show?
+
+Device online / location visible
+
+Device offline
+
+I haven't checked yet
+
+Submit recovery details
+
+Our objective: turn your Ubuntu machine into a useful digital-forensics workstation for documenting and recovering your stolen phone, not merely validating its IMEI.
