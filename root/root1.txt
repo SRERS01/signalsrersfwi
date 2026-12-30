@@ -1,0 +1,226 @@
+Worked for 10s
+
+### Complete TECNO Spark 20 (KJ5) Magisk rooting procedure
+
+We can use Ubuntu, ADB, Fastboot, your extracted factory firmware and Magisk to perform the process.
+
+I have checked the official Magisk installation instructions and Android's bootloader-unlocking documentation. The procedure below separates unlocking, image preparation, flashing and verification. Magisk +1
+
+Firmware backup verified
+
+### Your starting configuration
+
+| Item                | Status      |
+| ------------------- | ----------- |
+| Model               | TECNO KJ5   |
+| Android             | 13          |
+| Build               | 241009V1507 |
+| Active slot         | _b          |
+| OEM unlocking       | Enabled     |
+| Bootloader          | Locked      |
+| Stock boot image    | Backed up   |
+| Ubuntu tools        | Installed   |
+| Firmware extraction | Successful  |
+
+Important: Unlocking normally erases all personal data. It may also affect warranty, security and banking applications. Keep your stock firmware backup.
+
+### Stage 1 — Verify your computer and phone
+
+On Ubuntu:
+
+```bash
+adb version
+fastboot --version
+adb devices
+```
+
+Then:
+
+```bash
+adb reboot bootloader
+```
+
+Wait for Fastboot mode and run:
+
+```bash
+fastboot devices
+fastboot getvar unlocked
+fastboot getvar current-slot
+fastboot flashing get_unlock_ability
+```
+
+Expected before unlocking:
+
+* `unlocked: no`
+
+* `current-slot: b`
+
+* `get_unlock_ability: 1`
+
+If unlock ability is `0`, stop. OEM unlocking being enabled in Android does not guarantee that the manufacturer has authorized unlocking.
+
+### Stage 2 — Unlock the bootloader
+
+Only continue if `fastboot flashing get_unlock_ability` returns `1`.
+
+Run:
+
+```bash
+fastboot flashing unlock
+```
+
+Look at your phone. It should display an unlock confirmation screen.
+
+* Use the volume buttons to select Unlock the bootloader.
+
+* Press the power button to confirm.
+
+* Allow the phone to perform its factory reset.
+
+* Wait for Android to restart.
+
+Then reconnect USB, enable USB debugging again and run:
+
+```bash
+adb devices
+adb reboot bootloader
+fastboot getvar unlocked
+```
+
+Expected:
+
+```text
+unlocked: yes
+```
+
+If Fastboot rejects the command or no confirmation appears, stop and send the error. Do not try unofficial unlock exploits.
+
+### Stage 3 — Prepare the Magisk image
+
+Boot Android again:
+
+```bash
+fastboot reboot
+```
+
+Install the official [Magisk APK](https://github.com/topjohnwu/Magisk/releases?utm_source=chatgpt.com) if it is not already installed.
+
+Transfer your stock image:
+
+```bash
+adb push ~/TECNO_FIRMWARE/extracted/boot.img /sdcard/Download/
+```
+
+Open Magisk on your phone.
+
+* Tap Install.
+
+* Select Select and Patch a File.
+
+* Choose `boot.img`.
+
+* Start the patch.
+
+* Wait for Magisk to finish.
+
+The resulting file should have a name similar to:
+
+```text
+magisk_patched-xxxxx.img
+```
+
+Retrieve it:
+
+```bash
+adb pull /sdcard/Download/magisk_patched-*.img ~/TECNO_FIRMWARE/
+```
+
+Check the output:
+
+```bash
+cd ~/TECNO_FIRMWARE
+ls -lh magisk_patched-*.img
+sha256sum magisk_patched-*.img
+```
+
+Magisk must patch the correct ramdisk-containing image. Its `Ramdisk` status determines which image should be selected; do not assume that every Android 13 device uses `boot.img`. Magisk +1
+
+### Stage 4 — Identify the correct flashing destination
+
+This is the part where we need to be especially careful.
+
+Your firmware scatter file assigns `boot.img` to `boot_a`, but your phone currently uses `boot_b`.
+
+Before flashing, run:
+
+```bash
+adb reboot bootloader
+```
+
+Then:
+
+```bash
+fastboot getvar unlocked
+fastboot getvar current-slot
+fastboot getvar has-slot:boot
+fastboot getvar partition-size:boot_a
+fastboot getvar partition-size:boot_b
+fastboot getvar partition-size:init_boot_b
+```
+
+These checks help establish the partition layout. They do not prove that the supplied `boot.img` matches the currently active slot.
+
+Do not flash yet. We need to establish that the patched image is appropriate for the active slot. Flashing the wrong image can prevent Android from booting.
+
+### Stage 5 — Flash the verified image
+
+Once we establish the correct target, the standard Fastboot operation has this form:
+
+```bash
+fastboot flash PARTITION magisk_patched.img
+```
+
+`PARTITION` must be replaced with the verified target, such as `boot_b` or `init_boot_b`, depending on the actual device configuration.
+
+Do not flash `vbmeta`, `preloader`, or other firmware partitions as an experiment.
+
+### Stage 6 — Reboot and verify root
+
+After a successful flash:
+
+```bash
+fastboot reboot
+```
+
+Open Magisk on the phone and complete any additional setup it requests.
+
+Then connect to Ubuntu:
+
+```bash
+adb devices
+adb shell su -c id
+```
+
+Root verification
+
+Successful root access should return something similar to:
+
+```text
+uid=0(root) gid=0(root)
+```
+
+If Magisk asks for superuser permission, authorize the ADB shell request on the phone.
+
+### Your next checkpoint
+
+I need these three things before giving you the final device-specific flash command:
+
+* Confirmation that `fastboot getvar unlocked` says `yes`.
+
+* Magisk's Ramdisk and A/B values.
+
+* The output of the Stage 4 partition checks.
+
+That will let us finish the installation without guessing which partition to overwrite.
+
+Official reference: [Magisk installation documentation](https://topjohnwu.github.io/Magisk/install?utm_source=chatgpt.com).
